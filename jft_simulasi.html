@@ -167,6 +167,11 @@
       <span class="truncate">Test: Japan Foundation Test for Basic Japanese</span>
       <span class="truncate">Candidate: <strong id="topCandidateName">USER</strong></span>
     </div>
+    <!-- Timer Milestone Notification Banner (30, 15, 10, 5 min) -->
+    <div id="timerToastBanner" class="hidden bg-amber-100 border-b-2 border-amber-500 text-amber-950 px-4 py-2 text-xs sm:text-sm font-bold flex items-center justify-between gap-3 shadow-sm">
+      <span id="timerToastText">⏰ Perhatian: Sisa waktu ujian tinggal 30 menit lagi!</span>
+      <button type="button" onclick="document.getElementById('timerToastBanner').classList.add('hidden')" class="px-2 py-0.5 rounded bg-amber-200 hover:bg-amber-300 text-xs font-bold">Tutup</button>
+    </div>
     <!-- Mobile 4-Section Indicator Bar -->
     <div id="mobileSectionBar" class="sm:hidden grid grid-cols-4 bg-[#F1F5F9] border-b border-slate-300 text-[10px] font-semibold text-slate-600 text-center">
       <div id="mobSec0" class="py-1 px-1 border-r border-slate-200 truncate">1. Script</div>
@@ -1071,6 +1076,16 @@
       secTimerId = setInterval(() => {
         secSecondsLeft--;
         document.getElementById('sectionTimerDisplay').textContent = formatHMS(secSecondsLeft);
+        if ([1800, 900, 600, 300].includes(secSecondsLeft)) {
+          const mins = Math.round(secSecondsLeft / 60);
+          const banner = document.getElementById('timerToastBanner');
+          const txt = document.getElementById('timerToastText');
+          if (banner && txt) {
+            txt.textContent = `⏰ Perhatian: Sisa waktu ujian tinggal ${mins} menit lagi!`;
+            banner.classList.remove('hidden');
+            setTimeout(() => { banner.classList.add('hidden'); }, 8000);
+          }
+        }
         if (secSecondsLeft <= 0) {
           clearInterval(secTimerId);
           secTimerId = null;
@@ -1141,7 +1156,7 @@
       document.getElementById('topSectionName').textContent = curSec.name;
       document.getElementById('topCandidateName').textContent = candidateName;
 
-      document.getElementById('qInstruction').textContent = q.inst;
+      document.getElementById('qInstruction').innerHTML = q.inst;
       const langBox = document.getElementById('langHintBox');
       langBox.textContent = q.lang1;
       langBox.classList.add('hidden');
