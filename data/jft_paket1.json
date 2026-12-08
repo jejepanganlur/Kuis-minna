@@ -1,0 +1,901 @@
+{
+  "paket_id": "jft_paket1",
+  "title": "Latihan Soal JFT-Basic A2 — Paket 1 (Part 47 + Audio L05)",
+  "total_duration_sec": 3600,
+  "passing_score": 200,
+  "sections": {
+    "script": [
+      {
+        "id": "S1",
+        "inst": "つぎの えを みて、ただしい ことばを えらびなさい。",
+        "lang1": "Lihat gambar berikut, lalu pilihlah kata yang paling tepat.",
+        "prompt": "絵を見て、正しい言葉を選んでください。",
+        "passage": null,
+        "image": "images/paket1/q1.jpg",
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "やぶれます",
+          "しゅうりします",
+          "よごれます",
+          "あきます"
+        ],
+        "ans": 1,
+        "note": "Gambar menunjukkan seseorang sedang memperbaiki alat elektronik. <strong>しゅうりします</strong> (修理します) = memperbaiki. (やぶれます = sobek, よごれます = menjadi kotor, あきます = terbuka)."
+      },
+      {
+        "id": "S2",
+        "inst": "つぎの えを みて、ただしい ことばを えらびなさい。",
+        "lang1": "Lihat gambar berikut, lalu pilihlah kata yang paling tepat.",
+        "prompt": "絵を見て、正しい言葉を選んでください。",
+        "passage": null,
+        "image": "images/paket1/q2.jpg",
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "かぶります",
+          "かけます",
+          "きます",
+          "はきます"
+        ],
+        "ans": 2,
+        "note": "Untuk memakai pakaian atasan seperti jaket atau baju, bahasa Jepangnya adalah <strong>きます</strong> (着ます). (かぶります = untuk topi, かけます = untuk kacamata, はきます = untuk celana/rok/sepatu)."
+      },
+      {
+        "id": "S3",
+        "inst": "つぎの えを みて、ただしい ことばを えらびなさい。",
+        "lang1": "Lihat gambar berikut, lalu pilihlah kata yang paling tepat.",
+        "prompt": "絵を見て、正しい言葉を選んでください。",
+        "passage": null,
+        "image": "images/paket1/q3.jpg",
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "かけます",
+          "つけます",
+          "ぬります",
+          "いれます"
+        ],
+        "ans": 2,
+        "note": "Gambar menunjukkan tangan sedang mengoleskan mentega ke roti. <strong>ぬります</strong> (塗ります) = mengoleskan."
+      },
+      {
+        "id": "S4",
+        "inst": "つぎの えを みて、ただしい ことばを えらびなさい。",
+        "lang1": "Lihat gambar berikut, lalu pilihlah kata yang paling tepat.",
+        "prompt": "絵を見て、正しい言葉を選んでください。",
+        "passage": null,
+        "image": "images/paket1/q4.jpg",
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "からい",
+          "すっぱい",
+          "あまい",
+          "しょっぱい"
+        ],
+        "ans": 1,
+        "note": "Gambar menunjukkan toples berisi irisan lemon. Rasa lemon adalah <strong>すっぱい</strong> (酸っぱい) = asam/kecut. (からい = pedas, あまい = manis, しょっぱい = asin)."
+      },
+      {
+        "id": "S5",
+        "inst": "つぎの えを みて、ただしい ことばを えらびなさい。",
+        "lang1": "Lihat gambar berikut, lalu pilihlah kata yang paling tepat.",
+        "prompt": "絵を見て、正しい言葉を選んでください。",
+        "passage": null,
+        "image": "images/paket1/q5.jpg",
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "えらびました",
+          "さそいました",
+          "しかりました",
+          "ほめました"
+        ],
+        "ans": 2,
+        "note": "Gambar menunjukkan seorang ibu memarahi anak laki-laki yang menunduk. <strong>しかりました</strong> (叱りました) = memarahi."
+      },
+      {
+        "id": "S6",
+        "inst": "つぎの えを みて、ただしい ことばを えらびなさい。",
+        "lang1": "Lihat gambar berikut, lalu pilihlah kata yang paling tepat.",
+        "prompt": "絵を見て、正しい言葉を選んでください。",
+        "passage": null,
+        "image": "images/paket1/q6.jpg",
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "低い",
+          "小さい",
+          "せまい",
+          "大きい"
+        ],
+        "ans": 3,
+        "note": "Kotak oranye menandai gedung mal yang jauh lebih besar dibanding rumah kecil di sebelahnya. <strong>大きい</strong> (おおきい) = besar."
+      },
+      {
+        "id": "S7",
+        "inst": "つぎの えを みて、ただしい ことばを えらびなさい。",
+        "lang1": "Lihat gambar berikut, lalu pilihlah kata yang paling tepat.",
+        "prompt": "絵を見て、正しい言葉を選んでください。",
+        "passage": null,
+        "image": "images/paket1/q7.jpg",
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "ラジオ",
+          "ポリタンク",
+          "スマホ",
+          "タクシー"
+        ],
+        "ans": 0,
+        "note": "Gambar menunjukkan benda <strong>ラジオ</strong> = radio portabel berwarna merah."
+      },
+      {
+        "id": "S8",
+        "inst": "つぎの えを みて、ただしい ことばを えらびなさい。",
+        "lang1": "Lihat gambar berikut, lalu pilihlah kata yang paling tepat.",
+        "prompt": "絵を見て、正しい言葉を選んでください。",
+        "passage": null,
+        "image": "images/paket1/q8.jpg",
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "とおい",
+          "こわい",
+          "ながい",
+          "はやい"
+        ],
+        "ans": 2,
+        "note": "Gambar menunjukkan siswa di kelas yang melihat jam dinding dengan ekspresi lelah menunggu pelajaran selesai. <strong>ながい</strong> (長い) = panjang / terasa lama."
+      },
+      {
+        "id": "S9",
+        "inst": "つぎの えを みて、ただしい ことばを えらびなさい。",
+        "lang1": "Lihat gambar berikut, lalu pilihlah kata yang paling tepat.",
+        "prompt": "絵を見て、正しい言葉を選んでください。",
+        "passage": null,
+        "image": "images/paket1/q9.jpg",
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "ほそい",
+          "ゆるい",
+          "ふとい",
+          "きつい"
+        ],
+        "ans": 1,
+        "note": "Lingkaran oranye menyoroti pinggang rok yang terlalu longgar/kebesaran. <strong>ゆるい</strong> = longgar. (Lawan katanya: きつい = sempit/ketat)."
+      },
+      {
+        "id": "S10",
+        "inst": "つぎの えを みて、ただしい ことばを えらびなさい。",
+        "lang1": "Lihat gambar berikut, lalu pilihlah kata yang paling tepat.",
+        "prompt": "絵を見て、正しい言葉を選んでください。",
+        "passage": null,
+        "image": "images/paket1/q10.jpg",
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "かるい",
+          "めずらしい",
+          "おもい",
+          "ちいさい"
+        ],
+        "ans": 0,
+        "note": "Jarum timbangan berada sangat dekat dengan angka 0–1 kg, menunjukkan beban yang ringan. <strong>かるい</strong> (軽い) = ringan."
+      },
+      {
+        "id": "S11",
+        "inst": "<span class=\"jft-blank-box\"></span> に なにを いれますか。いちばん いい ものを ひとつ えらびなさい。",
+        "lang1": "Kata apa yang tepat untuk mengisi bagian kosong? Pilih satu jawaban yang paling tepat.",
+        "prompt": "わたしの家は駅の近くです。とても <span class=\"jft-blank-box\"></span> です。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "ひま",
+          "じょうず",
+          "べんり",
+          "いろいろ"
+        ],
+        "ans": 2,
+        "note": "Rumah dekat stasiun berarti sangat praktis/nyaman untuk akses transportasi: <strong>べんり</strong> (便利) = praktis/strategis."
+      },
+      {
+        "id": "S12",
+        "inst": "<span class=\"jft-blank-box\"></span> に なにを いれますか。いちばん いい ものを ひとつ えらびなさい。",
+        "lang1": "Kata apa yang tepat untuk mengisi bagian kosong? Pilih satu jawaban yang paling tepat.",
+        "prompt": "かぜを <span class=\"jft-blank-box\"></span>、会社を休みました。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "やって",
+          "なって",
+          "ひいて",
+          "ふいて"
+        ],
+        "ans": 2,
+        "note": "Ungkapan masuk angin/flu dalam bahasa Jepang adalah <strong>かぜをひく</strong> (風邪を引く). Bentuk て-nya adalah <strong>ひいて</strong>."
+      },
+      {
+        "id": "S13",
+        "inst": "<span class=\"jft-blank-box\"></span> に なにを いれますか。いちばん いい ものを ひとつ えらびなさい。",
+        "lang1": "Kata apa yang tepat untuk mengisi bagian kosong? Pilih satu jawaban yang paling tepat.",
+        "prompt": "<span class=\"jft-blank-box\"></span> をしめてかいしゃへいきます。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "ネクタイ",
+          "セーター",
+          "シャツ",
+          "ズボン"
+        ],
+        "ans": 0,
+        "note": "Kata kerja <strong>しめる</strong> (締める = mengencangkan/memakai) untuk pakaian berpasangan dengan <strong>ネクタイ</strong> (dasi)."
+      },
+      {
+        "id": "S14",
+        "inst": "<span class=\"jft-blank-box\"></span> に なにを いれますか。いちばん いい ものを ひとつ えらびなさい。",
+        "lang1": "Kata apa yang tepat untuk mengisi bagian kosong? Pilih satu jawaban yang paling tepat.",
+        "prompt": "なつはまいにち <span class=\"jft-blank-box\"></span> へ泳ぎに行きます。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "えき",
+          "テーブル",
+          "プール",
+          "みせ"
+        ],
+        "ans": 2,
+        "note": "Pergi berenang (泳ぎに行きます) setiap hari di musim panas tentu ke kolam renang = <strong>プール</strong>."
+      },
+      {
+        "id": "S15",
+        "inst": "<span class=\"jft-blank-box\"></span> に なにを いれますか。いちばん いい ものを ひとつ えらびなさい。",
+        "lang1": "Kata apa yang tepat untuk mengisi bagian kosong? Pilih satu jawaban yang paling tepat.",
+        "prompt": "私は夜寝る前にはを <span class=\"jft-blank-box\"></span>。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "あらいます",
+          "つかいます",
+          "あびます",
+          "みがきます"
+        ],
+        "ans": 3,
+        "note": "Sebelum tidur menggosok gigi = 歯を<strong>みがきます</strong> (磨きます)."
+      },
+      {
+        "id": "S16",
+        "inst": "<u>　　</u> の ことばは ひらがなで どう かきますか。",
+        "lang1": "Bagaimana cara membaca kata yang bergaris bawah dalam hiragana?",
+        "prompt": "兄が入院したので、花を持って<u>お見舞い</u>に行った。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "おみあい",
+          "おみまい",
+          "おけんまい",
+          "おけんあい"
+        ],
+        "ans": 1,
+        "note": "<strong>お見舞い</strong> dibaca <strong>おみまい</strong>, artinya menjenguk orang sakit."
+      },
+      {
+        "id": "S17",
+        "inst": "<u>　　</u> の ことばは ひらがなで どう かきますか。",
+        "lang1": "Bagaimana cara membaca kata yang bergaris bawah dalam hiragana?",
+        "prompt": "先生の奥さんはとても<u>優しい</u>です。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "したしい",
+          "きびしい",
+          "やさしい",
+          "たのしい"
+        ],
+        "ans": 2,
+        "note": "<strong>優しい</strong> dibaca <strong>やさしい</strong>, artinya baik hati / ramah."
+      },
+      {
+        "id": "S18",
+        "inst": "<u>　　</u> の ことばは ひらがなで どう かきますか。",
+        "lang1": "Bagaimana cara membaca kata yang bergaris bawah dalam hiragana?",
+        "prompt": "ディズニーランドで姉に<u>人形</u>を買ってやった。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "にんけい",
+          "じんぎょう",
+          "じんけい",
+          "にんぎょう"
+        ],
+        "ans": 3,
+        "note": "<strong>人形</strong> dibaca <strong>にんぎょう</strong>, artinya boneka."
+      },
+      {
+        "id": "S19",
+        "inst": "<u>　　</u> の ことばは ひらがなで どう かきますか。",
+        "lang1": "Bagaimana cara membaca kata yang bergaris bawah dalam hiragana?",
+        "prompt": "おばあさんが昔のいろんな<u>物語</u>を話してくれた。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "ものがたり",
+          "ものはなし",
+          "ものかたり",
+          "ものばなし"
+        ],
+        "ans": 0,
+        "note": "<strong>物語</strong> dibaca <strong>ものがたり</strong>, artinya cerita / kisah / dongeng."
+      },
+      {
+        "id": "S20",
+        "inst": "<u>　　</u> の ことばは ひらがなで どう かきますか。",
+        "lang1": "Bagaimana cara membaca kata yang bergaris bawah dalam hiragana?",
+        "prompt": "海から<u>強い</u>風がふいてきた。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "つよい",
+          "おもい",
+          "すごい",
+          "あまい"
+        ],
+        "ans": 0,
+        "note": "<strong>強い</strong> dibaca <strong>つよい</strong>, artinya kuat / kencang (untuk angin)."
+      },
+      {
+        "id": "S21",
+        "inst": "（<u>　　</u>）の ことばは かんじで どう かきますか。",
+        "lang1": "Bagaimana penulisan kanji yang tepat untuk kata dalam tanda kurung?",
+        "prompt": "去年の春、そつぎょうしきが（<u>おわって</u>）から日本へ来ました。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "終わって",
+          "変わって",
+          "後わって",
+          "教わって"
+        ],
+        "ans": 0,
+        "note": "おわって (selesai) ditulis dengan kanji <strong>終わって</strong>. (変わって = berubah, 教わって = diajari)."
+      },
+      {
+        "id": "S22",
+        "inst": "（<u>　　</u>）の ことばは かんじで どう かきますか。",
+        "lang1": "Bagaimana penulisan kanji yang tepat untuk kata dalam tanda kurung?",
+        "prompt": "（<u>こうちょう</u>）先生の考え方はただしいとおもう。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "高長",
+          "講長",
+          "校長",
+          "公長"
+        ],
+        "ans": 2,
+        "note": "こうちょう先生 (kepala sekolah) ditulis dengan kanji <strong>校長</strong>."
+      },
+      {
+        "id": "S23",
+        "inst": "（<u>　　</u>）の ことばは かんじで どう かきますか。",
+        "lang1": "Bagaimana penulisan kanji yang tepat untuk kata dalam tanda kurung?",
+        "prompt": "（<u>あおい</u>）いろのシャツをおくってください。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "素い",
+          "青い",
+          "赤い",
+          "肯い"
+        ],
+        "ans": 1,
+        "note": "あおい (biru) ditulis dengan kanji <strong>青い</strong>. (赤い = merah)."
+      },
+      {
+        "id": "S24",
+        "inst": "（<u>　　</u>）の ことばは かんじで どう かきますか。",
+        "lang1": "Bagaimana penulisan kanji yang tepat untuk kata dalam tanda kurung?",
+        "prompt": "あおいいろのシャツを（<u>おくって</u>）ください。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "違って",
+          "送って",
+          "贈って",
+          "追って"
+        ],
+        "ans": 1,
+        "note": "おくって (mengirim barang/kemeja) ditulis dengan kanji <strong>送って</strong>. (贈って = menghadiahkan, 違って = berbeda)."
+      },
+      {
+        "id": "S25",
+        "inst": "（<u>　　</u>）の ことばは かんじで どう かきますか。",
+        "lang1": "Bagaimana penulisan kanji yang tepat untuk kata dalam tanda kurung?",
+        "prompt": "重い（<u>にもつ</u>）をもって、駅まであるきました。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "植物",
+          "貨物",
+          "好物",
+          "荷物"
+        ],
+        "ans": 3,
+        "note": "にもつ (barang bawaan / bagasi) ditulis dengan kanji <strong>荷物</strong>. (植物 = tumbuhan, 貨物 = kargo, 好物 = makanan favorit)."
+      }
+    ],
+    "conversation": [
+      {
+        "id": "C1",
+        "inst": "<span class=\"jft-blank-box\"></span> に なにを いれますか。いちばん いい ものを ひとつ えらびなさい。",
+        "lang1": "Pilihlah ungkapan yang paling tepat untuk melengkapi percakapan berikut.",
+        "prompt": "A：Bさん、こんどかぞくで<ruby>沖縄<rt>おきなわ</rt></ruby>に<ruby>行<rt>い</rt></ruby>ってみたいんですが、9<ruby>月<rt>がつ</rt></ruby>はどうですか。<br>B：9<ruby>月<rt>がつ</rt></ruby>はできれば <span class=\"jft-blank-box\"></span> ほうがいいですよ。たいふうのシーズンですから。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "いく",
+          "いった",
+          "いかない"
+        ],
+        "ans": 2,
+        "note": "Karena bulan September adalah musim topan (たいふうのシーズン), B menyarankan sebaiknya <strong>tidak pergi</strong>: pola <strong>〜ないほうがいい</strong> → <strong>いかない</strong>."
+      },
+      {
+        "id": "C2",
+        "inst": "<span class=\"jft-blank-box\"></span> に なにを いれますか。いちばん いい ものを ひとつ えらびなさい。",
+        "lang1": "Pilihlah ungkapan yang paling tepat untuk melengkapi percakapan berikut.",
+        "prompt": "A：<ruby>今<rt>いま</rt></ruby>のきせつは<ruby>何<rt>なに</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby>おいしいですか。<br>B：<ruby>今<rt>いま</rt></ruby><ruby>一番<rt>いちばん</rt></ruby> <span class=\"jft-blank-box\"></span> は、かきです。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "にんきの",
+          "にんき",
+          "にんきが"
+        ],
+        "ans": 0,
+        "note": "<strong>一番にんきの（もの／食べ物）は</strong> berarti '(makanan) yang paling populer saat ini adalah tiram (かき)'. Partikel <strong>の</strong> menggantikan kata benda yang sudah dipahami."
+      },
+      {
+        "id": "C3",
+        "inst": "<span class=\"jft-blank-box\"></span> に なにを いれますか。いちばん いい ものを ひとつ えらびなさい。",
+        "lang1": "Pilihlah ungkapan yang paling tepat untuk melengkapi percakapan berikut.",
+        "prompt": "A：この<ruby>店<rt>みせ</rt></ruby>は<ruby>料理<rt>りょうり</rt></ruby>がいろいろありますね。<br>B：はい。まず<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>を <span class=\"jft-blank-box\"></span> <ruby>料理<rt>りょうり</rt></ruby>をきめましょう。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "のんで",
+          "ちゅうもんしてから",
+          "かって"
+        ],
+        "ans": 1,
+        "note": "Konteks di restoran: memesan minuman terlebih dahulu baru menentukan makanan → <strong>ちゅうもんしてから</strong> (setelah memesan)."
+      },
+      {
+        "id": "C4",
+        "inst": "<span class=\"jft-blank-box\"></span> に なにを いれますか。いちばん いい ものを ひとつ えらびなさい。",
+        "lang1": "Pilihlah ungkapan yang paling tepat untuk melengkapi percakapan berikut.",
+        "prompt": "A：<ruby>何<rt>なに</rt></ruby>かあたたかい<ruby>料理<rt>りょうり</rt></ruby>、ありますか。<br>B：<span class=\"jft-blank-box\"></span> なら、コーンスープがいいですよ。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "あまくないもの",
+          "あたたかいもの",
+          "きせつのサラダ"
+        ],
+        "ans": 1,
+        "note": "A bertanya apakah ada makanan hangat (あたたかい料理), maka B menjawab 'Kalau <strong>yang hangat</strong> (<strong>あたたかいもの</strong>), sup jagung enak lho.'"
+      },
+      {
+        "id": "C5",
+        "inst": "<span class=\"jft-blank-box\"></span> に なにを いれますか。いちばん いい ものを ひとつ えらびなさい。",
+        "lang1": "Pilihlah ungkapan yang paling tepat untuk melengkapi percakapan berikut.",
+        "prompt": "A：ご<ruby>注文<rt>ちゅうもん</rt></ruby>、お<ruby>決<rt>き</rt></ruby>まりですか。<br>B：コーヒーとこうちゃ、2つ <span class=\"jft-blank-box\"></span> お<ruby>願<rt>ねが</rt></ruby>いします。",
+        "passage": null,
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "ずつ",
+          "けんこうな",
+          "が"
+        ],
+        "ans": 0,
+        "note": "Kopi dan teh, masing-masing 2 gelas → kata bantu bilangan <strong>〜ずつ</strong> (masing-masing)."
+      }
+    ],
+    "listening": [
+      {
+        "id": "L1",
+        "inst": "おんせいを きいて、しつもんに こたえなさい。",
+        "lang1": "Dengarkan audio berikut, lalu pilihlah jawaban yang paling tepat.",
+        "prompt": "この<ruby>町<rt>まち</rt></ruby>はどうですか。",
+        "passage": null,
+        "image": null,
+        "audioUrl": "audio/paket1/Y_[05-03]_kiku1.mp3",
+        "audioText": "とてもにぎやかで便利です。でも緑がちょっと少ないですね。",
+        "options": [
+          "にぎやかで便利ですが、緑が少ないです",
+          "静かで緑が多いですが、不便です",
+          "人が優しくて景色がきれいです",
+          "店が多くて緑も多いです"
+        ],
+        "ans": 0,
+        "note": "Pembicara berkata kota ini ramai dan praktis (にぎやかで便利です), tetapi tanaman hijaunya agak sedikit (緑がちょっと少ないですね)."
+      },
+      {
+        "id": "L2",
+        "inst": "おんせいを きいて、しつもんに こたえなさい。",
+        "lang1": "Dengarkan audio berikut, lalu pilihlah jawaban yang paling tepat.",
+        "prompt": "この<ruby>町<rt>まち</rt></ruby>のいいところは<ruby>何<rt>なん</rt></ruby>ですか。",
+        "passage": null,
+        "image": null,
+        "audioUrl": "audio/paket1/Y_[05-04]_kiku2.mp3",
+        "audioText": "人が優しくて住みやすいです。それに景色が綺麗です。",
+        "options": [
+          "バスが多くて便利なところです",
+          "人が優しくて景色がきれいなところです",
+          "とてもにぎやかで店が多いところです",
+          "静かで家賃が安いところです"
+        ],
+        "ans": 1,
+        "note": "Pembicara menyebutkan hal baik kota ini adalah orang-orangnya ramah sehingga nyaman ditinggali (人が優しくて住みやすい) dan pemandangannya indah (景色が綺麗)."
+      },
+      {
+        "id": "L3",
+        "inst": "おんせいを きいて、しつもんに こたえなさい。",
+        "lang1": "Dengarkan audio berikut, lalu pilihlah jawaban yang paling tepat.",
+        "prompt": "この<ruby>町<rt>まち</rt></ruby>について<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。",
+        "passage": null,
+        "image": null,
+        "audioUrl": "audio/paket1/Y_[05-05]_kiku3.mp3",
+        "audioText": "都会ですね。人も店も多くてにぎやかですね。でも人がちょっと冷たいです。",
+        "options": [
+          "緑が多くてとても静かです",
+          "店は少ないですが、人が優しいです",
+          "人も店も多くてにぎやかですが、人がちょっと冷たいです",
+          "バスが少なくて少し不便です"
+        ],
+        "ans": 2,
+        "note": "Kota ini digambarkan ramai dengan banyak orang dan toko (人も店も多くてにぎやか), namun orang-orangnya terasa agak dingin/cuek (人がちょっと冷たい)."
+      },
+      {
+        "id": "L4",
+        "inst": "おんせいを きいて、しつもんに こたえなさい。",
+        "lang1": "Dengarkan audio berikut, lalu pilihlah jawaban yang paling tepat.",
+        "prompt": "この<ruby>町<rt>まち</rt></ruby>のよくないところは<ruby>何<rt>なん</rt></ruby>ですか。",
+        "passage": null,
+        "image": null,
+        "audioUrl": "audio/paket1/Y_[05-06]_kiku4.mp3",
+        "audioText": "緑が多くて静かでいいですね。でもバスが少なくてちょっと不便です。",
+        "options": [
+          "緑が少ないことです",
+          "人が冷たいことです",
+          "うるさくてにぎやかなことです",
+          "バスが少なくて不便なことです"
+        ],
+        "ans": 3,
+        "note": "Meski banyak tanaman hijau dan tenang, kekurangannya adalah busnya sedikit sehingga agak tidak praktis (バスが少なくてちょっと不便)."
+      },
+      {
+        "id": "L5",
+        "inst": "かいわを きいて、しつもんに こたえなさい。",
+        "lang1": "Dengarkan percakapan berikut, lalu pilihlah jawaban yang paling tepat.",
+        "prompt": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はこの<ruby>町<rt>まち</rt></ruby>についてどう<ruby>思<rt>おも</rt></ruby>っていますか。",
+        "passage": null,
+        "image": null,
+        "audioUrl": "audio/paket1/Y_[05-08]_hanasu1.mp3",
+        "audioText": "女：この町には慣れましたか。\n男：はい、おかげさまで。\n女：どうですか、この町は。\n男：そうですね。にぎやかで便利です。\n女：そうですか。\n男：でも緑が少ないです。\n女：そうですか。",
+        "options": [
+          "にぎやかで便利ですが、緑が少ないと思っています",
+          "緑が多くて住みやすいと思っています",
+          "まだこの町に慣れていません",
+          "景色がきれいで静かだと思っています"
+        ],
+        "ans": 0,
+        "note": "Pria tersebut sudah terbiasa dengan kota ini dan menilai kota ini ramai dan praktis, tapi tanaman hijaunya sedikit (にぎやかで便利です。でも緑が少ないです)."
+      },
+      {
+        "id": "L6",
+        "inst": "かいわを きいて、しつもんに こたえなさい。",
+        "lang1": "Dengarkan percakapan berikut, lalu pilihlah jawaban yang paling tepat.",
+        "prompt": "<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はこの<ruby>町<rt>まち</rt></ruby>をどう<ruby>思<rt>おも</rt></ruby>っていますか。",
+        "passage": null,
+        "image": null,
+        "audioUrl": "audio/paket1/Y_[05-09]_hanasu2.mp3",
+        "audioText": "女：この町には慣れましたか。\n男：はい、おかげさまで。\n女：どうですか、この町は。\n男：そうですね。人が優しくて住みやすいです。\n女：そうですか。\n男：それに景色が綺麗です。\n女：そうですね。",
+        "options": [
+          "人が冷たくて住みにくいです",
+          "人が優しくて景色がきれいです",
+          "店が多くてにぎやかです",
+          "バスが少なくて不便です"
+        ],
+        "ans": 1,
+        "note": "Pria tersebut berpendapat orang-orang di kota ini ramah dan nyaman ditinggali, serta pemandangannya indah."
+      },
+      {
+        "id": "L7",
+        "inst": "かいわを きいて、しつもんに こたえなさい。",
+        "lang1": "Dengarkan percakapan berikut, lalu pilihlah jawaban yang paling tepat.",
+        "prompt": "<ruby>南<rt>みなみ</rt></ruby>スポーツセンターはどうですか。",
+        "passage": null,
+        "image": null,
+        "audioUrl": "audio/paket1/Y_[05-10]_kiku1.mp3",
+        "audioText": "女1：休みの日にどこか行きたいんですが、いいところがありますか。\n女2：そうねえ。スポーツは好き？\n女1：はい。\n女2：じゃあ、南スポーツセンターとかはどう？\n女1：スポーツセンター？\n女2：建物は古いけど安くていいわよ。\n女1：そうですか。",
+        "options": [
+          "新しくて高いです",
+          "広くてとてもきれいです",
+          "建物は古いですが、安くていいです",
+          "駅に近くていつも人が多いです"
+        ],
+        "ans": 2,
+        "note": "Minami Sports Center direkomendasikan karena meskipun bangunannya tua, biayanya murah dan bagus (建物は古いけど安くていいわよ)."
+      },
+      {
+        "id": "L8",
+        "inst": "かいわを きいて、しつもんに こたえなさい。",
+        "lang1": "Dengarkan percakapan berikut, lalu pilihlah jawaban yang paling tepat.",
+        "prompt": "マリンモールについて<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。",
+        "passage": null,
+        "image": null,
+        "audioUrl": "audio/paket1/Y_[05-11]_kiku2.mp3",
+        "audioText": "男1：休みの日にどこか行きたいんですが、いいところがありますか。\n男2：そうだなあ。この町の人はマリンモールによく行くよ。\n男1：え、それは何ですか。\n男2：ショッピングモール。いろんな店とかレストランとかスーパーとかがあるところ。面白いけど、日曜日は人が多いかな。\n男1：そうですか。一度行ってみます。",
+        "options": [
+          "日曜日はすいていて静かです",
+          "お風呂と食堂だけがあります",
+          "店やレストランがあって面白いですが、日曜日は人が多いです",
+          "スポーツをするための古い建物です"
+        ],
+        "ans": 2,
+        "note": "Marine Mall adalah pusat perbelanjaan dengan berbagai toko, restoran, dan supermarket. Menarik, tetapi pada hari Minggu ramai pengunjung (日曜日は人が多いかな)."
+      },
+      {
+        "id": "L9",
+        "inst": "かいわを きいて、しつもんに こたえなさい。",
+        "lang1": "Dengarkan percakapan berikut, lalu pilihlah jawaban yang paling tepat.",
+        "prompt": "<ruby>橘公園<rt>たちばなこうえん</rt></ruby>はどうですか。",
+        "passage": null,
+        "image": null,
+        "audioUrl": "audio/paket1/Y_[05-12]_kiku3.mp3",
+        "audioText": "女1：休みの日にどこか行きたいんですが、いいところがありますか。\n女2：そうですね。橘公園はどうですか。\n女1：橘公園ですか。\n女2：ここから自転車で20分くらい。場所は不便だけど綺麗ですよ。\n女1：へえ。\n女2：ぜひ行ってみてください。",
+        "options": [
+          "場所は不便ですが、きれいです",
+          "ここから歩いて5分くらいです",
+          "駅の前でとても便利です",
+          "日曜日は入れません"
+        ],
+        "ans": 0,
+        "note": "Tachibana Park berjarak sekitar 20 menit naik sepeda dari sini. Lokasinya memang kurang strategis (場所は不便だけど), tapi tamannya indah (綺麗ですよ)."
+      },
+      {
+        "id": "L10",
+        "inst": "かいわを きいて、しつもんに こたえなさい。",
+        "lang1": "Dengarkan percakapan berikut, lalu pilihlah jawaban yang paling tepat.",
+        "prompt": "「ゆうゆう<ruby>館<rt>かん</rt></ruby>」は<ruby>何<rt>なに</rt></ruby>をするところですか。",
+        "passage": null,
+        "image": null,
+        "audioUrl": "audio/paket1/Y_[05-13]_kiku4.mp3",
+        "audioText": "男1：休みの日にどこか行きたいんですが、いいところがありますか。\n男2：僕が好きなのはゆうゆう館ですね。広くておすすめです。知ってますか。\n男1：いえ、それ何ですか。\n男2：お風呂ですよ。\n男1：え、お風呂？\n男2：食堂や休憩所もあって、1日ゆっくりできますよ。\n男1：へえ。\n男2：ちょっと遠いけどバスがあります。",
+        "options": [
+          "買い物や映画を楽しむショッピングモールです",
+          "スポーツをする体育館です",
+          "お風呂に入って1日ゆっくりできるところです",
+          "自転車を借りる公園です"
+        ],
+        "ans": 2,
+        "note": "Yuuyuukan adalah tempat pemandian umum (お風呂) yang luas dengan ruang makan dan ruang istirahat, cocok untuk bersantai seharian (1日ゆっくりできますよ)."
+      }
+    ],
+    "reading": [
+      {
+        "id": "R1",
+        "inst": "つぎの ぶんを よんで、しつもんに こたえなさい。",
+        "lang1": "Bacalah teks berikut dan jawablah pertanyaannya.",
+        "prompt": "<ruby>日本人<rt>にほんじん</rt></ruby>が<ruby>昼<rt>ひる</rt></ruby>ごはんによく<ruby>食<rt>た</rt></ruby>べるものは<ruby>何<rt>なに</rt></ruby>ですか。",
+        "passage": "A：<ruby>日本人<rt>にほんじん</rt></ruby>が<ruby>昼<rt>ひる</rt></ruby>ごはんによく<ruby>食<rt>た</rt></ruby>べるものは<ruby>何<rt>なに</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>いますか。<br>B：そうですね。<ruby>日本人<rt>にほんじん</rt></ruby>ならやっぱりおすしでしょう。<br>A：いいえ、ちがうんですよ。<br>B：じゃあ、てんぷらですか。<br>A：いいえ、てんぷらでもないんです。ちょっとからい<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>です。<br>B：わかった！カレーでしょう。<br>A：そうです。この<ruby>間<rt>あいだ</rt></ruby>ざっしで<ruby>読<rt>よ</rt></ruby>んだんですが、カレーだそうです。<br>B：じゃあ、2ばんめはおすしですか。<br>A：そう<ruby>思<rt>おも</rt></ruby>うでしょう。でも、2ばんめもすしじゃないです。ラーメンなんです。<br>B：そうなんですか。<ruby>日本人<rt>にほんじん</rt></ruby>はおすしとてんぷらをよく<ruby>食<rt>た</rt></ruby>べると<ruby>思<rt>おも</rt></ruby>っていました。<br>A：<ruby>私<rt>わたし</rt></ruby>はすしが<ruby>大好<rt>だいす</rt></ruby>きで、<ruby>日本<rt>にほん</rt></ruby>にいたときよく<ruby>食<rt>た</rt></ruby>べました。<br>B：いいですね。わたしも<ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>っておすしをたくさん<ruby>食<rt>た</rt></ruby>べたいです。<br>A：いつか<ruby>行<rt>い</rt></ruby>けるといいですね。<ruby>日本<rt>にほん</rt></ruby>のすしはほんとうにおいしいですから。",
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "ラーメンとてんぷら",
+          "すしとてんぷら",
+          "カレーとラーメン"
+        ],
+        "ans": 2,
+        "note": "Dalam dialog disebutkan makanan makan siang nomor 1 adalah kari (カレー) dan nomor 2 adalah ramen (ラーメン)."
+      },
+      {
+        "id": "R2",
+        "inst": "つぎの ぶんを よんで、しつもんに こたえなさい。",
+        "lang1": "Bacalah teks berikut dan jawablah pertanyaannya.",
+        "prompt": "<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。",
+        "passage": "A：<ruby>日本人<rt>にほんじん</rt></ruby>が<ruby>昼<rt>ひる</rt></ruby>ごはんによく<ruby>食<rt>た</rt></ruby>べるものは<ruby>何<rt>なに</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>いますか。<br>B：そうですね。<ruby>日本人<rt>にほんじん</rt></ruby>ならやっぱりおすしでしょう。<br>A：いいえ、ちがうんですよ。<br>B：じゃあ、てんぷらですか。<br>A：いいえ、てんぷらでもないんです。ちょっとからい<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>です。<br>B：わかった！カレーでしょう。<br>A：そうです。この<ruby>間<rt>あいだ</rt></ruby>ざっしで<ruby>読<rt>よ</rt></ruby>んだんですが、カレーだそうです。<br>B：じゃあ、2ばんめはおすしですか。<br>A：そう<ruby>思<rt>おも</rt></ruby>うでしょう。でも、2ばんめもすしじゃないです。ラーメンなんです。<br>B：そうなんですか。<ruby>日本人<rt>にほんじん</rt></ruby>はおすしとてんぷらをよく<ruby>食<rt>た</rt></ruby>べると<ruby>思<rt>おも</rt></ruby>っていました。<br>A：<ruby>私<rt>わたし</rt></ruby>はすしが<ruby>大好<rt>だいす</rt></ruby>きで、<ruby>日本<rt>にほん</rt></ruby>にいたときよく<ruby>食<rt>た</rt></ruby>べました。<br>B：いいですね。わたしも<ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>っておすしをたくさん<ruby>食<rt>た</rt></ruby>べたいです。<br>A：いつか<ruby>行<rt>い</rt></ruby>けるといいですね。<ruby>日本<rt>にほん</rt></ruby>のすしはほんとうにおいしいですから。",
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "Aさんは日本へ行ったことがありますが、Bさんはありません",
+          "AさんもBさんも日本へ行ったことがありません",
+          "AさんもBさんも日本へ行ったことがあります"
+        ],
+        "ans": 0,
+        "note": "A berkata pernah makan sushi saat berada di Jepang (日本にいたときよく食べました), sedangkan B ingin pergi ke Jepang suatu hari nanti (わたしも日本へ行って…)."
+      },
+      {
+        "id": "R3",
+        "inst": "つぎの ぶんを よんで、しつもんに こたえなさい。",
+        "lang1": "Bacalah teks berikut dan jawablah pertanyaannya.",
+        "prompt": "（33）には<ruby>何<rt>なに</rt></ruby>を<ruby>入<rt>い</rt></ruby>れますか。",
+        "passage": "<ruby>医者<rt>いしゃ</rt></ruby>：どうしましたか。<ruby>川田<rt>かわだ</rt></ruby>さん。<br><ruby>川田<rt>かわだ</rt></ruby>：（ 33 ）。<br><ruby>医者<rt>いしゃ</rt></ruby>：そうですか。いつからですか。<br><ruby>川田<rt>かわだ</rt></ruby>：きのう、ばんごはんを<ruby>食<rt>た</rt></ruby>べてからです。<br><ruby>医者<rt>いしゃ</rt></ruby>：ばんごはんは<ruby>何<rt>なに</rt></ruby>でしたか。<br><ruby>川田<rt>かわだ</rt></ruby>：<ruby>魚<rt>さかな</rt></ruby>と<ruby>野菜<rt>やさい</rt></ruby>です。<ruby>自分<rt>じぶん</rt></ruby>で<ruby>魚<rt>さかな</rt></ruby>をやいて、サラダを<ruby>作<rt>つく</rt></ruby>りました。<br><ruby>医者<rt>いしゃ</rt></ruby>：<ruby>魚<rt>さかな</rt></ruby>は<ruby>古<rt>ふる</rt></ruby>くありませんでしたか。<br><ruby>川田<rt>かわだ</rt></ruby>：さあ、わかりません。でも、とてもおいしかったです。<br><ruby>医者<rt>いしゃ</rt></ruby>：そうですか。じゃあ、そこのベッドにねて、おなかをみせてください。<br><ruby>川田<rt>かわだ</rt></ruby>：はい、ちょっと<ruby>待<rt>ま</rt></ruby>ってください。……これでいいですか。<br><ruby>医者<rt>いしゃ</rt></ruby>：ええ、けっこうです。ここをおしますよ。どうですか。いたいですか。<br><ruby>川田<rt>かわだ</rt></ruby>：はい。<br><ruby>医者<rt>いしゃ</rt></ruby>：そうですか。<ruby>川田<rt>かわだ</rt></ruby>さん、ばんごはんを<ruby>食<rt>た</rt></ruby>べすぎませんでしたか。<br><ruby>川田<rt>かわだ</rt></ruby>：ああ……おいしかったから、ごはんを5はい<ruby>食<rt>た</rt></ruby>べました。<br><ruby>医者<rt>いしゃ</rt></ruby>：ああ、それでいたくなったんですよ。<ruby>薬<rt>くすり</rt></ruby>を<ruby>出<rt>だ</rt></ruby>しますから、<ruby>飲<rt>の</rt></ruby>んでください。",
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "おなかがいたいんです",
+          "おなかがいたいんですから",
+          "おなかがいたいでしょう"
+        ],
+        "ans": 0,
+        "note": "Saat dokter bertanya 'どうしましたか' (Ada keluhan apa?), pasien menjelaskan kondisinya dengan pola <strong>〜んです</strong> → <strong>おなかがいたいんです</strong>."
+      },
+      {
+        "id": "R4",
+        "inst": "つぎの ぶんを よんで、しつもんに こたえなさい。",
+        "lang1": "Bacalah teks berikut dan jawablah pertanyaannya.",
+        "prompt": "<ruby>医者<rt>いしゃ</rt></ruby>は、<ruby>川田<rt>かわだ</rt></ruby>さんの<ruby>病気<rt>びょうき</rt></ruby>のげんいんは<ruby>何<rt>なん</rt></ruby>だと<ruby>言<rt>い</rt></ruby>っていますか。",
+        "passage": "<ruby>医者<rt>いしゃ</rt></ruby>：どうしましたか。<ruby>川田<rt>かわだ</rt></ruby>さん。<br><ruby>川田<rt>かわだ</rt></ruby>：（ 33 ）。<br><ruby>医者<rt>いしゃ</rt></ruby>：そうですか。いつからですか。<br><ruby>川田<rt>かわだ</rt></ruby>：きのう、ばんごはんを<ruby>食<rt>た</rt></ruby>べてからです。<br><ruby>医者<rt>いしゃ</rt></ruby>：ばんごはんは<ruby>何<rt>なに</rt></ruby>でしたか。<br><ruby>川田<rt>かわだ</rt></ruby>：<ruby>魚<rt>さかな</rt></ruby>と<ruby>野菜<rt>やさい</rt></ruby>です。<ruby>自分<rt>じぶん</rt></ruby>で<ruby>魚<rt>さかな</rt></ruby>をやいて、サラダを<ruby>作<rt>つく</rt></ruby>りました。<br><ruby>医者<rt>いしゃ</rt></ruby>：<ruby>魚<rt>さかな</rt></ruby>は<ruby>古<rt>ふる</rt></ruby>くありませんでしたか。<br><ruby>川田<rt>かわだ</rt></ruby>：さあ、わかりません。でも、とてもおいしかったです。<br><ruby>医者<rt>いしゃ</rt></ruby>：そうですか。じゃあ、そこのベッドにねて、おなかをみせてください。<br><ruby>川田<rt>かわだ</rt></ruby>：はい、ちょっと<ruby>待<rt>ま</rt></ruby>ってください。……これでいいですか。<br><ruby>医者<rt>いしゃ</rt></ruby>：ええ、けっこうです。ここをおしますよ。どうですか。いたいですか。<br><ruby>川田<rt>かわだ</rt></ruby>：はい。<br><ruby>医者<rt>いしゃ</rt></ruby>：そうですか。<ruby>川田<rt>かわだ</rt></ruby>さん、ばんごはんを<ruby>食<rt>た</rt></ruby>べすぎませんでしたか。<br><ruby>川田<rt>かわだ</rt></ruby>：ああ……おいしかったから、ごはんを5はい<ruby>食<rt>た</rt></ruby>べました。<br><ruby>医者<rt>いしゃ</rt></ruby>：ああ、それでいたくなったんですよ。<ruby>薬<rt>くすり</rt></ruby>を<ruby>出<rt>だ</rt></ruby>しますから、<ruby>飲<rt>の</rt></ruby>んでください。",
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "ばんごはんを食べなかったこと",
+          "食べすぎたこと",
+          "おなかをおされたこと"
+        ],
+        "ans": 1,
+        "note": "Kawada makan 5 mangkuk nasi karena enak, lalu dokter berkata sakitnya disebabkan makan terlalu banyak (<strong>食べすぎたこと</strong>)."
+      },
+      {
+        "id": "R5",
+        "inst": "つぎの ぶんを よんで、しつもんに こたえなさい。",
+        "lang1": "Bacalah teks berikut dan jawablah pertanyaannya.",
+        "prompt": "この<ruby>町<rt>まち</rt></ruby>のアパートの<ruby>説明<rt>せつめい</rt></ruby>で<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。",
+        "passage": "さいきん<ruby>犬<rt>いぬ</rt></ruby>や<ruby>猫<rt>ねこ</rt></ruby>などのペットと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>住<rt>す</rt></ruby>めるアパートがふえてきています。10<ruby>年前<rt>ねんまえ</rt></ruby>、この<ruby>町<rt>まち</rt></ruby>にはペットと<ruby>住<rt>す</rt></ruby>めるアパートがほとんどありませんでしたが、<ruby>去年<rt>きょねん</rt></ruby>はぜんぶのアパートの<ruby>半分以上<rt>はんぶんいじょう</rt></ruby>になりました。そして、<ruby>今<rt>いま</rt></ruby>もふえつづけているそうです。<br><br><ruby>先月<rt>せんげつ</rt></ruby><ruby>花田<rt>はなだ</rt></ruby>さんとおくさんがこの<ruby>町<rt>まち</rt></ruby>のアパートにひっこしてきました。ひっこしてから、<ruby>犬<rt>いぬ</rt></ruby>2ひきと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。<ruby>花田<rt>はなだ</rt></ruby>さんは65さいで<ruby>仕事<rt>しごと</rt></ruby>をやめてから<ruby>元気<rt>げんき</rt></ruby>がありませんでしたが、<ruby>犬<rt>いぬ</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>にいてきもちが<ruby>明<rt>あか</rt></ruby>るくなったそうです。おくさんは<ruby>体<rt>からだ</rt></ruby>がじょうぶになりました。ひっこす<ruby>前<rt>まえ</rt></ruby>は<ruby>足<rt>あし</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>くて、ほとんど<ruby>家<rt>いえ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にいましたが、<ruby>今<rt>いま</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby><ruby>犬<rt>いぬ</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>にさんぽしています。<ruby>二人<rt>ふたり</rt></ruby>は、いやなことがあっても、かわいい2ひきを<ruby>見<rt>み</rt></ruby>ると<ruby>気持<rt>きも</rt></ruby>ちが<ruby>優<rt>やさ</rt></ruby>しくなって、<ruby>毎日<rt>まいにち</rt></ruby><ruby>楽<rt>たの</rt></ruby>しく<ruby>生活<rt>せいかつ</rt></ruby>できると<ruby>言<rt>い</rt></ruby>っています。<br><br><ruby>私<rt>わたし</rt></ruby>は<ruby>今<rt>いま</rt></ruby>までペットがほしいと<ruby>思<rt>おも</rt></ruby>ったことがありませんでした。ペットは<ruby>毎日<rt>まいにち</rt></ruby><ruby>世話<rt>せわ</rt></ruby>が<ruby>大変<rt>たいへん</rt></ruby>です。<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>やトイレの<ruby>世話<rt>せわ</rt></ruby>があるし、<ruby>病気<rt>びょうき</rt></ruby>のときは<ruby>病院<rt>びょういん</rt></ruby>につれて<ruby>行<rt>い</rt></ruby>かなければなりません。でも、<ruby>花田<rt>はなだ</rt></ruby>さんの<ruby>話<rt>はなし</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>私<rt>わたし</rt></ruby>もペットと<ruby>住<rt>す</rt></ruby>んでみたいと<ruby>思<rt>おも</rt></ruby>いました。",
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "今はどんなアパートでもペットといっしょに住める",
+          "今はほとんどのアパートでペットといっしょに住めない",
+          "今はペットといっしょに住めるアパートのほうが多い"
+        ],
+        "ans": 2,
+        "note": "Tahun lalu apartemen yang boleh memelihara hewan sudah menjadi lebih dari separuh (半分以上), dan terus bertambah. Jadi sekarang lebih banyak yang memperbolehkan."
+      },
+      {
+        "id": "R6",
+        "inst": "つぎの ぶんを よんで、しつもんに こたえなさい。",
+        "lang1": "Bacalah teks berikut dan jawablah pertanyaannya.",
+        "prompt": "<ruby>花田<rt>はなだ</rt></ruby>さんのおくさんの<ruby>説明<rt>せつめい</rt></ruby>で<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。",
+        "passage": "さいきん<ruby>犬<rt>いぬ</rt></ruby>や<ruby>猫<rt>ねこ</rt></ruby>などのペットと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>住<rt>す</rt></ruby>めるアパートがふえてきています。10<ruby>年前<rt>ねんまえ</rt></ruby>、この<ruby>町<rt>まち</rt></ruby>にはペットと<ruby>住<rt>す</rt></ruby>めるアパートがほとんどありませんでしたが、<ruby>去年<rt>きょねん</rt></ruby>はぜんぶのアパートの<ruby>半分以上<rt>はんぶんいじょう</rt></ruby>になりました。そして、<ruby>今<rt>いま</rt></ruby>もふえつづけているそうです。<br><br><ruby>先月<rt>せんげつ</rt></ruby><ruby>花田<rt>はなだ</rt></ruby>さんとおくさんがこの<ruby>町<rt>まち</rt></ruby>のアパートにひっこしてきました。ひっこしてから、<ruby>犬<rt>いぬ</rt></ruby>2ひきと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。<ruby>花田<rt>はなだ</rt></ruby>さんは65さいで<ruby>仕事<rt>しごと</rt></ruby>をやめてから<ruby>元気<rt>げんき</rt></ruby>がありませんでしたが、<ruby>犬<rt>いぬ</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>にいてきもちが<ruby>明<rt>あか</rt></ruby>るくなったそうです。おくさんは<ruby>体<rt>からだ</rt></ruby>がじょうぶになりました。ひっこす<ruby>前<rt>まえ</rt></ruby>は<ruby>足<rt>あし</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>くて、ほとんど<ruby>家<rt>いえ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にいましたが、<ruby>今<rt>いま</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby><ruby>犬<rt>いぬ</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>にさんぽしています。<ruby>二人<rt>ふたり</rt></ruby>は、いやなことがあっても、かわいい2ひきを<ruby>見<rt>み</rt></ruby>ると<ruby>気持<rt>きも</rt></ruby>ちが<ruby>優<rt>やさ</rt></ruby>しくなって、<ruby>毎日<rt>まいにち</rt></ruby><ruby>楽<rt>たの</rt></ruby>しく<ruby>生活<rt>せいかつ</rt></ruby>できると<ruby>言<rt>い</rt></ruby>っています。<br><br><ruby>私<rt>わたし</rt></ruby>は<ruby>今<rt>いま</rt></ruby>までペットがほしいと<ruby>思<rt>おも</rt></ruby>ったことがありませんでした。ペットは<ruby>毎日<rt>まいにち</rt></ruby><ruby>世話<rt>せわ</rt></ruby>が<ruby>大変<rt>たいへん</rt></ruby>です。<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>やトイレの<ruby>世話<rt>せわ</rt></ruby>があるし、<ruby>病気<rt>びょうき</rt></ruby>のときは<ruby>病院<rt>びょういん</rt></ruby>につれて<ruby>行<rt>い</rt></ruby>かなければなりません。でも、<ruby>花田<rt>はなだ</rt></ruby>さんの<ruby>話<rt>はなし</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて、<ruby>私<rt>わたし</rt></ruby>もペットと<ruby>住<rt>す</rt></ruby>んでみたいと<ruby>思<rt>おも</rt></ruby>いました。",
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "足が悪くて、ほとんど家の中にいます",
+          "仕事をやめたので、せいかつが楽しくなりました",
+          "この町にひっこしてから前より元気になりました"
+        ],
+        "ans": 2,
+        "note": "Sebelum pindah istrinya sakit kaki dan hampir selalu di rumah, namun setelah pindah dan berjalan-jalan dengan anjing setiap hari, badannya menjadi sehat/bugar (体がじょうぶになりました)."
+      },
+      {
+        "id": "R7",
+        "inst": "つぎの ぶんを よんで、しつもんに こたえなさい。",
+        "lang1": "Bacalah teks berikut dan jawablah pertanyaannya.",
+        "prompt": "<ruby>日本<rt>にほん</rt></ruby>ではふつう「<ruby>天気<rt>てんき</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>」とはどんな<ruby>日<rt>ひ</rt></ruby>ですか。",
+        "passage": "<ruby>日本<rt>にほん</rt></ruby>では、<ruby>雨<rt>あめ</rt></ruby>がふる<ruby>日<rt>ひ</rt></ruby>は<ruby>天気<rt>てんき</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>と<ruby>言<rt>い</rt></ruby>う。どうして<ruby>日本<rt>にほん</rt></ruby>では<ruby>雨<rt>あめ</rt></ruby>がふる<ruby>日<rt>ひ</rt></ruby>だけ<ruby>天気<rt>てんき</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いと<ruby>言<rt>い</rt></ruby>うのだろうか。もちろん、<ruby>雨<rt>あめ</rt></ruby>がふるとかさをささなければならない。くつがよごれるし、<ruby>鞄<rt>かばん</rt></ruby>もぬれる。でも、<ruby>私<rt>わたし</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きだ。<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>は、<ruby>木<rt>き</rt></ruby>の<ruby>緑<rt>みどり</rt></ruby>がうつくしく<ruby>見<rt>み</rt></ruby>える。<ruby>雨<rt>あめ</rt></ruby>がきたない<ruby>空気<rt>くうき</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>っているようで、はれの<ruby>日<rt>ひ</rt></ruby>よりきれいに<ruby>見<rt>み</rt></ruby>える。また、デパートや<ruby>映画館<rt>えいがかん</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>のほうがすいている。それに、<ruby>私<rt>わたし</rt></ruby>がいつも<ruby>行<rt>い</rt></ruby>くスーパーは<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>のほうがねだんが<ruby>安<rt>やす</rt></ruby>い。<ruby>特<rt>とく</rt></ruby>に<ruby>野菜<rt>やさい</rt></ruby>や<ruby>果物<rt>くだもの</rt></ruby>はとても<ruby>安<rt>やす</rt></ruby>くなるのでうれしい。<br><br><ruby>私<rt>わたし</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>ではなく、<ruby>風<rt>かぜ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>いほうが<ruby>天気<rt>てんき</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いと<ruby>思<rt>おも</rt></ruby>う。<ruby>風<rt>かぜ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>は、よく<ruby>目<rt>め</rt></ruby>にごみが<ruby>入<rt>はい</rt></ruby>ってこまる。それに、<ruby>家<rt>いえ</rt></ruby>にすなが<ruby>入<rt>はい</rt></ruby>ったり、せんたくものがとんだりして、<ruby>大変<rt>たいへん</rt></ruby>だからだ。<ruby>雨<rt>あめ</rt></ruby>がふると<ruby>天気<rt>てんき</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いと<ruby>言<rt>い</rt></ruby>われるけれど、<ruby>私<rt>わたし</rt></ruby>は<ruby>天気<rt>てんき</rt></ruby>がいいか<ruby>悪<rt>わる</rt></ruby>いかは<ruby>雨<rt>あめ</rt></ruby>だけではきめられないと<ruby>思<rt>おも</rt></ruby>う。みなさんはどう<ruby>考<rt>かんが</rt></ruby>えるだろうか。",
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "風が強い日",
+          "雨がふらない日",
+          "雨がふる日"
+        ],
+        "ans": 2,
+        "note": "Kalimat pertama bacaan menyatakan: di Jepang, hari yang turun hujan biasanya disebut hari yang cuacanya buruk (雨がふる日は天気が悪い日と言う)."
+      },
+      {
+        "id": "R8",
+        "inst": "つぎの ぶんを よんで、しつもんに こたえなさい。",
+        "lang1": "Bacalah teks berikut dan jawablah pertanyaannya.",
+        "prompt": "「わたし」はどうして<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きですか。",
+        "passage": "<ruby>日本<rt>にほん</rt></ruby>では、<ruby>雨<rt>あめ</rt></ruby>がふる<ruby>日<rt>ひ</rt></ruby>は<ruby>天気<rt>てんき</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>と<ruby>言<rt>い</rt></ruby>う。どうして<ruby>日本<rt>にほん</rt></ruby>では<ruby>雨<rt>あめ</rt></ruby>がふる<ruby>日<rt>ひ</rt></ruby>だけ<ruby>天気<rt>てんき</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いと<ruby>言<rt>い</rt></ruby>うのだろうか。もちろん、<ruby>雨<rt>あめ</rt></ruby>がふるとかさをささなければならない。くつがよごれるし、<ruby>鞄<rt>かばん</rt></ruby>もぬれる。でも、<ruby>私<rt>わたし</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きだ。<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>は、<ruby>木<rt>き</rt></ruby>の<ruby>緑<rt>みどり</rt></ruby>がうつくしく<ruby>見<rt>み</rt></ruby>える。<ruby>雨<rt>あめ</rt></ruby>がきたない<ruby>空気<rt>くうき</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>っているようで、はれの<ruby>日<rt>ひ</rt></ruby>よりきれいに<ruby>見<rt>み</rt></ruby>える。また、デパートや<ruby>映画館<rt>えいがかん</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>のほうがすいている。それに、<ruby>私<rt>わたし</rt></ruby>がいつも<ruby>行<rt>い</rt></ruby>くスーパーは<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>のほうがねだんが<ruby>安<rt>やす</rt></ruby>い。<ruby>特<rt>とく</rt></ruby>に<ruby>野菜<rt>やさい</rt></ruby>や<ruby>果物<rt>くだもの</rt></ruby>はとても<ruby>安<rt>やす</rt></ruby>くなるのでうれしい。<br><br><ruby>私<rt>わたし</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>ではなく、<ruby>風<rt>かぜ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>いほうが<ruby>天気<rt>てんき</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いと<ruby>思<rt>おも</rt></ruby>う。<ruby>風<rt>かぜ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>は、よく<ruby>目<rt>め</rt></ruby>にごみが<ruby>入<rt>はい</rt></ruby>ってこまる。それに、<ruby>家<rt>いえ</rt></ruby>にすなが<ruby>入<rt>はい</rt></ruby>ったり、せんたくものがとんだりして、<ruby>大変<rt>たいへん</rt></ruby>だからだ。<ruby>雨<rt>あめ</rt></ruby>がふると<ruby>天気<rt>てんき</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いと<ruby>言<rt>い</rt></ruby>われるけれど、<ruby>私<rt>わたし</rt></ruby>は<ruby>天気<rt>てんき</rt></ruby>がいいか<ruby>悪<rt>わる</rt></ruby>いかは<ruby>雨<rt>あめ</rt></ruby>だけではきめられないと<ruby>思<rt>おも</rt></ruby>う。みなさんはどう<ruby>考<rt>かんが</rt></ruby>えるだろうか。",
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "くつやかばんがきれいになるから",
+          "いつものけしきがきれいに見えるから",
+          "野菜やくだものがおいしいから"
+        ],
+        "ans": 1,
+        "note": "Penulis menyukai hari hujan karena hijaunya pepohonan tampak indah, seolah hujan mencuci udara kotor sehingga tampak lebih indah dari hari cerah."
+      },
+      {
+        "id": "R9",
+        "inst": "つぎの ぶんを よんで、しつもんに こたえなさい。",
+        "lang1": "Bacalah teks berikut dan jawablah pertanyaannya.",
+        "prompt": "おまつりのひに<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>何<rt>なに</rt></ruby>をしますか。",
+        "passage": "<ruby>私<rt>わたし</rt></ruby>の<ruby>町<rt>まち</rt></ruby>は、<ruby>秋<rt>あき</rt></ruby>のおまつりで<ruby>有名<rt>ゆうめい</rt></ruby>だ。このおまつりは、こめや<ruby>野菜<rt>やさい</rt></ruby>がたくさんできたことをよろこぶもので、<ruby>毎年<rt>まいとし</rt></ruby>10<ruby>月<rt>がつ</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>われる。<br><br>この<ruby>日<rt>ひ</rt></ruby>、<ruby>町<rt>まち</rt></ruby>の<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>水<rt>みず</rt></ruby>をあびて<ruby>白<rt>しろ</rt></ruby>い<ruby>服<rt>ふく</rt></ruby>を<ruby>着<rt>き</rt></ruby>る。そして、<ruby>山<rt>やま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>の<ruby>神社<rt>じんじゃ</rt></ruby>まで<ruby>走<rt>はし</rt></ruby>る。<ruby>一番先<rt>いちばんさき</rt></ruby>に<ruby>神社<rt>じんじゃ</rt></ruby>についた<ruby>人<rt>ひと</rt></ruby>が<ruby>一番強<rt>いちばんつよ</rt></ruby>い<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>だ。<ruby>一番<rt>いちばん</rt></ruby>になろうとして、みんな<ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>走<rt>はし</rt></ruby>る。さいごの<ruby>人<rt>ひと</rt></ruby>が<ruby>神社<rt>じんじゃ</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いてから、みんなでお<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んで、<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>野菜料理<rt>やさいりょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べる。みんなたくさん<ruby>食<rt>た</rt></ruby>べるから、<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>前<rt>まえ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>から<ruby>寝<rt>ね</rt></ruby>ないで<ruby>野菜料理<rt>やさいりょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る。お<ruby>祭<rt>まつ</rt></ruby>りの<ruby>日<rt>ひ</rt></ruby>には<ruby>町<rt>まち</rt></ruby>じゅうの<ruby>子<rt>こ</rt></ruby>どもたちが<ruby>神社<rt>じんじゃ</rt></ruby>に<ruby>集<rt>あつ</rt></ruby>まって<ruby>大人<rt>おとな</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>楽<rt>たの</rt></ruby>しむ。<ruby>歌<rt>うた</rt></ruby>やおどりが<ruby>上手<rt>じょうず</rt></ruby>な<ruby>子<rt>こ</rt></ruby>どもが、みんなの<ruby>前<rt>まえ</rt></ruby>で<ruby>歌<rt>うた</rt></ruby>ったりおどったりする。この<ruby>子<rt>こ</rt></ruby>どもたちは2か<ruby>月前<rt>げつまえ</rt></ruby>にえらばれて、<ruby>毎日練習<rt>まいにちれんしゅう</rt></ruby>するので、<ruby>歌<rt>うた</rt></ruby>もおどりもとてもりっぱだ。",
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "走る前にみんなで飲んだり食べたりする",
+          "神社までできるだけはやく走る",
+          "白い服を着てから水をあびる"
+        ],
+        "ans": 1,
+        "note": "Para pria menyiram air lalu memakai baju putih, kemudian berlomba lari secepat mungkin ke kuil di atas gunung (山の上の神社まで走る)."
+      },
+      {
+        "id": "R10",
+        "inst": "つぎの ぶんを よんで、しつもんに こたえなさい。",
+        "lang1": "Bacalah teks berikut dan jawablah pertanyaannya.",
+        "prompt": "この<ruby>町<rt>まち</rt></ruby>では<ruby>秋<rt>あき</rt></ruby>にどんなおまつりをしますか。",
+        "passage": "<ruby>私<rt>わたし</rt></ruby>の<ruby>町<rt>まち</rt></ruby>は、<ruby>秋<rt>あき</rt></ruby>のおまつりで<ruby>有名<rt>ゆうめい</rt></ruby>だ。このおまつりは、こめや<ruby>野菜<rt>やさい</rt></ruby>がたくさんできたことをよろこぶもので、<ruby>毎年<rt>まいとし</rt></ruby>10<ruby>月<rt>がつ</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>われる。<br><br>この<ruby>日<rt>ひ</rt></ruby>、<ruby>町<rt>まち</rt></ruby>の<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>水<rt>みず</rt></ruby>をあびて<ruby>白<rt>しろ</rt></ruby>い<ruby>服<rt>ふく</rt></ruby>を<ruby>着<rt>き</rt></ruby>る。そして、<ruby>山<rt>やま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>の<ruby>神社<rt>じんじゃ</rt></ruby>まで<ruby>走<rt>はし</rt></ruby>る。<ruby>一番先<rt>いちばんさき</rt></ruby>に<ruby>神社<rt>じんじゃ</rt></ruby>についた<ruby>人<rt>ひと</rt></ruby>が<ruby>一番強<rt>いちばんつよ</rt></ruby>い<ruby>男<rt>おとこ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>だ。<ruby>一番<rt>いちばん</rt></ruby>になろうとして、みんな<ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>走<rt>はし</rt></ruby>る。さいごの<ruby>人<rt>ひと</rt></ruby>が<ruby>神社<rt>じんじゃ</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いてから、みんなでお<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んで、<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>野菜料理<rt>やさいりょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べる。みんなたくさん<ruby>食<rt>た</rt></ruby>べるから、<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>前<rt>まえ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>から<ruby>寝<rt>ね</rt></ruby>ないで<ruby>野菜料理<rt>やさいりょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る。お<ruby>祭<rt>まつ</rt></ruby>りの<ruby>日<rt>ひ</rt></ruby>には<ruby>町<rt>まち</rt></ruby>じゅうの<ruby>子<rt>こ</rt></ruby>どもたちが<ruby>神社<rt>じんじゃ</rt></ruby>に<ruby>集<rt>あつ</rt></ruby>まって<ruby>大人<rt>おとな</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>楽<rt>たの</rt></ruby>しむ。<ruby>歌<rt>うた</rt></ruby>やおどりが<ruby>上手<rt>じょうず</rt></ruby>な<ruby>子<rt>こ</rt></ruby>どもが、みんなの<ruby>前<rt>まえ</rt></ruby>で<ruby>歌<rt>うた</rt></ruby>ったりおどったりする。この<ruby>子<rt>こ</rt></ruby>どもたちは2か<ruby>月前<rt>げつまえ</rt></ruby>にえらばれて、<ruby>毎日練習<rt>まいにちれんしゅう</rt></ruby>するので、<ruby>歌<rt>うた</rt></ruby>もおどりもとてもりっぱだ。",
+        "image": null,
+        "audioUrl": null,
+        "audioText": null,
+        "options": [
+          "こめや野菜ができたことをよろこぶおまつり",
+          "子どもの歌やおどりを上手にするためのおまつり",
+          "みんなで特別な野菜料理を食べるためのおまつり"
+        ],
+        "ans": 0,
+        "note": "Disebutkan di awal paragraf: festival ini diadakan untuk merayakan panen beras dan sayuran yang melimpah (こめや野菜がたくさんできたことをよろこぶもの)."
+      }
+    ]
+  }
+}
