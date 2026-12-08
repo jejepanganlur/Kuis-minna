@@ -33,10 +33,12 @@
     }
     .jft-option-box:hover { background: #F1F5F9; }
     .jft-option-box.selected {
-      background: #ECFCCB;
-      border-color: #5C7A1E;
-      box-shadow: inset 0 0 0 1px #5C7A1E;
+      background: #3F6212;
+      color: #FFFFFF;
+      border-color: #365314;
+      box-shadow: inset 0 0 0 1px #365314;
     }
+    .jft-option-box.selected span { color: #FFFFFF !important; }
     .jft-num-btn {
       background-color: #FFFFFF;
       color: #1E293B;
@@ -1142,7 +1144,7 @@
 
     function updateRailProgress() {
       const activeId = activeSections[secIdx]?.id;
-      JFT_SECTIONS.forEach((sec, idx) => {
+      (activeSections && activeSections.length ? activeSections : JFT_SECTIONS).forEach((sec, idx) => {
         const mob = document.getElementById('mobSec' + idx);
         if (mob) {
           mob.className = sec.id === activeId
