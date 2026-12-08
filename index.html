@@ -780,9 +780,14 @@
           <div class="space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5"><i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i> Papan Peringkat Peserta</h3>
-              <select id="leaderboardClassFilter" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs">
-                <option value="all">Semua Kelas</option>
-              </select>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select id="leaderboardSessionFilter" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs max-w-[180px]">
+                  <option value="all">Semua Bab (Total Poin)</option>
+                </select>
+                <select id="leaderboardClassFilter" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs">
+                  <option value="all">Semua Kelas</option>
+                </select>
+              </div>
             </div>
             <div id="adminLeaderboard" class="space-y-2"></div>
           </div>
@@ -3573,19 +3578,39 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
 
       // Render Leaderboard
       if (lbEl) {
+        const lbSessEl = document.getElementById('leaderboardSessionFilter');
+        if (lbSessEl && lbSessEl.options.length <= 1) {
+          SESSIONS.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s.id;
+            opt.textContent = (s.title || s.id).replace(/<[^>]+>/g, '');
+            lbSessEl.appendChild(opt);
+          });
+        }
+        const lbSess = lbSessEl?.value || 'all';
         const lbCls = document.getElementById('leaderboardClassFilter')?.value || 'all';
-        const ranked = allAccountNames
-          .filter(u => u !== ADMIN_USER && getUserRole(u) === 'student' && (lbCls === 'all' || (cloudAccountsMap[u]?.class_label || '').trim() === lbCls))
-          .map(u => {
+        const baseUsers = allAccountNames
+          .filter(u => u !== ADMIN_USER && getUserRole(u) === 'student' && (lbCls === 'all' || (cloudAccountsMap[u]?.class_label || '').trim() === lbCls));
+
+        let ranked = [];
+        if (lbSess === 'all') {
+          ranked = baseUsers.map(u => {
             const us = getScoresForAccount(u, usingCloud);
             const ids = Object.keys(us);
-            const avg = ids.length ? Math.round(ids.reduce((a, id) => a + (us[id].best || 0), 0) / ids.length) : 0;
-            return { uname: u, done: ids.length, avg, cls: cloudAccountsMap[u]?.class_label || '' };
-          })
-          .sort((a, b) => (b.avg - a.avg) || (b.done - a.done));
+            const total = ids.reduce((a, id) => a + (us[id].best || 0), 0);
+            const avg = ids.length ? Math.round(total / ids.length) : 0;
+            return { uname: u, done: ids.length, total, avg, cls: cloudAccountsMap[u]?.class_label || '' };
+          }).sort((a, b) => (b.total - a.total) || (b.done - a.done) || (b.avg - a.avg));
+        } else {
+          ranked = baseUsers.map(u => {
+            const us = getScoresForAccount(u, usingCloud);
+            const rec = us[lbSess];
+            return rec ? { uname: u, sessBest: rec.best || 0, sessAttempts: rec.attempts || 1, cls: cloudAccountsMap[u]?.class_label || '' } : null;
+          }).filter(Boolean).sort((a, b) => (b.sessBest - a.sessBest) || (a.sessAttempts - b.sessAttempts));
+        }
 
         lbEl.innerHTML = ranked.length === 0
-          ? `<p class="text-xs text-slate-500 p-3 bg-slate-50 rounded-xl border border-slate-200">Belum ada peserta terdaftar.</p>`
+          ? `<p class="text-xs text-slate-500 p-3 bg-slate-50 rounded-xl border border-slate-200">${lbSess === 'all' ? 'Belum ada peserta terdaftar.' : 'Belum ada peserta yang mengerjakan bab ini.'}</p>`
           : ranked.map((r, i) => `
               <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                 <div class="flex items-center gap-2 min-w-0">
@@ -3593,7 +3618,10 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
                   <button type="button" data-lb-user="${escapeHTML(r.uname)}" class="lb-jump-btn font-bold text-slate-900 hover:text-red-600 hover:underline truncate text-left">${escapeHTML(r.uname)}</button>
                   ${r.cls ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">${escapeHTML(r.cls)}</span>` : ''}
                 </div>
-                <div class="shrink-0"><span class="font-bold text-red-700">${r.done ? r.avg + '/100' : '-'}</span> <span class="text-slate-500">(${r.done}/${SESSIONS.length})</span></div>
+                <div class="shrink-0">${lbSess === 'all'
+                  ? `<span class="font-bold text-red-700">${r.done ? r.total + ' pts' : '-'}</span> <span class="text-slate-500">(${r.done}/${SESSIONS.length} • Rata² ${r.avg})</span>`
+                  : `<span class="font-bold text-red-700">${r.sessBest}/100</span> <span class="text-slate-500">(${r.sessAttempts}× coba)</span>`
+                }</div>
               </div>
             `).join('');
       }
@@ -4133,6 +4161,8 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
         alert('Kode tersimpan secara lokal (gagal sinkron ke cloud).');
       }
     });
+
+    document.getElementById('leaderboardSessionFilter')?.addEventListener('change', renderAdminPanel);
 </script>
 </body>
 </html>
