@@ -83,6 +83,11 @@
             <label for="candidateNameInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wide">Nama Lengkap</label>
             <input id="candidateNameInput" type="text" placeholder="Masukkan nama lengkap Anda..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#7A9E2B]">
           </div>
+        <div>
+          <label for="accessCodeInput" class="block text-xs font-bold text-slate-600 uppercase mb-1">Kode Akses Ujian (Dari Admin)</label>
+          <input id="accessCodeInput" type="text" placeholder="Masukkan kode akses dari admin..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm uppercase font-semibold tracking-wider focus:outline-none focus:ring-2 focus:ring-[#7A9E2B]">
+          <p id="startErrMsg" class="hidden text-xs font-semibold text-rose-600 mt-1.5"></p>
+        </div>
           <div class="mb-3 flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
             <div class="flex items-center gap-2 flex-wrap">
               <label for="paketSelect" class="text-xs font-bold text-slate-700">Paket Soal:</label>
@@ -125,10 +130,7 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
-            <input id="introAutoPlayChk" type="checkbox" checked class="rounded text-[#7A9E2B]">
-            <span>Putar audio Listening otomatis saat soal dibuka (maks. 2×)</span>
-          </label>
+<span></span>
           <button id="startTestBtn" type="button" class="px-6 py-2.5 rounded-lg text-sm font-bold jft-olive text-white hover:bg-[#5C7A1E] shadow transition">
             Start Test &gt;
           </button>
@@ -183,32 +185,28 @@
     <!-- MAIN CBT BODY -->
     <div class="flex-1 flex bg-white overflow-hidden">
       <!-- Far-Left Vertical Section Progress Rail (Desktop/Tablet) -->
-      <aside class="hidden sm:flex flex-col w-14 bg-[#F8FAFC] border-r border-slate-300 py-2 px-1.5 items-center justify-between text-[10px] text-slate-700 shrink-0">
-        <div class="w-full flex flex-col items-center gap-1">
-          <span class="font-medium">Intro</span>
-          <div class="w-1.5 h-10 rounded-full bg-[#7A9E2B]"></div>
-        </div>
-        <div class="w-full flex flex-col items-center gap-1">
+      <aside class="hidden sm:flex flex-col w-14 bg-white border-r border-slate-300 py-3 px-1.5 items-center justify-start gap-2.5 text-[10px] text-slate-700 shrink-0 sticky top-0 self-start">
+        <div class="w-full flex flex-col items-center gap-1 py-1 px-0.5">
           <span id="railLbl0" class="truncate w-full text-center">Scri...</span>
-          <div class="w-1.5 h-14 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
+          <div class="w-1.5 h-12 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
             <div id="railProg0" class="w-full bg-[#7A9E2B] transition-all" style="height: 0%"></div>
           </div>
         </div>
-        <div class="w-full flex flex-col items-center gap-1">
+        <div class="w-full flex flex-col items-center gap-1 py-1 px-0.5">
           <span id="railLbl1" class="truncate w-full text-center">Co...</span>
-          <div class="w-1.5 h-14 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
+          <div class="w-1.5 h-12 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
             <div id="railProg1" class="w-full bg-[#7A9E2B] transition-all" style="height: 0%"></div>
           </div>
         </div>
-        <div class="w-full flex flex-col items-center gap-1">
+        <div class="w-full flex flex-col items-center gap-1 py-1 px-0.5">
           <span id="railLbl2" class="truncate w-full text-center">List...</span>
-          <div class="w-1.5 h-14 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
+          <div class="w-1.5 h-12 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
             <div id="railProg2" class="w-full bg-[#7A9E2B] transition-all" style="height: 0%"></div>
           </div>
         </div>
-        <div class="w-full flex flex-col items-center gap-1">
+        <div class="w-full flex flex-col items-center gap-1 py-1 px-0.5">
           <span id="railLbl3" class="truncate w-full text-center">Rea...</span>
-          <div class="w-1.5 h-14 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
+          <div class="w-1.5 h-12 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
             <div id="railProg3" class="w-full bg-[#7A9E2B] transition-all" style="height: 0%"></div>
           </div>
         </div>
@@ -248,18 +246,15 @@
           </div>
 
           <!-- Listening Audio Bar (Only for Section 3) -->
-          <div id="listeningBox" class="hidden p-4 rounded border border-slate-300 bg-slate-50 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <button id="playAudioBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded text-xs sm:text-sm font-bold jft-olive text-white hover:bg-[#5C7A1E] transition">
-                <span>▶</span>
-                <span id="playAudioLabel">Play Audio</span>
-              </button>
-              <span id="audioPlaysLeft" class="text-xs font-semibold text-slate-600">Plays remaining: 2</span>
+          <div id="listeningBox" class="hidden px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 flex items-center gap-3 max-w-md">
+            <button id="playAudioBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-bold jft-olive text-white hover:bg-[#5C7A1E] shrink-0 transition">
+              <span>▶</span>
+              <span id="playAudioLabel">Play</span>
+            </button>
+            <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="audioProgressBar" class="h-full bg-[#7A9E2B] transition-all duration-150" style="width: 0%"></div>
             </div>
-            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-              <div id="audioProgressBar" class="h-full bg-[#7A9E2B] transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <p id="audioStatusText" class="text-[11px] text-slate-500">Klik Play Audio untuk mendengarkan percakapan bahasa Jepang.</p>
+            <span id="audioPlaysLeft" class="text-[11px] font-bold text-slate-600 shrink-0">Sisa: 2×</span>
           </div>
 
           <!-- Illustration Box (When Question Has Illustration) -->
@@ -1067,14 +1062,66 @@
     });
     loadSelectedPaket(document.getElementById('paketSelect').value);
 
-    function startExamTimer() {
+    const JFT_SESSION_KEY = 'jejepangan_lur_jft_active_session_v1';
+    const JFT_SB_URL = 'https://kwxefeynefwjnhvfaiyy.supabase.co';
+    const JFT_SB_KEY = 'sb_publishable_rxy3N2kkz4KnDGmbhkdkKA_dzVgZ2DM';
+
+    function saveExamSession() {
+      try {
+        if (!activeSections || !activeSections.length) return;
+        const payload = {
+          candidateName,
+          mode,
+          activeSections,
+          secIdx,
+          qIdx,
+          answers,
+          flags,
+          audioPlays,
+          secSecondsLeft
+        };
+        localStorage.setItem(JFT_SESSION_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function clearExamSession() {
+      try { localStorage.removeItem(JFT_SESSION_KEY); } catch (e) {}
+    }
+
+    async function verifyAccessCode(enteredCode) {
+      const clean = (enteredCode || '').trim().toUpperCase();
+      let cfg = null;
+      try {
+        const res = await fetch(`${JFT_SB_URL}/rest/v1/lur_settings?key=eq.jft_access_code&select=value`, {
+          headers: { 'apikey': JFT_SB_KEY, 'Authorization': 'Bearer ' + JFT_SB_KEY }
+        });
+        if (res.ok) {
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows[0]?.value) cfg = rows[0].value;
+        }
+      } catch (e) {}
+      if (!cfg) {
+        try {
+          const local = localStorage.getItem('jejepangan_lur_jft_code_v1');
+          if (local) cfg = JSON.parse(local);
+        } catch (e) {}
+      }
+      if (!cfg || !cfg.active || !cfg.code) return { ok: true };
+      if (clean === String(cfg.code).trim().toUpperCase()) return { ok: true };
+      return { ok: false, msg: 'Kode akses salah atau belum diisi. Minta kode aktif dari Admin.' };
+    }
+
+    function startExamTimer(resumeExisting = false) {
       if (secTimerId) clearInterval(secTimerId);
-      secSecondsLeft = mode === 'full' ? (60 * 60) : activeSections[secIdx].durationSec;
+      if (!resumeExisting) {
+        secSecondsLeft = mode === 'full' ? (60 * 60) : activeSections[secIdx].durationSec;
+      }
       const lbl = document.getElementById('timerHeaderLabel');
       if (lbl) lbl.textContent = mode === 'full' ? 'Test Time Remaining' : 'Section Time Remaining';
       document.getElementById('sectionTimerDisplay').textContent = formatHMS(secSecondsLeft);
       secTimerId = setInterval(() => {
         secSecondsLeft--;
+        saveExamSession();
         document.getElementById('sectionTimerDisplay').textContent = formatHMS(secSecondsLeft);
         if ([1800, 900, 600, 300].includes(secSecondsLeft)) {
           const mins = Math.round(secSecondsLeft / 60);
@@ -1166,10 +1213,10 @@
       if (q.audioUrl || q.audioText) {
         listBox.classList.remove('hidden');
         if (audioPlays[q.id] === undefined) audioPlays[q.id] = 2;
-        document.getElementById('audioPlaysLeft').textContent = `Plays remaining: ${audioPlays[q.id]}`;
+        document.getElementById('audioPlaysLeft').textContent = `Sisa: ${audioPlays[q.id]}×`;
         document.getElementById('playAudioBtn').disabled = audioPlays[q.id] <= 0;
         document.getElementById('audioProgressBar').style.width = '0%';
-        document.getElementById('audioStatusText').textContent = 'Klik Play Audio untuk mendengarkan percakapan bahasa Jepang.';
+        // status: 'Klik Play Audio untuk mendengarkan percakapan bahasa Jepang.';
       } else {
         listBox.classList.add('hidden');
       }
@@ -1232,7 +1279,8 @@
 
       renderQuestionNumbers();
       updateRailProgress();
-      if ((q.audioUrl || q.audioText) && autoPlayListening && (audioPlays[q.id] || 0) > 0) {
+      saveExamSession();
+      if (false) {
         setTimeout(() => {
           if (activeSections[secIdx]?.questions[qIdx]?.id === q.id) {
             document.getElementById('playAudioBtn').click();
@@ -1277,6 +1325,7 @@
 
     function showResults() {
       stopTimers();
+      clearExamSession();
       document.getElementById('examScreen').classList.add('hidden');
       document.getElementById('resultScreen').classList.remove('hidden');
       document.getElementById('resAdminReviewWrap').classList.add('hidden');
@@ -1382,10 +1431,33 @@
     });
 
     // Event Bindings
-    document.getElementById('startTestBtn').addEventListener('click', () => {
-      candidateName = document.getElementById('candidateNameInput').value.trim() || 'USER';
+    document.getElementById('startTestBtn').addEventListener('click', async () => {
+      const nameVal = document.getElementById('candidateNameInput').value.trim();
+      const codeVal = document.getElementById('accessCodeInput')?.value || '';
+      const errEl = document.getElementById('startErrMsg');
+      if (errEl) errEl.classList.add('hidden');
+
+      if (!nameVal) {
+        if (errEl) { errEl.textContent = 'Silakan isi Nama Lengkap terlebih dahulu.'; errEl.classList.remove('hidden'); }
+        return;
+      }
+
+      const btn = document.getElementById('startTestBtn');
+      const oldTxt = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+      const chk = await verifyAccessCode(codeVal);
+      btn.disabled = false;
+      btn.textContent = oldTxt;
+
+      if (!chk.ok) {
+        if (errEl) { errEl.textContent = chk.msg; errEl.classList.remove('hidden'); }
+        return;
+      }
+
+      candidateName = nameVal;
       mode = document.getElementById('startModeSelect').value;
-      autoPlayListening = document.getElementById('introAutoPlayChk').checked;
+      autoPlayListening = false;
       const sourceSections = (loadedPaketSections && loadedPaketSections.length) ? loadedPaketSections : JFT_SECTIONS;
       activeSections = mode === 'full' ? sourceSections.slice() : [sourceSections[Number(mode)] || sourceSections[0]];
       secIdx = 0;
@@ -1399,8 +1471,9 @@
       document.getElementById('examScreen').classList.remove('hidden');
       document.getElementById('sectionIntroBox').classList.add('hidden');
       document.getElementById('questionContentWrap').classList.remove('hidden');
-      startExamTimer();
+      startExamTimer(false);
       renderQuestion();
+      saveExamSession();
     });
 
     document.getElementById('langToggleBtn').addEventListener('click', () => {
@@ -1412,12 +1485,12 @@
       if (!q || (!q.audioUrl && !q.audioText)) return;
       if ((audioPlays[q.id] || 0) <= 0) return;
       audioPlays[q.id]--;
-      document.getElementById('audioPlaysLeft').textContent = `Plays remaining: ${audioPlays[q.id]}`;
+      document.getElementById('audioPlaysLeft').textContent = `Sisa: ${audioPlays[q.id]}×`;
       if (audioPlays[q.id] <= 0) document.getElementById('playAudioBtn').disabled = true;
 
       stopCurrentAudio();
       const bar = document.getElementById('audioProgressBar');
-      const statusTxt = document.getElementById('audioStatusText');
+      const statusTxt = { textContent: '' };
 
       const playTtsFallback = () => {
         if (!q.audioText || !window.speechSynthesis) {
@@ -1461,7 +1534,7 @@
         audio.play().catch((err) => {
           if (err && err.name === 'NotAllowedError') {
             audioPlays[q.id]++;
-            document.getElementById('audioPlaysLeft').textContent = `Plays remaining: ${audioPlays[q.id]}`;
+            document.getElementById('audioPlaysLeft').textContent = `Sisa: ${audioPlays[q.id]}×`;
             document.getElementById('playAudioBtn').disabled = false;
             bar.style.width = '0%';
             statusTxt.textContent = 'Ketuk Play Audio untuk memutar audio.';
@@ -1494,6 +1567,7 @@
       flags[q.id] = !flags[q.id];
       document.getElementById('flagBtn').classList.toggle('bg-amber-500', Boolean(flags[q.id]));
       renderQuestionNumbers();
+      saveExamSession();
     });
 
     document.getElementById('finishSectionBtn').addEventListener('click', () => {
@@ -1553,12 +1627,41 @@
     });
 
     document.getElementById('retakeBtn').addEventListener('click', () => {
+      clearExamSession();
       document.getElementById('startTestBtn').click();
     });
     document.getElementById('backIntroBtn').addEventListener('click', () => {
+      clearExamSession();
       document.getElementById('resultScreen').classList.add('hidden');
       document.getElementById('introScreen').classList.remove('hidden');
     });
-  </script>
+  
+    (function restoreSavedJftSession() {
+      try {
+        const raw = localStorage.getItem(JFT_SESSION_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (!s || !Array.isArray(s.activeSections) || !s.activeSections.length || !(s.secSecondsLeft > 0)) return;
+        candidateName = s.candidateName || 'USER';
+        mode = s.mode || 'full';
+        autoPlayListening = false;
+        activeSections = s.activeSections;
+        secIdx = Number(s.secIdx) || 0;
+        qIdx = Number(s.qIdx) || 0;
+        answers = s.answers || {};
+        flags = s.flags || {};
+        audioPlays = s.audioPlays || {};
+        secSecondsLeft = Number(s.secSecondsLeft);
+
+        document.getElementById('introScreen').classList.add('hidden');
+        document.getElementById('resultScreen').classList.add('hidden');
+        document.getElementById('examScreen').classList.remove('hidden');
+        document.getElementById('sectionIntroBox').classList.add('hidden');
+        document.getElementById('questionContentWrap').classList.remove('hidden');
+        startExamTimer(true);
+        renderQuestion();
+      } catch (e) {}
+    })();
+</script>
 </body>
 </html>

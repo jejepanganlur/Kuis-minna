@@ -499,6 +499,21 @@
 
         <!-- TAB 1: AKUN, KELOMPOK & AKSI MASSAL -->
         <div id="adminTabAccounts" class="space-y-4">
+          <div class="p-3.5 rounded-2xl bg-[#F7FEE7] border border-[#BEF264] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <p class="text-xs font-bold text-[#365314]">Kode Akses Simulasi JFT-Basic</p>
+              <p class="text-[11px] text-slate-600">Siswa wajib memasukkan kode ini sebelum memulai simulasi JFT.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="adminJftCodeInp" type="text" placeholder="Contoh: JFT2026" class="w-28 sm:w-32 px-2.5 py-1.5 text-xs font-bold uppercase bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#65A30D]">
+              <button id="adminJftRandBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Acak</button>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer px-1">
+                <input id="adminJftCodeActive" type="checkbox" class="rounded text-[#65A30D]">
+                <span>Aktif</span>
+              </label>
+              <button id="adminJftSaveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#65A30D] text-white hover:bg-[#4D7C0F] transition">Simpan Kode</button>
+            </div>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
             <div class="relative sm:col-span-4">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -1039,6 +1054,7 @@
     let cloudConnected = false;
     let cloudSettings = {
       announcement: '',
+      jftAccessCode: { code: '', active: false },
       groupAnnouncements: {},
       lockedSessions: [],
       accessRules: { global: {}, groups: {}, users: {} },
@@ -1199,6 +1215,14 @@
       if (setRes.ok && Array.isArray(setRes.data)) {
         setRes.data.forEach(row => {
           if (row.key === 'announcement') cloudSettings.announcement = row.value?.text || '';
+          if (row.key === 'jft_access_code') {
+            cloudSettings.jftAccessCode = { code: '', active: false, ...(row.value || {}) };
+            try { localStorage.setItem('jejepangan_lur_jft_code_v1', JSON.stringify(cloudSettings.jftAccessCode)); } catch (e) {}
+            const ci = document.getElementById('adminJftCodeInp');
+            const ca = document.getElementById('adminJftCodeActive');
+            if (ci) ci.value = cloudSettings.jftAccessCode.code || '';
+            if (ca) ca.checked = Boolean(cloudSettings.jftAccessCode.active);
+          }
           if (row.key === 'group_announcements') cloudSettings.groupAnnouncements = row.value || {};
           if (row.key === 'locked_sessions') cloudSettings.lockedSessions = Array.isArray(row.value?.ids) ? row.value.ids : [];
           if (row.key === 'access_rules') cloudSettings.accessRules = { global: {}, groups: {}, users: {}, ...(row.value || {}) };
@@ -4087,6 +4111,28 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
     } else {
       showView('landing');
     }
-  </script>
+  
+    document.getElementById('adminJftRandBtn')?.addEventListener('click', () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = 'JFT-';
+      for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      const ci = document.getElementById('adminJftCodeInp');
+      if (ci) ci.value = code;
+    });
+    document.getElementById('adminJftSaveBtn')?.addEventListener('click', async () => {
+      const code = (document.getElementById('adminJftCodeInp')?.value || '').trim().toUpperCase();
+      const active = Boolean(document.getElementById('adminJftCodeActive')?.checked);
+      if (active && !code) { alert('Masukkan kode akses terlebih dahulu sebelum mengaktifkan.'); return; }
+      const valObj = { code, active };
+      cloudSettings.jftAccessCode = valObj;
+      try { localStorage.setItem('jejepangan_lur_jft_code_v1', JSON.stringify(valObj)); } catch (e) {}
+      const res = await saveCloudSetting('jft_access_code', valObj);
+      if (res && res.ok) {
+        alert(active ? `Kode akses JFT "${code}" aktif dan tersimpan!` : 'Kewajiban kode akses JFT dinonaktifkan.');
+      } else {
+        alert('Kode tersimpan secara lokal (gagal sinkron ke cloud).');
+      }
+    });
+</script>
 </body>
 </html>
