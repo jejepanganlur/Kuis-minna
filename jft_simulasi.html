@@ -106,19 +106,19 @@
           <p class="font-bold text-slate-900">Struktur Ujian JFT-Basic Asli (50 Soal • 4 Section • Skala 250):</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <div class="p-2.5 bg-white rounded border border-slate-200">
-              <span class="font-bold text-[#5C7A1E]">1. Script &amp; Vocabulary</span> (13 soal)
+              <span class="font-bold text-[#5C7A1E]">1. Script &amp; Vocabulary</span> <span id="introSecCnt0">(25 soal)</span>
               <p class="text-slate-500 mt-0.5">Membaca kanji, memilih kanji, dan kosakata bergambar.</p>
             </div>
             <div class="p-2.5 bg-white rounded border border-slate-200">
-              <span class="font-bold text-[#5C7A1E]">2. Conversation &amp; Expression</span> (13 soal)
+              <span class="font-bold text-[#5C7A1E]">2. Conversation &amp; Expression</span> <span id="introSecCnt1">(5 soal)</span>
               <p class="text-slate-500 mt-0.5">Melengkapi percakapan sehari-hari dengan ungkapan tepat.</p>
             </div>
             <div class="p-2.5 bg-white rounded border border-slate-200">
-              <span class="font-bold text-[#5C7A1E]">3. Listening Comprehension</span> (12 soal • 15 menit)
+              <span class="font-bold text-[#5C7A1E]">3. Listening Comprehension</span> <span id="introSecCnt2">(10 soal)</span>
               <p class="text-slate-500 mt-0.5">Audio percakapan bahasa Jepang (maks. 2× putar per soal).</p>
             </div>
             <div class="p-2.5 bg-white rounded border border-slate-200">
-              <span class="font-bold text-[#5C7A1E]">4. Reading Comprehension</span> (12 soal • 15 menit)
+              <span class="font-bold text-[#5C7A1E]">4. Reading Comprehension</span> <span id="introSecCnt3">(10 soal)</span>
               <p class="text-slate-500 mt-0.5">Membaca pengumuman, jadwal, pesan, dan brosur singkat.</p>
             </div>
           </div>
@@ -1007,8 +1007,15 @@
 
     async function loadSelectedPaket(val) {
       const statusEl = document.getElementById('paketLoadStatus');
+      const updateIntroCounts = (secs) => {
+        secs.forEach((s, i) => {
+          const el = document.getElementById('introSecCnt' + i);
+          if (el) el.textContent = `(${s.questions.length} soal)`;
+        });
+      };
       if (val === 'demo') {
         loadedPaketSections = null;
+        updateIntroCounts(JFT_SECTIONS);
         if (statusEl) {
           statusEl.textContent = 'Paket Demo siap';
           statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
@@ -1035,6 +1042,7 @@
           durationSec: sd.durationSec,
           questions: (data.sections && data.sections[sd.id]) ? data.sections[sd.id] : []
         })).filter(s => s.questions.length > 0);
+        updateIntroCounts(loadedPaketSections);
         const totalQ = loadedPaketSections.reduce((a, s) => a + s.questions.length, 0);
         if (statusEl) {
           statusEl.textContent = `Siap (${totalQ} soal)`;
@@ -1209,7 +1217,7 @@
 
       renderQuestionNumbers();
       updateRailProgress();
-      if (q.audioText && autoPlayListening && (audioPlays[q.id] || 0) > 0) {
+      if ((q.audioUrl || q.audioText) && autoPlayListening && (audioPlays[q.id] || 0) > 0) {
         setTimeout(() => {
           if (activeSections[secIdx]?.questions[qIdx]?.id === q.id) {
             document.getElementById('playAudioBtn').click();
@@ -1242,7 +1250,7 @@
     });
 
     function advanceSection() {
-      if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      stopCurrentAudio();
       if (secIdx < activeSections.length - 1) {
         secIdx++;
         qIdx = 0;
@@ -1355,6 +1363,177 @@
         const err = document.getElementById('admErrMsg');
         if (err) err.classList.remove('hidden');
         return false;
+      });
+    });
+
+    // Event Bindings
+    document.getElementById('startTestBtn').addEventListener('click', () => {
+      candidateName = document.getElementById('candidateNameInput').value.trim() || 'USER';
+      mode = document.getElementById('startModeSelect').value;
+      autoPlayListening = document.getElementById('introAutoPlayChk').checked;
+      const sourceSections = (loadedPaketSections && loadedPaketSections.length) ? loadedPaketSections : JFT_SECTIONS;
+      activeSections = mode === 'full' ? sourceSections.slice() : [sourceSections[Number(mode)] || sourceSections[0]];
+      secIdx = 0;
+      qIdx = 0;
+      answers = {};
+      flags = {};
+      audioPlays = {};
+
+      document.getElementById('introScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.remove('hidden');
+      document.getElementById('sectionIntroBox').classList.add('hidden');
+      document.getElementById('questionContentWrap').classList.remove('hidden');
+      startExamTimer();
+      renderQuestion();
+    });
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      document.getElementById('langHintBox').classList.toggle('hidden');
+    });
+
+    document.getElementById('playAudioBtn').addEventListener('click', () => {
+      const q = activeSections[secIdx].questions[qIdx];
+      if (!q || (!q.audioUrl && !q.audioText)) return;
+      if ((audioPlays[q.id] || 0) <= 0) return;
+      audioPlays[q.id]--;
+      document.getElementById('audioPlaysLeft').textContent = `Plays remaining: ${audioPlays[q.id]}`;
+      if (audioPlays[q.id] <= 0) document.getElementById('playAudioBtn').disabled = true;
+
+      stopCurrentAudio();
+      const bar = document.getElementById('audioProgressBar');
+      const statusTxt = document.getElementById('audioStatusText');
+
+      const playTtsFallback = () => {
+        if (!q.audioText || !window.speechSynthesis) {
+          statusTxt.textContent = 'Audio MP3 gagal dimuat dan browser tidak mendukung TTS.';
+          return;
+        }
+        try {
+          const utter = new SpeechSynthesisUtterance(q.audioText);
+          utter.lang = 'ja-JP';
+          utter.rate = speechRate;
+          bar.style.width = '40%';
+          statusTxt.textContent = 'Memutar audio cadangan (TTS)...';
+          utter.onend = () => {
+            bar.style.width = '100%';
+            statusTxt.textContent = 'Audio selesai diputar.';
+          };
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          statusTxt.textContent = 'Audio tidak didukung di browser ini.';
+        }
+      };
+
+      if (q.audioUrl) {
+        const audio = new Audio(encodeURI(q.audioUrl));
+        audio.playbackRate = speechRate;
+        currentAudioObj = audio;
+        bar.style.width = '5%';
+        statusTxt.textContent = 'Memuat & memutar audio...';
+        audio.addEventListener('timeupdate', () => {
+          if (audio.duration && !isNaN(audio.duration)) {
+            bar.style.width = Math.min(100, Math.round((audio.currentTime / audio.duration) * 100)) + '%';
+          }
+        });
+        audio.addEventListener('ended', () => {
+          bar.style.width = '100%';
+          statusTxt.textContent = 'Audio selesai diputar.';
+        });
+        audio.addEventListener('error', () => {
+          playTtsFallback();
+        });
+        audio.play().catch((err) => {
+          if (err && err.name === 'NotAllowedError') {
+            audioPlays[q.id]++;
+            document.getElementById('audioPlaysLeft').textContent = `Plays remaining: ${audioPlays[q.id]}`;
+            document.getElementById('playAudioBtn').disabled = false;
+            bar.style.width = '0%';
+            statusTxt.textContent = 'Ketuk Play Audio untuk memutar audio.';
+          } else {
+            playTtsFallback();
+          }
+        });
+      } else {
+        playTtsFallback();
+      }
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      if (qIdx > 0) { qIdx--; renderQuestion(); }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      const curSec = activeSections[secIdx];
+      if (qIdx < curSec.questions.length - 1) {
+        qIdx++;
+        renderQuestion();
+      } else {
+        document.getElementById('finishSectionBtn').click();
+      }
+    });
+
+    document.getElementById('flagBtn').addEventListener('click', () => {
+      const q = activeSections[secIdx]?.questions[qIdx];
+      if (!q) return;
+      flags[q.id] = !flags[q.id];
+      document.getElementById('flagBtn').classList.toggle('bg-amber-500', Boolean(flags[q.id]));
+      renderQuestionNumbers();
+    });
+
+    document.getElementById('finishSectionBtn').addEventListener('click', () => {
+      const curSec = activeSections[secIdx];
+      const unanswered = curSec.questions.filter(q => answers[q.id] === undefined).length;
+      const isLast = secIdx >= activeSections.length - 1;
+      const title = isLast ? 'Selesaikan Ujian' : 'Selesaikan Bagian Ini';
+      const warn = unanswered > 0 ? `<p class="text-amber-700 font-semibold">Masih ada ${unanswered} soal belum dijawab di bagian ini.</p>` : '<p class="text-emerald-700 font-semibold">Semua soal di bagian ini sudah dijawab.</p>';
+      openCbtModal(title, `${warn}<p class="text-xs text-slate-600">${isLast ? 'Anda tidak dapat kembali setelah menyelesaikan ujian.' : 'Anda akan lanjut ke bagian berikutnya dan tidak dapat kembali ke bagian ini.'}</p>`, true, () => {
+        advanceSection();
+      });
+    });
+
+    document.getElementById('settingsBtn').addEventListener('click', () => {
+      openCbtModal('Pengaturan Tampilan & Audio', `
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Ukuran Teks Soal</label>
+            <select id="setFontSel" class="w-full px-3 py-1.5 rounded border border-slate-300">
+              <option value="text-sm sm:text-base" ${fontSizeClass === 'text-sm sm:text-base' ? 'selected' : ''}>Kecil</option>
+              <option value="text-base sm:text-lg" ${fontSizeClass === 'text-base sm:text-lg' ? 'selected' : ''}>Normal (Default)</option>
+              <option value="text-lg sm:text-xl" ${fontSizeClass === 'text-lg sm:text-xl' ? 'selected' : ''}>Besar</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Kecepatan Audio</label>
+            <select id="setRateSel" class="w-full px-3 py-1.5 rounded border border-slate-300">
+              <option value="0.85" ${speechRate === 0.85 ? 'selected' : ''}>0.85x (Agak Lambat)</option>
+              <option value="1" ${speechRate === 1 ? 'selected' : ''}>1.0x (Normal)</option>
+              <option value="1.15" ${speechRate === 1.15 ? 'selected' : ''}>1.15x (Cepat)</option>
+            </select>
+          </div>
+        </div>
+      `, true, () => {
+        fontSizeClass = document.getElementById('setFontSel').value;
+        speechRate = Number(document.getElementById('setRateSel').value) || 1;
+        renderQuestion();
+      });
+    });
+
+    document.getElementById('gridOverviewBtn').addEventListener('click', () => {
+      const curSec = activeSections[secIdx];
+      const gridHtml = curSec.questions.map((q, idx) => {
+        const isAns = answers[q.id] !== undefined;
+        const isFlag = Boolean(flags[q.id]);
+        const cls = idx === qIdx ? 'bg-[#BEF264] border-[#4D7C0F] text-slate-900' : (isAns ? 'bg-[#3F6212] border-[#365314] text-white' : 'bg-white border-slate-300 text-slate-800');
+        return `<button type="button" data-jump="${idx}" class="relative py-2 rounded border font-bold text-xs ${cls}">${idx + 1}${isFlag ? '<span class="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-amber-400"></span>' : ''}</button>`;
+      }).join('');
+      openCbtModal(`Daftar Soal: ${curSec.name}`, `<div class="grid grid-cols-5 gap-2">${gridHtml}</div>`, false);
+      document.getElementById('cbtModalBody').querySelectorAll('button[data-jump]').forEach(b => {
+        b.addEventListener('click', () => {
+          qIdx = Number(b.dataset.jump);
+          document.getElementById('cbtModalOverlay').classList.add('hidden');
+          renderQuestion();
+        });
       });
     });
 
