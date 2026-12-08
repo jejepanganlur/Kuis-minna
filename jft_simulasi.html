@@ -1002,7 +1002,7 @@
         } catch (e) {}
         currentAudioObj = null;
       }
-      stopCurrentAudio();
+      if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
     }
 
     async function loadSelectedPaket(val) {
@@ -1125,7 +1125,7 @@
     }
 
     function renderQuestion() {
-      if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      stopCurrentAudio();
       const curSec = activeSections[secIdx];
       const q = curSec.questions[qIdx];
 
