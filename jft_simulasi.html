@@ -1636,6 +1636,19 @@
       document.getElementById('introScreen').classList.remove('hidden');
     });
   
+    
+    (function prefillLoggedInAccountName() {
+      try {
+        const loggedUser = (localStorage.getItem('jejepangan_lur_current_user_v1') || '').trim();
+        const inp = document.getElementById('candidateNameInput');
+        if (loggedUser && inp) {
+          inp.value = loggedUser;
+          inp.readOnly = true;
+          inp.classList.add('bg-slate-100', 'text-slate-700', 'font-semibold', 'cursor-not-allowed');
+        }
+      } catch (e) {}
+    })();
+
     (function restoreSavedJftSession() {
       try {
         const raw = localStorage.getItem(JFT_SESSION_KEY);
