@@ -296,7 +296,7 @@
           <button type="button" data-filter="bab9_17" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Bab 9–17</button>
           <button type="button" data-filter="bab18_25" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Bab 18–25</button>
           <button type="button" data-filter="review" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">Ujian Evaluasi</button>
-          <button type="button" data-filter="jft_n4" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">JFT-Basic &amp; N4</button>
+          <button type="button" data-filter="jft_n4" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">JFT</button>
         </div>
         <div class="relative w-full sm:w-60">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -1634,7 +1634,27 @@
         return;
       }
 
-      sessionGrid.innerHTML = filtered.map(s => {
+      const showJftSimCard = (currentFilter === 'all' || currentFilter === 'jft_n4') && (!q || 'simulasi jft basic a2 paket 1 cbt'.includes(q));
+      const jftSimCardHtml = showJftSimCard ? `
+          <div class="bg-white rounded-2xl p-5 border-2 border-[#7A9E2B] shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold border bg-[#ECFCCB] text-[#365314] border-[#A3E635]">
+                  JFT • Simulasi CBT
+                </span>
+                <span class="text-xs font-semibold text-[#5C7A1E]">50 Soal • 60 Menit</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 leading-snug">Simulasi Ujian JFT-Basic A2 (Paket 1)</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">Simulasi CBT penuh 4 sesi (Script, Conversation, Listening MP3, Reading) dengan skala skor resmi 10–250.</p>
+            </div>
+            <a href="jft_simulasi.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#7A9E2B] text-white hover:bg-[#5C7A1E] shadow-xs transition">
+              <i data-lucide="monitor-play" class="w-4 h-4"></i>
+              Mulai Simulasi JFT
+            </a>
+          </div>
+      ` : '';
+
+      sessionGrid.innerHTML = jftSimCardHtml + filtered.map(s => {
         const rec = scores[s.id];
         const access = checkSessionAccess(s, currentUser);
         const isLocked = !access.allowed;
@@ -1644,7 +1664,7 @@
         const badgeClass = isReview
           ? 'bg-slate-900 text-white border-slate-900'
           : (isJft ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-red-50 text-red-700 border-red-200');
-        const badgeLabel = isReview ? 'Evaluasi' : (isJft ? 'JFT-Basic / N4' : 'Pelajaran');
+        const badgeLabel = isReview ? 'Evaluasi' : (isJft ? 'JFT' : 'Pelajaran');
         const scoreHtml = rec
           ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${rec.best >= 80 ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700'}">Terbaik: ${rec.best}/100</span>`
           : `<span class="text-xs text-slate-400">Belum dikerjakan</span>`;
