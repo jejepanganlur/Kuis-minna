@@ -679,7 +679,10 @@
         if (accRes.ok && Array.isArray(accRes.data) && accRes.data[0]) {
           if (accRes.data[0].role === 'admin') isAdmin = true;
         }
-        const scRes = await sbFetch(`lur_scores?username=eq.${encodeURIComponent(currentUser)}&session_id=like.kotoba_bab*&select=session_id,best_score,last_score,attempts,updated_at`);
+        const [scRes, stRes] = await Promise.all([
+          sbFetch(`lur_scores?username=eq.${encodeURIComponent(currentUser)}&session_id=like.kotoba_bab*&select=session_id,best_score,last_score,attempts,updated_at`),
+          sbFetch(`lur_settings?key=eq.kotoba_state_${encodeURIComponent(currentUser)}&select=value`)
+        ]);
         if (scRes.ok && Array.isArray(scRes.data)) {
           scRes.data.forEach(r => {
             userScores[r.session_id] = {
@@ -690,7 +693,37 @@
             };
           });
         }
+        if (stRes.ok && Array.isArray(stRes.data) && stRes.data[0] && stRes.data[0].value) {
+          try {
+            const st = typeof stRes.data[0].value === 'string' ? JSON.parse(stRes.data[0].value) : stRes.data[0].value;
+            if (st && Array.isArray(st.tuntas)) {
+              st.tuntas.forEach(id => { tuntasMap[id] = true; });
+              saveTuntas();
+            }
+            if (st && st.hard && typeof st.hard === 'object') {
+              hardMap = Object.assign({}, st.hard, hardMap);
+              saveHardMap();
+            }
+          } catch (_) {}
+        }
       }
+    }
+
+    async function syncWordStateToCloud() {
+      if (!currentUser) return;
+      const payload = {
+        tuntas: Object.keys(tuntasMap).filter(k => tuntasMap[k]),
+        hard: hardMap
+      };
+      await sbFetch('lur_settings?on_conflict=key', {
+        method: 'POST',
+        headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+        body: {
+          key: `kotoba_state_${currentUser}`,
+          value: payload,
+          updated_at: new Date().toISOString()
+        }
+      });
     }
 
     async function saveScoreToCloud(sessionId, score) {
@@ -1233,7 +1266,7 @@
 
       const syncEl = document.getElementById('resSyncStatus');
       syncEl.textContent = 'Menyimpan nilai ke cloud...';
-      const res = await saveScoreToCloud(activeChapter.sessionId, score);
+      const [res] = await Promise.all([saveScoreToCloud(activeChapter.sessionId, score), syncWordStateToCloud()]);
       if (res.ok) syncEl.textContent = '✓ Nilai berhasil tersimpan ke server guru.';
       else if (res.reason === 'guest') syncEl.textContent = 'Tersimpan lokal (masuk akun agar nilai terbaca guru).';
       else syncEl.textContent = '⚠ Gagal kirim ke cloud, cek koneksi internet.';
@@ -1346,6 +1379,7 @@
     window.removeHardWord = function(id) {
       delete hardMap[id];
       saveHardMap();
+      syncWordStateToCloud();
       renderChapterHardList();
       renderGlobalHardList();
     };
@@ -1400,6 +1434,7 @@
       if (targetId === chosenId) {
         delete hardMap[targetId];
         saveHardMap();
+        syncWordStateToCloud();
         showToast('Benar! Dihapus dari daftar kata sulit ✓');
       } else {
         showToast('Masih salah — tetap disimpan di kata sulit.');

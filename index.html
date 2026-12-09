@@ -1061,6 +1061,7 @@
     let cloudSettings = {
       announcement: '',
       jftAccessCode: { code: '', active: false },
+      kotobaKkm: 80,
       groupAnnouncements: {},
       lockedSessions: [],
       accessRules: { global: {}, groups: {}, users: {} },
@@ -1235,6 +1236,12 @@
           if (row.key === 'blocked_questions') cloudSettings.blockedQuestions = { global: [], groups: {}, users: {}, ...(row.value || {}) };
           if (row.key === 'extra_attempts') cloudSettings.extraAttempts = row.value || {};
           if (row.key === 'audit_log') cloudSettings.auditLog = Array.isArray(row.value?.items) ? row.value.items : [];
+          if (row.key === 'kotoba_config') {
+            try {
+              const kc = typeof row.value === 'string' ? JSON.parse(row.value) : row.value;
+              if (kc && typeof kc.kkm === 'number') cloudSettings.kotobaKkm = kc.kkm;
+            } catch (e) {}
+          }
         });
         saveLocalSettings();
       }
@@ -1667,6 +1674,11 @@
         return;
       }
 
+      const jftRec = scores['jft_paket1'];
+      const jftBadgeHtml = jftRec
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${jftRec.best >= 200 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">Terbaik: ${jftRec.best}/250 ${jftRec.best >= 200 ? '(Lulus A2)' : ''}</span>`
+        : `<span class="text-xs font-semibold text-[#5C7A1E]">50 Soal • 60 Menit</span>`;
+
       const jftSimCardHtml = showJftSimCard ? `
           <div class="bg-white rounded-2xl p-5 border-2 border-[#7A9E2B] shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
             <div class="space-y-2">
@@ -1674,7 +1686,7 @@
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold border bg-[#ECFCCB] text-[#365314] border-[#A3E635]">
                   JFT • Simulasi CBT
                 </span>
-                <span class="text-xs font-semibold text-[#5C7A1E]">50 Soal • 60 Menit</span>
+                ${jftBadgeHtml}
               </div>
               <h3 class="text-base font-bold text-slate-900 leading-snug">Simulasi Ujian JFT-Basic A2</h3>
               <p class="text-xs text-slate-500 leading-relaxed">Simulasi CBT penuh 4 sesi (Script, Conversation, Listening MP3, Reading) dengan skala skor resmi 10–250.</p>
@@ -1686,6 +1698,15 @@
           </div>
       ` : '';
 
+      let kotobaPassed = 0;
+      for (let kb = 1; kb <= 25; kb++) {
+        const kkmTarget = cloudSettings.kotobaKkm || 80;
+        if (scores['kotoba_bab' + kb] && scores['kotoba_bab' + kb].best >= kkmTarget) kotobaPassed++;
+      }
+      const kotobaBadgeHtml = kotobaPassed > 0
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Lulus: ${kotobaPassed}/25 Bab</span>`
+        : `<span class="text-xs font-semibold text-rose-600">Bab 1–25</span>`;
+
       const kotobaCardHtml = showKotobaCard ? `
           <div class="bg-white rounded-2xl p-5 border-2 border-rose-500 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
             <div class="space-y-2">
@@ -1693,7 +1714,7 @@
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold border bg-rose-50 text-rose-700 border-rose-200">
                   Kotoba • Hafalan &amp; Kuis
                 </span>
-                <span class="text-xs font-semibold text-rose-600">Bab 1–25</span>
+                ${kotobaBadgeHtml}
               </div>
               <h3 class="text-base font-bold text-slate-900 leading-snug">Latihan &amp; Kuis Kotoba (Minna + Irodori)</h3>
               <p class="text-xs text-slate-500 leading-relaxed">Flashcard interaktif dengan suara Jepang, kuis kelulusan berjenjang per bab, Speed Drill 60 detik, dan review kata sulit.</p>
@@ -3608,6 +3629,16 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
             opt.textContent = (s.title || s.id).replace(/<[^>]+>/g, '');
             lbSessEl.appendChild(opt);
           });
+          const jftOpt = document.createElement('option');
+          jftOpt.value = 'jft_paket1';
+          jftOpt.textContent = 'Simulasi JFT-Basic A2 (Skor 10–250)';
+          lbSessEl.appendChild(jftOpt);
+          for (let kb = 1; kb <= 25; kb++) {
+            const kOpt = document.createElement('option');
+            kOpt.value = 'kotoba_bab' + kb;
+            kOpt.textContent = 'Kotoba Bab ' + kb;
+            lbSessEl.appendChild(kOpt);
+          }
         }
         const lbSess = lbSessEl?.value || 'all';
         const lbCls = document.getElementById('leaderboardClassFilter')?.value || 'all';
@@ -3616,9 +3647,10 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
 
         let ranked = [];
         if (lbSess === 'all') {
+          const sessionIdSet = new Set(SESSIONS.map(s => s.id));
           ranked = baseUsers.map(u => {
             const us = getScoresForAccount(u, usingCloud);
-            const ids = Object.keys(us);
+            const ids = Object.keys(us).filter(id => sessionIdSet.has(id));
             const total = ids.reduce((a, id) => a + (us[id].best || 0), 0);
             const avg = ids.length ? Math.round(total / ids.length) : 0;
             return { uname: u, done: ids.length, total, avg, cls: cloudAccountsMap[u]?.class_label || '' };
@@ -3642,7 +3674,7 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
                 </div>
                 <div class="shrink-0">${lbSess === 'all'
                   ? `<span class="font-bold text-red-700">${r.done ? r.total + ' pts' : '-'}</span> <span class="text-slate-500">(${r.done}/${SESSIONS.length} • Rata² ${r.avg})</span>`
-                  : `<span class="font-bold text-red-700">${r.sessBest}/100</span> <span class="text-slate-500">(${r.sessAttempts}× coba)</span>`
+                  : `<span class="font-bold text-red-700">${r.sessBest}/${lbSess === 'jft_paket1' ? '250' : '100'}</span> <span class="text-slate-500">(${r.sessAttempts}× coba)</span>`
                 }</div>
               </div>
             `).join('');
