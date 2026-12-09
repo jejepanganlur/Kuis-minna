@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan &amp; Kuis Kotoba — JEJEPANGAN_LUR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', 'Noto Sans JP', sans-serif; background: #F8FAFC; color: #0F172A; }
+    .jp { font-family: 'Noto Sans JP', 'Inter', sans-serif; }
+    .flashcard-scene { perspective: 1000px; }
+    .flashcard-inner { transition: transform 0.45s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; position: relative; }
+    .flashcard-inner.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flashcard-back { transform: rotateY(180deg); }
+    @keyframes popIn { 0% { transform: scale(.94); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .animate-pop { animation: popIn .22s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Beranda</span>
+        </a>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold tracking-tight text-sm sm:text-base text-slate-900 truncate">JEJEPANGAN_LUR</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 shrink-0">Kotoba</span>
+          </div>
+          <p class="text-[10px] text-slate-500 jp truncate">ことば れんしゅう • Bab 1–25</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="teacherPanelBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>Progres Murid</span>
+        </button>
+        <div id="userBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
+          <i data-lucide="user" class="w-3.5 h-3.5 text-slate-500"></i>
+          <span id="userBadgeName">Tamu</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toastBox" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-lg max-w-[92vw] text-center"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Login Notice if Guest -->
+    <div id="guestNotice" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+        <p class="text-xs text-amber-900 leading-relaxed">
+          Kamu belum masuk akun. Progres kelulusan bab tidak akan tersimpan ke guru sebelum kamu login di halaman beranda.
+        </p>
+      </div>
+      <a href="index.html" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0 transition">
+        Masuk Akun
+      </a>
+    </div>
+
+    <!-- Summary Stats Bar -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="text-[11px] font-semibold text-slate-500">Bab Lulus</div>
+        <div class="mt-0.5 flex items-baseline gap-1">
+          <span id="statPassed" class="text-xl font-extrabold text-emerald-600">0</span>
+          <span class="text-xs font-semibold text-slate-400">/ 25</span>
+        </div>
+      </div>
+      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="text-[11px] font-semibold text-slate-500">Kata Dihafal</div>
+        <div class="mt-0.5 flex items-baseline gap-1">
+          <span id="statMastered" class="text-xl font-extrabold text-slate-900">0</span>
+          <span id="statTotalWords" class="text-xs font-semibold text-slate-400">/ 2251</span>
+        </div>
+      </div>
+      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="text-[11px] font-semibold text-slate-500">Kata Sulit</div>
+        <div class="mt-0.5 flex items-baseline gap-1">
+          <span id="statHard" class="text-xl font-extrabold text-rose-600">0</span>
+          <span class="text-xs font-semibold text-slate-400">kata</span>
+        </div>
+      </div>
+      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="text-[11px] font-semibold text-slate-500">Syarat Lulus Bab</div>
+        <div class="mt-0.5 flex items-baseline gap-1">
+          <span id="statKkm" class="text-xl font-extrabold text-indigo-600">80</span>
+          <span class="text-xs font-semibold text-slate-400">/ 100</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 1: Chapter Grid -->
+    <section id="chapterGridView" class="space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900">Pilih Bab Kosakata (Minna 1–25 + Irodori)</h1>
+          <p id="lockRuleHint" class="text-xs text-slate-500">Lulus kuis bab sebelumnya (minimal skor 80) untuk membuka bab berikutnya.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="globalHardBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+            <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+            <span>Review Kata Sulit (<span id="globalHardCount">0</span>)</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="loadingChapters" class="py-12 text-center text-sm text-slate-500">
+        Memuat database 2.251 kosakata...
+      </div>
+      <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- View 2: Chapter Workspace -->
+    <section id="workspaceView" class="hidden space-y-4 animate-pop">
+      <!-- Top Bar -->
+      <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <button id="backToChaptersBtn" type="button" class="mt-0.5 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition shrink-0">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="wsTitle" class="text-base sm:text-lg font-extrabold text-slate-900">Bab 1</h2>
+              <span id="wsStatusBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">Terbuka</span>
+            </div>
+            <p id="wsTopic" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-xl bg-slate-100 font-semibold text-slate-700" id="wsWordCount">0 Kata</span>
+          <span class="px-2.5 py-1 rounded-xl bg-emerald-50 font-semibold text-emerald-700" id="wsBestScore">Terbaik: -</span>
+        </div>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="grid grid-cols-4 gap-1.5 bg-slate-200/70 p-1 rounded-2xl">
+        <button type="button" data-mode="study" class="ws-tab py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-xs">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          <span class="truncate">Hafalan</span>
+        </button>
+        <button type="button" data-mode="quiz" class="ws-tab py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+          <span class="truncate">Kuis Lulus</span>
+        </button>
+        <button type="button" data-mode="speed" class="ws-tab py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          <span class="truncate">Speed 60s</span>
+        </button>
+        <button type="button" data-mode="hard" class="ws-tab py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+          <span class="truncate">Kata Sulit</span>
+        </button>
+      </div>
+
+      <!-- MODE 1: STUDY (Flashcard + List) -->
+      <div id="modeStudy" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-2xl border border-slate-200">
+          <div class="flex items-center gap-1.5">
+            <button id="viewFlashcardBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition">Kartu Flashcard</button>
+            <button id="viewListBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Daftar Kata</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+              <input id="toggleFuriganaChk" type="checkbox" checked class="rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
+              <span>Furigana</span>
+            </label>
+            <select id="speechRateSel" class="px-2 py-1 rounded-lg border border-slate-200 text-xs font-semibold bg-slate-50">
+              <option value="1">Suara: Normal</option>
+              <option value="0.75">Suara: Pelan</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Flashcard View -->
+        <div id="flashcardContainer" class="space-y-3">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 px-1">
+            <span id="fcCounter">1 / 10</span>
+            <div class="flex items-center gap-2">
+              <button id="fcFilterUnmasteredBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Semua Kata</button>
+              <button id="fcShuffleBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                <i data-lucide="shuffle" class="w-3 h-3"></i> Acak
+              </button>
+            </div>
+          </div>
+
+          <div class="flashcard-scene">
+            <div id="fcCardInner" class="flashcard-inner cursor-pointer min-h-[250px] sm:min-h-[280px]">
+              <!-- Front -->
+              <div class="flashcard-face bg-white rounded-3xl border-2 border-slate-200 shadow-sm p-6 flex flex-col items-center justify-center text-center min-h-[250px] sm:min-h-[280px] relative">
+                <div class="absolute top-4 left-4 flex items-center gap-1.5">
+                  <span id="fcGolBadge" class="hidden px-2 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-100 text-indigo-700">Gol. I</span>
+                  <span id="fcMasteredBadge" class="hidden px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-100 text-emerald-700">✓ Hafal</span>
+                </div>
+                <button id="fcSpeakBtn" type="button" class="absolute top-4 right-4 p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition" title="Dengar Pelafalan">
+                  <i data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+                <div id="fcKanaTop" class="jp text-sm sm:text-base font-semibold text-slate-500 mb-1"></div>
+                <div id="fcMainWord" class="jp text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-wide"></div>
+                <p class="mt-5 text-[11px] text-slate-400 font-medium">Ketuk kartu untuk melihat arti</p>
+              </div>
+              <!-- Back -->
+              <div class="flashcard-face flashcard-back absolute inset-0 bg-slate-900 text-white rounded-3xl border-2 border-slate-800 shadow-sm p-6 flex flex-col items-center justify-center text-center min-h-[250px] sm:min-h-[280px]">
+                <button id="fcSpeakBackBtn" type="button" class="absolute top-4 right-4 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" title="Dengar Pelafalan">
+                  <i data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+                <div id="fcBackJp" class="jp text-lg sm:text-xl font-bold text-rose-300 mb-2"></div>
+                <div id="fcMeaning" class="text-xl sm:text-3xl font-extrabold text-white leading-snug"></div>
+                <div id="fcBackGol" class="mt-2 text-xs text-slate-300 font-medium"></div>
+                <p class="mt-5 text-[11px] text-slate-400">Ketuk lagi untuk kembali</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2">
+            <button id="fcPrevBtn" type="button" class="py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center gap-1 transition">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
+            </button>
+            <button id="fcMarkHardBtn" type="button" class="py-2.5 rounded-xl bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-xs font-bold flex items-center justify-center gap-1 transition">
+              <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Sulit
+            </button>
+            <button id="fcMarkMasterBtn" type="button" class="py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i> Hafal
+            </button>
+            <button id="fcNextBtn" type="button" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1 transition">
+              Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- List View -->
+        <div id="listContainer" class="hidden space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="listSearchInp" type="text" placeholder="Cari kanji, hiragana, atau arti..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            <select id="listFilterSel" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
+              <option value="all">Semua Kata</option>
+              <option value="verb">Hanya Kata Kerja (I/II/III)</option>
+              <option value="unmastered">Belum Hafal</option>
+              <option value="mastered">Sudah Hafal</option>
+            </select>
+          </div>
+          <div id="wordListItems" class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 max-h-[60vh] overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- MODE 2: QUIZ -->
+      <div id="modeQuiz" class="hidden space-y-4">
+        <!-- Setup -->
+        <div id="quizSetupCard" class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Pengaturan Kuis Kelulusan Bab</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Skor minimal <strong id="quizSetupKkm">80</strong> untuk dinyatakan lulus &amp; membuka bab selanjutnya. Nilai terbaik tersimpan otomatis ke guru.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tipe Soal</label>
+              <select id="quizTypeSel" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
+                <option value="jp_id">Jepang (Kanji/Kana) → Arti Indonesia</option>
+                <option value="id_jp">Arti Indonesia → Kosakata Jepang</option>
+                <option value="kanji_kana">Bacaan Kanji → Hiragana</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Soal</label>
+              <select id="quizCountSel" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
+                <option value="20">20 Soal (Standar Kelulusan)</option>
+                <option value="all">Semua Kata di Bab Ini</option>
+              </select>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer">
+            <input id="quizAutoAudioChk" type="checkbox" class="rounded border-slate-300 text-rose-600" />
+            <span>Putar suara Jepang (🔊) otomatis saat soal muncul</span>
+          </label>
+          <button id="startQuizBtn" type="button" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold shadow-xs transition flex items-center justify-center gap-2">
+            <i data-lucide="play" class="w-4 h-4"></i>
+            Mulai Kuis Sekarang
+          </button>
+        </div>
+
+        <!-- Active Quiz -->
+        <div id="quizActiveCard" class="hidden bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs font-bold">
+            <span id="qProgressText" class="text-slate-600">Soal 1 / 20</span>
+            <div class="flex items-center gap-2">
+              <span id="qStreakBadge" class="hidden px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">🔥 0</span>
+              <span id="qScoreLive" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800">Benar: 0</span>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="qProgressBar" class="h-full bg-rose-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div class="py-4 px-3 rounded-2xl bg-slate-50 border border-slate-200 text-center relative">
+            <button id="qSpeakBtn" type="button" class="absolute top-3 right-3 p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-rose-600 transition" title="Dengar Pelafalan">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+            <div id="qPromptLabel" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Pilih Arti yang Tepat</div>
+            <div id="qPromptMain" class="jp text-2xl sm:text-4xl font-extrabold text-slate-900"></div>
+            <div id="qPromptSub" class="jp text-xs sm:text-sm font-medium text-slate-500 mt-1"></div>
+          </div>
+
+          <div id="qOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+          <div id="qFeedbackBox" class="hidden p-3.5 rounded-xl border text-xs sm:text-sm space-y-1"></div>
+
+          <div class="flex justify-end">
+            <button id="qNextBtn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+              Soal Berikutnya →
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Result -->
+        <div id="quizResultCard" class="hidden bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4 text-center">
+          <div id="resBadgeIcon" class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-2xl">🎉</div>
+          <div>
+            <h3 id="resHeadline" class="text-lg sm:text-xl font-extrabold text-slate-900">Selesai!</h3>
+            <p id="resSubline" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="inline-flex items-baseline gap-1 px-6 py-3 rounded-2xl bg-slate-50 border border-slate-200">
+            <span id="resScoreBig" class="text-4xl font-extrabold text-slate-900">0</span>
+            <span class="text-sm font-bold text-slate-400">/ 100</span>
+          </div>
+          <div id="resSyncStatus" class="text-xs font-semibold text-slate-500"></div>
+
+          <div id="resWrongWrap" class="hidden text-left space-y-2 pt-2 border-t border-slate-200">
+            <div class="text-xs font-bold text-rose-700">Kata yang Perlu Diulang (otomatis masuk ke Kata Sulit):</div>
+            <div id="resWrongList" class="divide-y divide-slate-100 rounded-xl border border-slate-200 max-h-56 overflow-y-auto"></div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2 pt-2">
+            <button id="resRetryBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">Ulangi Kuis</button>
+            <button id="resNextBabBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">Lanjut Bab Berikutnya →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE 3: SPEED DRILL 60s -->
+      <div id="modeSpeed" class="hidden space-y-4">
+        <div id="speedSetupCard" class="bg-white p-5 rounded-2xl border border-slate-200 text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Speed Drill 60 Detik</h3>
+          <p class="text-xs text-slate-600 max-w-md mx-auto">Jawab sebanyak mungkin kosakata dalam 60 detik! Jawaban benar berturut-turut memberi bonus <strong>Combo Streak (x2, x3, x4)</strong>.</p>
+          <div class="text-xs font-bold text-indigo-700">Rekor Terbaik Bab Ini: <span id="speedBestVal">0</span> Poin</div>
+          <button id="startSpeedBtn" type="button" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-extrabold shadow-xs transition">
+            ⚡ Mulai Tantangan 60 Detik
+          </button>
+        </div>
+
+        <div id="speedActiveCard" class="hidden bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold">
+            <span class="px-3 py-1 rounded-xl bg-rose-50 text-rose-700">⏱ <span id="speedTimer">60</span>s</span>
+            <span id="speedCombo" class="px-3 py-1 rounded-xl bg-amber-100 text-amber-800">Combo x1</span>
+            <span class="px-3 py-1 rounded-xl bg-slate-900 text-white">Poin: <span id="speedScore">0</span></span>
+          </div>
+          <div class="py-5 px-3 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+            <div id="speedPromptMain" class="jp text-2xl sm:text-4xl font-extrabold text-slate-900"></div>
+            <div id="speedPromptSub" class="jp text-xs sm:text-sm text-slate-500 mt-1"></div>
+          </div>
+          <div id="speedOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- MODE 4: SMART REVIEW (KATA SULIT) -->
+      <div id="modeHard" class="hidden space-y-4">
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Daftar Kata Sulit (Smart Review)</h3>
+              <p class="text-xs text-slate-500">Kata yang salah di kuis otomatis masuk ke sini. Jawab benar di latihan ulang untuk menghapusnya.</p>
+            </div>
+            <button id="startHardDrillBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition disabled:opacity-40">
+              Latih Kata Sulit Ini
+            </button>
+          </div>
+          <div id="hardWordsList" class="divide-y divide-slate-100 border border-slate-200 rounded-xl max-h-[55vh] overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Global Smart Review Modal/Section -->
+    <section id="globalHardView" class="hidden space-y-4 animate-pop">
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="backFromGlobalHardBtn" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">Semua Kata Sulit (Lintas Bab)</h2>
+              <p class="text-xs text-slate-500">Fokus ulangi kata-kata yang paling sering salah.</p>
+            </div>
+          </div>
+          <button id="startGlobalHardQuizBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition disabled:opacity-40">
+            Kuis Kata Sulit
+          </button>
+        </div>
+        <div id="globalHardList" class="divide-y divide-slate-100 border border-slate-200 rounded-xl max-h-[60vh] overflow-y-auto"></div>
+      </div>
+      <div id="hardDrillBox" class="hidden bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+          <span id="hdProgress">1 / 1</span>
+          <button id="hdCloseBtn" type="button" class="text-rose-600 hover:underline">Tutup Latihan</button>
+        </div>
+        <div class="py-5 px-3 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+          <div id="hdPromptMain" class="jp text-2xl sm:text-4xl font-extrabold text-slate-900"></div>
+          <div id="hdPromptSub" class="jp text-xs sm:text-sm text-slate-500 mt-1"></div>
+        </div>
+        <div id="hdOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Teacher / Admin Modal -->
+  <div id="teacherModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
+    <div class="max-w-5xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden my-4">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap Progres Kotoba Murid (Guru)</h3>
+          <p class="text-xs text-slate-500">Pantau kelulusan Bab 1–25 setiap murid &amp; atur syarat KKM.</p>
+        </div>
+        <button id="closeTeacherModalBtn" type="button" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <!-- Settings Bar -->
+        <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-800">
+              <span>KKM Lulus Bab:</span>
+              <input id="adminKkmInp" type="number" min="50" max="100" value="80" class="w-16 px-2 py-1 rounded-lg border border-indigo-300 bg-white text-center font-bold" />
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer">
+              <input id="adminUnlockAllChk" type="checkbox" class="rounded border-indigo-300 text-indigo-600" />
+              <span>Buka Semua Bab (Nonaktifkan Kunci Berjenjang)</span>
+            </label>
+          </div>
+          <button id="saveAdminConfigBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shrink-0">
+            Simpan Pengaturan
+          </button>
+        </div>
+
+        <!-- Filter & Export -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="teacherSearchInp" type="text" placeholder="Cari nama murid..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+          <select id="teacherClassSel" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
+            <option value="all">Semua Kelas</option>
+          </select>
+          <button id="teacherRefreshBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Refresh Cloud</button>
+          <button id="teacherExportCsvBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Ekspor CSV</button>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-100 text-slate-700 font-bold">
+              <tr>
+                <th class="p-3 whitespace-nowrap">Murid</th>
+                <th class="p-3 whitespace-nowrap">Kelas</th>
+                <th class="p-3 whitespace-nowrap">Bab Lulus</th>
+                <th class="p-3 whitespace-nowrap">Rata-rata</th>
+                <th class="p-3 min-w-[320px]">Detail Bab 1–25 (Hijau = Lulus, Kuning = Belum Lulus)</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://kwxefeynefwjnhvfaiyy.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_rxy3N2kkz4KnDGmbhkdkKA_dzVgZ2DM';
+    const CURRENT_USER_KEY = 'jejepangan_lur_current_user_v1';
+    const MASTERY_STORAGE_KEY = 'jejepangan_lur_kotoba_mastery_v1';
+    const HARD_STORAGE_KEY = 'jejepangan_lur_kotoba_hard_v1';
+    const SPEED_STORAGE_KEY = 'jejepangan_lur_kotoba_speed_v1';
+
+    let db = { chapters: [], totalWords: 0 };
+    let currentUser = (localStorage.getItem(CURRENT_USER_KEY) || '').trim();
+    let isAdmin = (currentUser.toLowerCase() === 'jejepangan_lur');
+    let config = { kkm: 80, unlockAll: false };
+    let userScores = {}; // { kotoba_bab1: { best, last, attempts, updatedAt } }
+    let masteryMap = {}; // { b1_1: true }
+    let hardMap = {};    // { b1_1: { id, bab, kanji, kana, arti, gol, wrongCount } }
+    let speedBestMap = {}; // { 1: 120 }
+
+    let activeBab = null;
+    let activeChapter = null;
+
+    // Flashcard state
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcOnlyUnmastered = false;
+
+    // Quiz state
+    let quizQuestions = [];
+    let quizIdx = 0;
+    let quizCorrect = 0;
+    let quizStreak = 0;
+    let quizAnswered = false;
+    let quizWrongItems = [];
+
+    // Speed Drill state
+    let speedTimerId = null;
+    let speedSecLeft = 60;
+    let speedScoreVal = 0;
+    let speedComboVal = 0;
+    let speedCurrent = null;
+
+    // Hard Drill state
+    let hardDrillList = [];
+    let hardDrillIdx = 0;
+
+    async function sbFetch(path, opts = {}) {
+      const headers = Object.assign({
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json'
+      }, opts.headers || {});
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+          method: opts.method || 'GET',
+          headers,
+          body: opts.body ? JSON.stringify(opts.body) : undefined
+        });
+        const text = await res.text();
+        let data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (_) {}
+        return { ok: res.ok, status: res.status, data };
+      } catch (e) {
+        return { ok: false, status: 0, data: null };
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    function speakJp(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text).trim());
+        u.lang = 'ja-JP';
+        const rate = parseFloat(document.getElementById('speechRateSel')?.value || '1');
+        u.rate = isNaN(rate) ? 1 : rate;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function loadLocalUserState() {
+      const suffix = currentUser ? `_${currentUser}` : '_guest';
+      try { masteryMap = JSON.parse(localStorage.getItem(MASTERY_STORAGE_KEY + suffix) || '{}'); } catch (_) { masteryMap = {}; }
+      try { hardMap = JSON.parse(localStorage.getItem(HARD_STORAGE_KEY + suffix) || '{}'); } catch (_) { hardMap = {}; }
+      try { speedBestMap = JSON.parse(localStorage.getItem(SPEED_STORAGE_KEY + suffix) || '{}'); } catch (_) { speedBestMap = {}; }
+      if (!currentUser) {
+        try { userScores = JSON.parse(localStorage.getItem('jejepangan_lur_kotoba_guest_scores_v1') || '{}'); } catch (_) { userScores = {}; }
+      }
+    }
+
+    function saveMastery() {
+      const suffix = currentUser ? `_${currentUser}` : '_guest';
+      localStorage.setItem(MASTERY_STORAGE_KEY + suffix, JSON.stringify(masteryMap));
+      updateStatsBar();
+    }
+
+    function saveHardMap() {
+      const suffix = currentUser ? `_${currentUser}` : '_guest';
+      localStorage.setItem(HARD_STORAGE_KEY + suffix, JSON.stringify(hardMap));
+      updateStatsBar();
+    }
+
+    function saveSpeedBest(bab, val) {
+      const suffix = currentUser ? `_${currentUser}` : '_guest';
+      if ((speedBestMap[bab] || 0) < val) {
+        speedBestMap[bab] = val;
+        localStorage.setItem(SPEED_STORAGE_KEY + suffix, JSON.stringify(speedBestMap));
+      }
+    }
+
+    async function loadCloudConfigAndUser() {
+      const cfgRes = await sbFetch("lur_settings?key=eq.kotoba_config&select=value");
+      if (cfgRes.ok && Array.isArray(cfgRes.data) && cfgRes.data[0] && cfgRes.data[0].value) {
+        try {
+          const parsed = typeof cfgRes.data[0].value === 'string' ? JSON.parse(cfgRes.data[0].value) : cfgRes.data[0].value;
+          if (parsed && typeof parsed.kkm === 'number') config.kkm = parsed.kkm;
+          if (parsed && typeof parsed.unlockAll === 'boolean') config.unlockAll = parsed.unlockAll;
+        } catch (_) {}
+      }
+
+      if (currentUser) {
+        const accRes = await sbFetch(`lur_accounts?username=eq.${encodeURIComponent(currentUser)}&select=username,role`);
+        if (accRes.ok && Array.isArray(accRes.data) && accRes.data[0]) {
+          if (accRes.data[0].role === 'admin') isAdmin = true;
+        }
+        const scRes = await sbFetch(`lur_scores?username=eq.${encodeURIComponent(currentUser)}&session_id=like.kotoba_bab*&select=session_id,best_score,last_score,attempts,updated_at`);
+        if (scRes.ok && Array.isArray(scRes.data)) {
+          scRes.data.forEach(r => {
+            userScores[r.session_id] = {
+              best: r.best_score || 0,
+              last: r.last_score || 0,
+              attempts: r.attempts || 1,
+              updatedAt: r.updated_at
+            };
+          });
+        }
+      }
+    }
+
+    async function saveScoreToCloud(sessionId, score) {
+      const prev = userScores[sessionId] || { best: 0, last: 0, attempts: 0 };
+      const next = {
+        best: Math.max(prev.best || 0, score),
+        last: score,
+        attempts: (prev.attempts || 0) + 1,
+        updatedAt: new Date().toISOString()
+      };
+      userScores[sessionId] = next;
+
+      if (!currentUser) {
+        localStorage.setItem('jejepangan_lur_kotoba_guest_scores_v1', JSON.stringify(userScores));
+        return { ok: false, reason: 'guest' };
+      }
+
+      const res = await sbFetch('lur_scores?on_conflict=username,session_id', {
+        method: 'POST',
+        headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+        body: {
+          username: currentUser,
+          session_id: sessionId,
+          best_score: next.best,
+          last_score: next.last,
+          attempts: next.attempts,
+          updated_at: next.updatedAt
+        }
+      });
+      await sbFetch(`lur_accounts?username=eq.${encodeURIComponent(currentUser)}`, {
+        method: 'PATCH',
+        headers: { 'Prefer': 'return=minimal' },
+        body: { last_active_at: next.updatedAt }
+      });
+      return { ok: res.ok };
+    }
+
+    function isChapterUnlocked(babNum) {
+      if (babNum === 1 || isAdmin || config.unlockAll) return true;
+      const prevRec = userScores[`kotoba_bab${babNum - 1}`];
+      return !!(prevRec && prevRec.best >= config.kkm);
+    }
+
+    function isChapterPassed(babNum) {
+      const rec = userScores[`kotoba_bab${babNum}`];
+      return !!(rec && rec.best >= config.kkm);
+    }
+
+    function updateStatsBar() {
+      let passed = 0;
+      for (let i = 1; i <= 25; i++) {
+        if (isChapterPassed(i)) passed++;
+      }
+      const masteredCount = Object.values(masteryMap).filter(Boolean).length;
+      const hardCount = Object.keys(hardMap).length;
+      document.getElementById('statPassed').textContent = passed;
+      document.getElementById('statMastered').textContent = masteredCount;
+      document.getElementById('statTotalWords').textContent = `/ ${db.totalWords || 2251}`;
+      document.getElementById('statHard').textContent = hardCount;
+      document.getElementById('globalHardCount').textContent = hardCount;
+      document.getElementById('statKkm').textContent = config.kkm;
+      document.getElementById('quizSetupKkm').textContent = config.kkm;
+      document.getElementById('lockRuleHint').textContent = config.unlockAll
+        ? 'Mode Bebas Aktif: Semua bab terbuka tanpa syarat lulus berjenjang.'
+        : `Lulus kuis bab sebelumnya (minimal skor ${config.kkm}) untuk membuka bab berikutnya.`;
+    }
+
+    function renderChapterGrid() {
+      const grid = document.getElementById('chapterGrid');
+      document.getElementById('loadingChapters').classList.add('hidden');
+      grid.innerHTML = db.chapters.map(ch => {
+        const unlocked = isChapterUnlocked(ch.bab);
+        const passed = isChapterPassed(ch.bab);
+        const rec = userScores[ch.sessionId];
+        const masteredInBab = ch.words.filter(w => masteryMap[w.id]).length;
+        const pct = ch.count ? Math.round((masteredInBab / ch.count) * 100) : 0;
+
+        let badge = '';
+        if (passed) {
+          badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">✓ Lulus (${rec.best})</span>`;
+        } else if (!unlocked) {
+          badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-600">🔒 Terkunci</span>`;
+        } else if (rec) {
+          badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Skor: ${rec.best}</span>`;
+        } else {
+          badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Terbuka</span>`;
+        }
+
+        return `
+          <button type="button" onclick="openChapter(${ch.bab})"
+            class="text-left p-4 rounded-2xl border transition flex flex-col justify-between gap-3 ${unlocked ? 'bg-white border-slate-200 hover:border-slate-900 hover:shadow-sm' : 'bg-slate-100/80 border-slate-200 opacity-75'}">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600">Bab ${ch.bab}</span>
+                ${badge}
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 leading-snug">${esc(ch.topic || ch.title)}</h3>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+                <span>${ch.count} kosakata</span>
+                <span>Hafal: ${masteredInBab}/${ch.count} (${pct}%)</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-500 transition-all" style="width:${pct}%"></div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.openChapter = function(babNum) {
+      if (!isChapterUnlocked(babNum)) {
+        showToast(`Bab ${babNum} terkunci! Lulus dulu Kuis Bab ${babNum - 1} (minimal skor ${config.kkm}).`);
+        return;
+      }
+      activeBab = babNum;
+      activeChapter = db.chapters.find(c => c.bab === babNum);
+      if (!activeChapter) return;
+
+      document.getElementById('chapterGridView').classList.add('hidden');
+      document.getElementById('globalHardView').classList.add('hidden');
+      document.getElementById('workspaceView').classList.remove('hidden');
+
+      document.getElementById('wsTitle').textContent = `Bab ${activeChapter.bab}`;
+      document.getElementById('wsTopic').textContent = activeChapter.topic || '';
+      document.getElementById('wsWordCount').textContent = `${activeChapter.count} Kata`;
+      const rec = userScores[activeChapter.sessionId];
+      document.getElementById('wsBestScore').textContent = rec ? `Terbaik: ${rec.best}/100` : 'Terbaik: -';
+      const stBadge = document.getElementById('wsStatusBadge');
+      if (isChapterPassed(babNum)) {
+        stBadge.textContent = '✓ Lulus';
+        stBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700';
+      } else {
+        stBadge.textContent = 'Belum Lulus';
+        stBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+      }
+
+      // Update quiz count select label for small chapters
+      const countSel = document.getElementById('quizCountSel');
+      const stdCount = Math.min(20, activeChapter.count);
+      countSel.options[0].text = `${stdCount} Soal (Standar Kelulusan)`;
+      countSel.options[1].text = `Semua (${activeChapter.count} Soal)`;
+
+      document.getElementById('speedBestVal').textContent = speedBestMap[babNum] || 0;
+
+      switchWsTab('study');
+      initFlashcardDeck();
+      renderWordList();
+      renderChapterHardList();
+    };
+
+    function switchWsTab(mode) {
+      stopSpeedDrill();
+      document.querySelectorAll('.ws-tab').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? 'ws-tab py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-xs'
+          : 'ws-tab py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900';
+      });
+      ['modeStudy', 'modeQuiz', 'modeSpeed', 'modeHard'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      if (mode === 'study') document.getElementById('modeStudy').classList.remove('hidden');
+      if (mode === 'quiz') {
+        document.getElementById('modeQuiz').classList.remove('hidden');
+        document.getElementById('quizSetupCard').classList.remove('hidden');
+        document.getElementById('quizActiveCard').classList.add('hidden');
+        document.getElementById('quizResultCard').classList.add('hidden');
+      }
+      if (mode === 'speed') {
+        document.getElementById('modeSpeed').classList.remove('hidden');
+        document.getElementById('speedSetupCard').classList.remove('hidden');
+        document.getElementById('speedActiveCard').classList.add('hidden');
+      }
+      if (mode === 'hard') {
+        document.getElementById('modeHard').classList.remove('hidden');
+        renderChapterHardList();
+      }
+    }
+
+    /* ================= FLASHCARD & LIST ================= */
+    function initFlashcardDeck() {
+      if (!activeChapter) return;
+      fcDeck = fcOnlyUnmastered
+        ? activeChapter.words.filter(w => !masteryMap[w.id])
+        : [...activeChapter.words];
+      if (!fcDeck.length) {
+        fcDeck = [...activeChapter.words];
+        fcOnlyUnmastered = false;
+        document.getElementById('fcFilterUnmasteredBtn').textContent = 'Semua Kata';
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (!fcDeck.length) return;
+      const w = fcDeck[fcIndex];
+      document.getElementById('fcCardInner').classList.remove('is-flipped');
+      document.getElementById('fcCounter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+
+      const showFuri = document.getElementById('toggleFuriganaChk').checked;
+      const mainEl = document.getElementById('fcMainWord');
+      const topEl = document.getElementById('fcKanaTop');
+
+      if (w.kanji) {
+        mainEl.textContent = w.kanji;
+        topEl.textContent = showFuri ? w.kana : '••••••';
+      } else {
+        mainEl.textContent = w.kana;
+        topEl.textContent = '';
+      }
+
+      const golBadge = document.getElementById('fcGolBadge');
+      if (w.gol) {
+        golBadge.textContent = `Gol. ${w.gol}`;
+        golBadge.classList.remove('hidden');
+      } else {
+        golBadge.classList.add('hidden');
+      }
+
+      const mastBadge = document.getElementById('fcMasteredBadge');
+      if (masteryMap[w.id]) mastBadge.classList.remove('hidden');
+      else mastBadge.classList.add('hidden');
+
+      document.getElementById('fcBackJp').textContent = w.kanji ? `${w.kanji}（${w.kana}）` : w.kana;
+      document.getElementById('fcMeaning').textContent = w.arti;
+      document.getElementById('fcBackGol').textContent = w.gol ? `Kata Kerja Golongan ${w.gol}` : '';
+    }
+
+    function renderWordList() {
+      if (!activeChapter) return;
+      const q = (document.getElementById('listSearchInp').value || '').trim().toLowerCase();
+      const flt = document.getElementById('listFilterSel').value;
+      const filtered = activeChapter.words.filter(w => {
+        if (flt === 'verb' && !w.gol) return false;
+        if (flt === 'mastered' && !masteryMap[w.id]) return false;
+        if (flt === 'unmastered' && masteryMap[w.id]) return false;
+        if (q) {
+          return (w.kanji + ' ' + w.kana + ' ' + w.arti).toLowerCase().includes(q);
+        }
+        return true;
+      });
+      const container = document.getElementById('wordListItems');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Tidak ada kata yang cocok.</div>`;
+        return;
+      }
+      container.innerHTML = filtered.map(w => {
+        const isMast = !!masteryMap[w.id];
+        return `
+          <div class="p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="jp text-sm sm:text-base font-bold text-slate-900">${esc(w.kanji || w.kana)}</span>
+                ${w.kanji ? `<span class="jp text-xs text-slate-500">(${esc(w.kana)})</span>` : ''}
+                ${w.gol ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700">Gol.${w.gol}</span>` : ''}
+              </div>
+              <div class="text-xs text-slate-600 mt-0.5">${esc(w.arti)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="speakJp('${esc(w.kana).replace(/'/g, "\\'")}')" class="p-2 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 transition" title="Suara">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+              <button type="button" onclick="toggleWordMastery('${w.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${isMast ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'}">
+                ${isMast ? '✓ Hafal' : 'Tandai'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    window.toggleWordMastery = function(wordId) {
+      if (masteryMap[wordId]) delete masteryMap[wordId];
+      else masteryMap[wordId] = true;
+      saveMastery();
+      renderWordList();
+      renderFlashcard();
+      renderChapterGrid();
+    };
+
+    /* ================= QUIZ ENGINE ================= */
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildDistractors(target, pool, mode, count = 3) {
+      const candidates = shuffle(pool.filter(w => {
+        if (w.id === target.id) return false;
+        if (mode === 'kanji_kana') return w.kana !== target.kana;
+        if (mode === 'id_jp') return (w.kanji || w.kana) !== (target.kanji || target.kana);
+        return w.arti.toLowerCase() !== target.arti.toLowerCase();
+      }));
+      return candidates.slice(0, count);
+    }
+
+    function startQuiz() {
+      if (!activeChapter) return;
+      const mode = document.getElementById('quizTypeSel').value;
+      const countChoice = document.getElementById('quizCountSel').value;
+
+      let sourceWords = [...activeChapter.words];
+      if (mode === 'kanji_kana') {
+        sourceWords = sourceWords.filter(w => !!w.kanji);
+        if (sourceWords.length < 4) {
+          showToast('Kata ber-Kanji di bab ini terlalu sedikit untuk mode bacaan Kanji.');
+          return;
+        }
+      }
+
+      const targetLen = countChoice === 'all' ? sourceWords.length : Math.min(20, sourceWords.length);
+      const picked = shuffle(sourceWords).slice(0, targetLen);
+
+      // Pool for distractors: prefer same chapter, fallback to all chapters if < 6
+      const distractorPool = activeChapter.words.length >= 8
+        ? activeChapter.words
+        : db.chapters.flatMap(c => c.words).slice(0, 300);
+
+      quizQuestions = picked.map(w => {
+        const dists = buildDistractors(w, distractorPool, mode, 3);
+        const rawOpts = shuffle([w, ...dists]);
+        return { word: w, mode, options: rawOpts };
+      });
+
+      quizIdx = 0;
+      quizCorrect = 0;
+      quizStreak = 0;
+      quizWrongItems = [];
+
+      document.getElementById('quizSetupCard').classList.add('hidden');
+      document.getElementById('quizResultCard').classList.add('hidden');
+      document.getElementById('quizActiveCard').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[quizIdx];
+      const w = q.word;
+      const total = quizQuestions.length;
+
+      document.getElementById('qProgressText').textContent = `Soal ${quizIdx + 1} / ${total}`;
+      document.getElementById('qProgressBar').style.width = `${Math.round((quizIdx / total) * 100)}%`;
+      document.getElementById('qScoreLive').textContent = `Benar: ${quizCorrect}`;
+      const sb = document.getElementById('qStreakBadge');
+      if (quizStreak >= 2) { sb.textContent = `🔥 ${quizStreak}`; sb.classList.remove('hidden'); }
+      else sb.classList.add('hidden');
+
+      const labelEl = document.getElementById('qPromptLabel');
+      const mainEl = document.getElementById('qPromptMain');
+      const subEl = document.getElementById('qPromptSub');
+      const speakBtn = document.getElementById('qSpeakBtn');
+
+      if (q.mode === 'jp_id') {
+        labelEl.textContent = 'Pilih Arti Bahasa Indonesia yang Tepat';
+        mainEl.textContent = w.kanji || w.kana;
+        subEl.textContent = w.kanji ? w.kana : '';
+        speakBtn.classList.remove('hidden');
+        if (document.getElementById('quizAutoAudioChk').checked) speakJp(w.kana);
+      } else if (q.mode === 'id_jp') {
+        labelEl.textContent = 'Pilih Kosakata Jepang yang Tepat';
+        mainEl.textContent = w.arti;
+        subEl.textContent = w.gol ? `Kata Kerja Golongan ${w.gol}` : '';
+        speakBtn.classList.add('hidden');
+      } else {
+        labelEl.textContent = 'Pilih Cara Baca (Hiragana) untuk Kanji Ini';
+        mainEl.textContent = w.kanji;
+        subEl.textContent = '';
+        speakBtn.classList.add('hidden');
+      }
+
+      document.getElementById('qFeedbackBox').classList.add('hidden');
+      document.getElementById('qNextBtn').classList.add('hidden');
+
+      const grid = document.getElementById('qOptionsGrid');
+      grid.innerHTML = q.options.map((opt, idx) => {
+        let txt = '';
+        if (q.mode === 'jp_id') txt = opt.arti;
+        else if (q.mode === 'id_jp') txt = opt.kanji ? `${opt.kanji}（${opt.kana}）` : opt.kana;
+        else txt = opt.kana;
+        return `
+          <button type="button" data-idx="${idx}" onclick="answerQuiz(${idx})"
+            class="q-opt jp text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-400 text-xs sm:text-sm font-bold text-slate-800 transition">
+            ${esc(txt)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.answerQuiz = function(optIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = quizQuestions[quizIdx];
+      const chosen = q.options[optIdx];
+      const isRight = chosen.id === q.word.id;
+
+      const btns = document.querySelectorAll('.q-opt');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        const opt = q.options[i];
+        if (opt.id === q.word.id) {
+          b.className = 'q-opt jp text-left p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-900';
+        } else if (i === optIdx && !isRight) {
+          b.className = 'q-opt jp text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs sm:text-sm font-bold text-rose-900';
+        } else {
+          b.className = 'q-opt jp text-left p-3.5 rounded-xl border-2 border-slate-100 bg-slate-50 text-xs sm:text-sm font-bold text-slate-400';
+        }
+      });
+
+      const fb = document.getElementById('qFeedbackBox');
+      fb.classList.remove('hidden');
+      const fullJp = q.word.kanji ? `${q.word.kanji}（${q.word.kana}）` : q.word.kana;
+
+      if (isRight) {
+        quizCorrect++;
+        quizStreak++;
+        fb.className = 'p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs sm:text-sm';
+        fb.innerHTML = `<strong>✓ Benar!</strong> <span class="jp font-bold">${esc(fullJp)}</span> = ${esc(q.word.arti)}`;
+      } else {
+        quizStreak = 0;
+        quizWrongItems.push(q.word);
+        const existing = hardMap[q.word.id];
+        hardMap[q.word.id] = {
+          id: q.word.id, bab: activeBab, kanji: q.word.kanji, kana: q.word.kana,
+          arti: q.word.arti, gol: q.word.gol, wrongCount: (existing ? existing.wrongCount : 0) + 1
+        };
+        saveHardMap();
+        fb.className = 'p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 text-xs sm:text-sm';
+        fb.innerHTML = `<strong>✕ Kurang tepat.</strong> Jawaban benar: <span class="jp font-bold">${esc(fullJp)}</span> = ${esc(q.word.arti)}`;
+      }
+
+      if (q.mode !== 'jp_id') speakJp(q.word.kana);
+      document.getElementById('qScoreLive').textContent = `Benar: ${quizCorrect}`;
+      const nextBtn = document.getElementById('qNextBtn');
+      nextBtn.textContent = (quizIdx + 1 >= quizQuestions.length) ? 'Lihat Hasil →' : 'Soal Berikutnya →';
+      nextBtn.classList.remove('hidden');
+    };
+
+    async function finishQuiz() {
+      const total = quizQuestions.length;
+      const score = Math.round((quizCorrect / total) * 100);
+      const passed = score >= config.kkm;
+
+      document.getElementById('quizActiveCard').classList.add('hidden');
+      document.getElementById('quizResultCard').classList.remove('hidden');
+
+      document.getElementById('resScoreBig').textContent = score;
+      const icon = document.getElementById('resBadgeIcon');
+      const head = document.getElementById('resHeadline');
+      const sub = document.getElementById('resSubline');
+      const nextBabBtn = document.getElementById('resNextBabBtn');
+
+      if (passed) {
+        icon.textContent = '🎉';
+        icon.className = 'w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-2xl bg-emerald-100';
+        head.textContent = `Lulus Bab ${activeBab}!`;
+        sub.textContent = activeBab < 25
+          ? `Kamu menjawab benar ${quizCorrect} dari ${total} soal. Bab ${activeBab + 1} sekarang sudah terbuka!`
+          : `Hebat! Kamu menyelesaikan seluruh Bab 1–25!`;
+        if (activeBab < 25) nextBabBtn.classList.remove('hidden');
+        else nextBabBtn.classList.add('hidden');
+      } else {
+        icon.textContent = '💪';
+        icon.className = 'w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-2xl bg-amber-100';
+        head.textContent = `Belum Lulus Bab ${activeBab}`;
+        sub.textContent = `Skor kamu ${score}/100 (butuh minimal ${config.kkm} untuk membuka Bab ${activeBab + 1}). Yuk ulangi sebentar!`;
+        nextBabBtn.classList.add('hidden');
+      }
+
+      const wrongWrap = document.getElementById('resWrongWrap');
+      const wrongList = document.getElementById('resWrongList');
+      if (quizWrongItems.length) {
+        wrongWrap.classList.remove('hidden');
+        wrongList.innerHTML = quizWrongItems.map(w => `
+          <div class="p-2.5 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="jp font-bold text-slate-900">${esc(w.kanji || w.kana)}</span>
+              ${w.kanji ? `<span class="jp text-slate-500"> (${esc(w.kana)})</span>` : ''}
+              <span class="text-slate-600"> — ${esc(w.arti)}</span>
+            </div>
+            <button type="button" onclick="speakJp('${esc(w.kana).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-slate-100 text-rose-600">🔊</button>
+          </div>
+        `).join('');
+      } else {
+        wrongWrap.classList.add('hidden');
+      }
+
+      const syncEl = document.getElementById('resSyncStatus');
+      syncEl.textContent = 'Menyimpan nilai ke cloud...';
+      const res = await saveScoreToCloud(activeChapter.sessionId, score);
+      if (res.ok) syncEl.textContent = '✓ Nilai berhasil tersimpan ke server guru.';
+      else if (res.reason === 'guest') syncEl.textContent = 'Tersimpan lokal (masuk akun agar nilai terbaca guru).';
+      else syncEl.textContent = '⚠ Gagal kirim ke cloud, cek koneksi internet.';
+
+      document.getElementById('wsBestScore').textContent = `Terbaik: ${userScores[activeChapter.sessionId].best}/100`;
+      updateStatsBar();
+      renderChapterGrid();
+    }
+
+    /* ================= SPEED DRILL 60s ================= */
+    function stopSpeedDrill() {
+      if (speedTimerId) { clearInterval(speedTimerId); speedTimerId = null; }
+    }
+
+    function startSpeedDrill() {
+      if (!activeChapter || activeChapter.words.length < 4) return;
+      stopSpeedDrill();
+      speedSecLeft = 60;
+      speedScoreVal = 0;
+      speedComboVal = 0;
+
+      document.getElementById('speedSetupCard').classList.add('hidden');
+      document.getElementById('speedActiveCard').classList.remove('hidden');
+      document.getElementById('speedTimer').textContent = speedSecLeft;
+      document.getElementById('speedScore').textContent = 0;
+      document.getElementById('speedCombo').textContent = 'Combo x1';
+
+      nextSpeedQuestion();
+      speedTimerId = setInterval(() => {
+        speedSecLeft--;
+        document.getElementById('speedTimer').textContent = speedSecLeft;
+        if (speedSecLeft <= 0) {
+          stopSpeedDrill();
+          saveSpeedBest(activeBab, speedScoreVal);
+          document.getElementById('speedBestVal').textContent = speedBestMap[activeBab] || 0;
+          showToast(`Waktu habis! Skor Speed Drill kamu: ${speedScoreVal} poin.`);
+          document.getElementById('speedActiveCard').classList.add('hidden');
+          document.getElementById('speedSetupCard').classList.remove('hidden');
+        }
+      }, 1000);
+    }
+
+    function nextSpeedQuestion() {
+      const pool = activeChapter.words;
+      const w = pool[Math.floor(Math.random() * pool.length)];
+      const dists = buildDistractors(w, pool, 'jp_id', 3);
+      const opts = shuffle([w, ...dists]);
+      speedCurrent = { word: w, opts };
+
+      document.getElementById('speedPromptMain').textContent = w.kanji || w.kana;
+      document.getElementById('speedPromptSub').textContent = w.kanji ? w.kana : '';
+      document.getElementById('speedOptionsGrid').innerHTML = opts.map((o, i) => `
+        <button type="button" onclick="answerSpeed(${i})"
+          class="p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-amber-500 text-xs sm:text-sm font-bold text-slate-800 text-left transition">
+          ${esc(o.arti)}
+        </button>
+      `).join('');
+    }
+
+    window.answerSpeed = function(idx) {
+      if (!speedCurrent || speedSecLeft <= 0) return;
+      const ok = speedCurrent.opts[idx].id === speedCurrent.word.id;
+      if (ok) {
+        speedComboVal++;
+        const mult = Math.min(4, 1 + Math.floor(speedComboVal / 3));
+        speedScoreVal += 10 * mult;
+        document.getElementById('speedCombo').textContent = `🔥 Combo x${mult}`;
+      } else {
+        speedComboVal = 0;
+        document.getElementById('speedCombo').textContent = 'Combo x1';
+      }
+      document.getElementById('speedScore').textContent = speedScoreVal;
+      nextSpeedQuestion();
+    };
+
+    /* ================= SMART REVIEW (KATA SULIT) ================= */
+    function renderChapterHardList() {
+      if (!activeBab) return;
+      const list = Object.values(hardMap).filter(x => x.bab === activeBab);
+      const box = document.getElementById('hardWordsList');
+      const btn = document.getElementById('startHardDrillBtn');
+      btn.disabled = list.length === 0;
+      if (!list.length) {
+        box.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Belum ada kata sulit di Bab ${activeBab}. Pertahankan!</div>`;
+        return;
+      }
+      box.innerHTML = renderHardRowsHtml(list);
+      lucide.createIcons();
+    }
+
+    function renderHardRowsHtml(list) {
+      return list.map(w => `
+        <div class="p-3 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-[10px]">Bab ${w.bab}</span>
+              <span class="jp font-bold text-slate-900 text-sm">${esc(w.kanji || w.kana)}</span>
+              ${w.kanji ? `<span class="jp text-slate-500">(${esc(w.kana)})</span>` : ''}
+            </div>
+            <div class="text-slate-600 mt-0.5">${esc(w.arti)}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="speakJp('${esc(w.kana).replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-slate-100 text-rose-600">🔊</button>
+            <button type="button" onclick="removeHardWord('${w.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold">Hafal ✓</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.removeHardWord = function(id) {
+      delete hardMap[id];
+      saveHardMap();
+      renderChapterHardList();
+      renderGlobalHardList();
+    };
+
+    function renderGlobalHardList() {
+      const list = Object.values(hardMap);
+      const box = document.getElementById('globalHardList');
+      document.getElementById('startGlobalHardQuizBtn').disabled = list.length === 0;
+      if (!list.length) {
+        box.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Belum ada daftar kata sulit.</div>`;
+        return;
+      }
+      box.innerHTML = renderHardRowsHtml(list);
+    }
+
+    function startHardDrill(items) {
+      if (!items.length) return;
+      hardDrillList = shuffle(items);
+      hardDrillIdx = 0;
+      document.getElementById('chapterGridView').classList.add('hidden');
+      document.getElementById('workspaceView').classList.add('hidden');
+      document.getElementById('globalHardView').classList.remove('hidden');
+      document.getElementById('hardDrillBox').classList.remove('hidden');
+      renderHardDrillQuestion();
+    }
+
+    function renderHardDrillQuestion() {
+      if (hardDrillIdx >= hardDrillList.length) {
+        document.getElementById('hardDrillBox').classList.add('hidden');
+        showToast('Selesai latihan kata sulit!');
+        renderGlobalHardList();
+        return;
+      }
+      const w = hardDrillList[hardDrillIdx];
+      document.getElementById('hdProgress').textContent = `Kata Sulit ${hardDrillIdx + 1} / ${hardDrillList.length}`;
+      document.getElementById('hdPromptMain').textContent = w.kanji || w.kana;
+      document.getElementById('hdPromptSub').textContent = w.kanji ? w.kana : '';
+
+      const allWords = db.chapters.flatMap(c => c.words);
+      const dists = buildDistractors(w, allWords, 'jp_id', 3);
+      const opts = shuffle([w, ...dists]);
+
+      document.getElementById('hdOptionsGrid').innerHTML = opts.map((o, i) => `
+        <button type="button" onclick="answerHardDrill('${w.id}', '${o.id}')"
+          class="p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-900 text-xs sm:text-sm font-bold text-slate-800 text-left transition">
+          ${esc(o.arti)}
+        </button>
+      `).join('');
+    }
+
+    window.answerHardDrill = function(targetId, chosenId) {
+      if (targetId === chosenId) {
+        delete hardMap[targetId];
+        saveHardMap();
+        showToast('Benar! Dihapus dari daftar kata sulit ✓');
+      } else {
+        showToast('Masih salah — tetap disimpan di kata sulit.');
+      }
+      hardDrillIdx++;
+      renderHardDrillQuestion();
+    };
+
+    /* ================= TEACHER / ADMIN PANEL ================= */
+    let teacherAccounts = [];
+    let teacherScoresByUser = {};
+
+    async function loadTeacherDashboard() {
+      document.getElementById('adminKkmInp').value = config.kkm;
+      document.getElementById('adminUnlockAllChk').checked = config.unlockAll;
+
+      const [accRes, scRes] = await Promise.all([
+        sbFetch('lur_accounts?select=username,role,group_name,last_active_at&order=username.asc'),
+        sbFetch('lur_scores?session_id=like.kotoba_bab*&select=username,session_id,best_score,attempts')
+      ]);
+
+      teacherAccounts = (accRes.ok && Array.isArray(accRes.data)) ? accRes.data.filter(a => a.role !== 'admin' && a.username !== 'jejepangan_lur') : [];
+      teacherScoresByUser = {};
+      if (scRes.ok && Array.isArray(scRes.data)) {
+        scRes.data.forEach(r => {
+          if (!teacherScoresByUser[r.username]) teacherScoresByUser[r.username] = {};
+          teacherScoresByUser[r.username][r.session_id] = r.best_score || 0;
+        });
+      }
+
+      const classes = [...new Set(teacherAccounts.map(a => a.group_name).filter(Boolean))].sort();
+      const clsSel = document.getElementById('teacherClassSel');
+      clsSel.innerHTML = '<option value="all">Semua Kelas</option>' + classes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      renderTeacherTable();
+    }
+
+    function renderTeacherTable() {
+      const q = (document.getElementById('teacherSearchInp').value || '').trim().toLowerCase();
+      const cls = document.getElementById('teacherClassSel').value;
+      const filtered = teacherAccounts.filter(a => {
+        if (cls !== 'all' && (a.group_name || '') !== cls) return false;
+        if (q && !a.username.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('teacherTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400">Tidak ada data murid.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(a => {
+        const sc = teacherScoresByUser[a.username] || {};
+        let passedCount = 0;
+        let sum = 0;
+        let doneCount = 0;
+        const pills = [];
+        for (let b = 1; b <= 25; b++) {
+          const val = sc[`kotoba_bab${b}`];
+          if (typeof val === 'number') {
+            doneCount++;
+            sum += val;
+            if (val >= config.kkm) {
+              passedCount++;
+              pills.push(`<span title="Bab ${b}: ${val}" class="inline-flex items-center justify-center w-6 h-6 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">${b}</span>`);
+            } else {
+              pills.push(`<span title="Bab ${b}: ${val}" class="inline-flex items-center justify-center w-6 h-6 rounded text-[10px] font-bold bg-amber-100 text-amber-800">${b}</span>`);
+            }
+          } else {
+            pills.push(`<span title="Bab ${b}: Belum" class="inline-flex items-center justify-center w-6 h-6 rounded text-[10px] font-semibold bg-slate-100 text-slate-400">${b}</span>`);
+          }
+        }
+        const avg = doneCount ? Math.round(sum / doneCount) : 0;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-bold text-slate-900">${esc(a.username)}</td>
+            <td class="p-3 text-slate-600">${esc(a.group_name || '-')}</td>
+            <td class="p-3 font-extrabold text-emerald-700">${passedCount} / 25</td>
+            <td class="p-3 font-bold text-slate-800">${doneCount ? avg : '-'}</td>
+            <td class="p-3"><div class="flex flex-wrap gap-1">${pills.join('')}</div></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportTeacherCsv() {
+      const headers = ['Username', 'Kelas', 'Bab_Lulus', ...Array.from({length: 25}, (_, i) => `Bab_${i+1}`)];
+      const rows = [headers.join(',')];
+      teacherAccounts.forEach(a => {
+        const sc = teacherScoresByUser[a.username] || {};
+        let passed = 0;
+        const vals = [];
+        for (let b = 1; b <= 25; b++) {
+          const v = sc[`kotoba_bab${b}`];
+          if (typeof v === 'number') {
+            if (v >= config.kkm) passed++;
+            vals.push(v);
+          } else vals.push('');
+        }
+        rows.push([`"${a.username}"`, `"${a.group_name || ''}"`, passed, ...vals].join(','));
+      });
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `progres_kotoba_murid.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ================= INIT & EVENTS ================= */
+    async function init() {
+      lucide.createIcons();
+      if (currentUser) {
+        document.getElementById('userBadgeName').textContent = currentUser;
+      } else {
+        document.getElementById('guestNotice').classList.remove('hidden');
+      }
+
+      loadLocalUserState();
+
+      // Load JSON (supports ./data/kotoba.json or ./kotoba.json)
+      let jsonRes = await fetch('./data/kotoba.json').catch(() => null);
+      if (!jsonRes || !jsonRes.ok) {
+        jsonRes = await fetch('./kotoba.json').catch(() => null);
+      }
+      if (!jsonRes || !jsonRes.ok) {
+        document.getElementById('loadingChapters').textContent = 'Gagal memuat data/kotoba.json. Pastikan file data/kotoba.json sudah diunggah ke repository.';
+        return;
+      }
+      db = await jsonRes.json();
+
+      await loadCloudConfigAndUser();
+      if (isAdmin) {
+        document.getElementById('teacherPanelBtn').classList.remove('hidden');
+      }
+
+      updateStatsBar();
+      renderChapterGrid();
+      lucide.createIcons();
+    }
+
+    // Event Bindings
+    document.getElementById('backToChaptersBtn').addEventListener('click', () => {
+      stopSpeedDrill();
+      document.getElementById('workspaceView').classList.add('hidden');
+      document.getElementById('chapterGridView').classList.remove('hidden');
+      renderChapterGrid();
+    });
+
+    document.querySelectorAll('.ws-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchWsTab(btn.dataset.mode));
+    });
+
+    document.getElementById('viewFlashcardBtn').addEventListener('click', () => {
+      document.getElementById('flashcardContainer').classList.remove('hidden');
+      document.getElementById('listContainer').classList.add('hidden');
+      document.getElementById('viewFlashcardBtn').className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition';
+      document.getElementById('viewListBtn').className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+    });
+
+    document.getElementById('viewListBtn').addEventListener('click', () => {
+      document.getElementById('flashcardContainer').classList.add('hidden');
+      document.getElementById('listContainer').classList.remove('hidden');
+      document.getElementById('viewListBtn').className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition';
+      document.getElementById('viewFlashcardBtn').className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      renderWordList();
+    });
+
+    document.getElementById('toggleFuriganaChk').addEventListener('change', renderFlashcard);
+
+    document.getElementById('fcCardInner').addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      document.getElementById('fcCardInner').classList.toggle('is-flipped');
+    });
+
+    document.getElementById('fcSpeakBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (fcDeck[fcIndex]) speakJp(fcDeck[fcIndex].kana);
+    });
+    document.getElementById('fcSpeakBackBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (fcDeck[fcIndex]) speakJp(fcDeck[fcIndex].kana);
+    });
+
+    document.getElementById('fcPrevBtn').addEventListener('click', () => {
+      if (!fcDeck.length) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    });
+    document.getElementById('fcNextBtn').addEventListener('click', () => {
+      if (!fcDeck.length) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    });
+    document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+      fcDeck = shuffle(fcDeck);
+      fcIndex = 0;
+      renderFlashcard();
+      showToast('Urutan kartu diacak.');
+    });
+    document.getElementById('fcFilterUnmasteredBtn').addEventListener('click', () => {
+      fcOnlyUnmastered = !fcOnlyUnmastered;
+      document.getElementById('fcFilterUnmasteredBtn').textContent = fcOnlyUnmastered ? 'Hanya Belum Hafal' : 'Semua Kata';
+      initFlashcardDeck();
+    });
+    document.getElementById('fcMarkMasterBtn').addEventListener('click', () => {
+      const w = fcDeck[fcIndex];
+      if (!w) return;
+      masteryMap[w.id] = true;
+      saveMastery();
+      renderChapterGrid();
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+      showToast('Ditandai Sudah Hafal ✓');
+    });
+    document.getElementById('fcMarkHardBtn').addEventListener('click', () => {
+      const w = fcDeck[fcIndex];
+      if (!w) return;
+      hardMap[w.id] = { id: w.id, bab: activeBab, kanji: w.kanji, kana: w.kana, arti: w.arti, gol: w.gol, wrongCount: 1 };
+      saveHardMap();
+      showToast('Ditambahkan ke Kata Sulit!');
+    });
+
+    document.getElementById('listSearchInp').addEventListener('input', renderWordList);
+    document.getElementById('listFilterSel').addEventListener('change', renderWordList);
+
+    document.getElementById('startQuizBtn').addEventListener('click', startQuiz);
+    document.getElementById('qSpeakBtn').addEventListener('click', () => {
+      if (quizQuestions[quizIdx]) speakJp(quizQuestions[quizIdx].word.kana);
+    });
+    document.getElementById('qNextBtn').addEventListener('click', () => {
+      quizIdx++;
+      if (quizIdx >= quizQuestions.length) finishQuiz();
+      else renderQuizQuestion();
+    });
+    document.getElementById('resRetryBtn').addEventListener('click', startQuiz);
+    document.getElementById('resNextBabBtn').addEventListener('click', () => {
+      if (activeBab && activeBab < 25) openChapter(activeBab + 1);
+    });
+
+    document.getElementById('startSpeedBtn').addEventListener('click', startSpeedDrill);
+
+    document.getElementById('startHardDrillBtn').addEventListener('click', () => {
+      const list = Object.values(hardMap).filter(x => x.bab === activeBab);
+      startHardDrill(list);
+    });
+    document.getElementById('globalHardBtn').addEventListener('click', () => {
+      document.getElementById('chapterGridView').classList.add('hidden');
+      document.getElementById('workspaceView').classList.add('hidden');
+      document.getElementById('globalHardView').classList.remove('hidden');
+      document.getElementById('hardDrillBox').classList.add('hidden');
+      renderGlobalHardList();
+    });
+    document.getElementById('backFromGlobalHardBtn').addEventListener('click', () => {
+      document.getElementById('globalHardView').classList.add('hidden');
+      document.getElementById('chapterGridView').classList.remove('hidden');
+      renderChapterGrid();
+    });
+    document.getElementById('startGlobalHardQuizBtn').addEventListener('click', () => {
+      startHardDrill(Object.values(hardMap));
+    });
+    document.getElementById('hdCloseBtn').addEventListener('click', () => {
+      document.getElementById('hardDrillBox').classList.add('hidden');
+      renderGlobalHardList();
+    });
+
+    document.getElementById('teacherPanelBtn').addEventListener('click', () => {
+      document.getElementById('teacherModal').classList.remove('hidden');
+      loadTeacherDashboard();
+    });
+    document.getElementById('closeTeacherModalBtn').addEventListener('click', () => {
+      document.getElementById('teacherModal').classList.add('hidden');
+    });
+    document.getElementById('teacherSearchInp').addEventListener('input', renderTeacherTable);
+    document.getElementById('teacherClassSel').addEventListener('change', renderTeacherTable);
+    document.getElementById('teacherRefreshBtn').addEventListener('click', loadTeacherDashboard);
+    document.getElementById('teacherExportCsvBtn').addEventListener('click', exportTeacherCsv);
+    document.getElementById('saveAdminConfigBtn').addEventListener('click', async () => {
+      const kkmVal = Math.max(50, Math.min(100, parseInt(document.getElementById('adminKkmInp').value || '80', 10)));
+      const unlockVal = document.getElementById('adminUnlockAllChk').checked;
+      config.kkm = kkmVal;
+      config.unlockAll = unlockVal;
+      const res = await sbFetch('lur_settings?on_conflict=key', {
+        method: 'POST',
+        headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+        body: { key: 'kotoba_config', value: JSON.stringify(config), updated_at: new Date().toISOString() }
+      });
+      updateStatsBar();
+      renderChapterGrid();
+      renderTeacherTable();
+      showToast(res.ok ? 'Pengaturan Kotoba tersimpan ke cloud!' : 'Gagal menyimpan pengaturan ke cloud.');
+    });
+
+    init();
+  </script>
+</body>
+</html>
