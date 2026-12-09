@@ -94,7 +94,8 @@
             <div class="flex items-center gap-2 flex-wrap">
               <label for="paketSelect" class="text-xs font-bold text-slate-700">Paket Soal:</label>
               <select id="paketSelect" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800">
-                <option value="data/jft_paket1.json">Paket 1 (60 menit)</option>
+                <option value="data/jft_paket1.json">Paket 1 (80 menit)</option>
+                <option value="data/jft_paket2.json">Paket 2 (50 Soal • 80 menit)</option>
                 <option value="demo">Paket Demo Bawaan</option>
               </select>
               <span id="paketLoadStatus" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Memuat paket...</span>
@@ -104,7 +105,7 @@
           <div class="space-y-1.5">
             <label for="startModeSelect" class="block text-xs font-bold text-slate-700 uppercase tracking-wide">Mode Simulasi</label>
             <select id="startModeSelect" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm bg-slate-50 font-semibold text-slate-800">
-            <option value="full">Ujian Penuh (4 Bagian • 50 Soal • 60 Menit)</option>
+            <option value="full">Ujian Penuh (4 Bagian • 50 Soal • 80 Menit)</option>
           </select>
           </div>
         </div>
@@ -309,6 +310,7 @@
         <div class="jft-black text-white px-5 py-3 flex items-center justify-between">
           <span class="font-bold text-sm sm:text-base">JFT-Basic Official Score Report (Simulasi)</span>
           <span id="resCandidateLabel" class="text-xs text-slate-300">Candidate: USER</span>
+          <p id="resCloudStatus" class="text-[11px] font-semibold text-slate-500 mt-1"></p>
         </div>
         <div class="jft-olive text-white px-5 py-1.5 text-xs font-medium flex items-center justify-between">
           <span>Test: Japan Foundation Test for Basic Japanese</span>
@@ -442,7 +444,7 @@
       {
         id: 'script',
         name: 'Script and Vocabulary',
-        durationSec: 15 * 60,
+        durationSec: 20 * 60,
         questions: [
           {
             id: 's1_q1',
@@ -568,7 +570,7 @@
       {
         id: 'conversation',
         name: 'Conversation and Expression',
-        durationSec: 15 * 60,
+        durationSec: 20 * 60,
         questions: [
           {
             id: 's2_q1',
@@ -692,7 +694,7 @@
       {
         id: 'listening',
         name: 'Listening Comprehension',
-        durationSec: 15 * 60,
+        durationSec: 20 * 60,
         questions: [
           {
             id: 's3_q1',
@@ -819,7 +821,7 @@
       {
         id: 'reading',
         name: 'Reading Comprehension',
-        durationSec: 15 * 60,
+        durationSec: 20 * 60,
         questions: [
           {
             id: 's4_q1',
@@ -1032,10 +1034,10 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         const secDefs = [
-          { id: 'script', name: 'Script and Vocabulary', durationSec: 15 * 60 },
-          { id: 'conversation', name: 'Conversation and Expression', durationSec: 15 * 60 },
-          { id: 'listening', name: 'Listening Comprehension', durationSec: 15 * 60 },
-          { id: 'reading', name: 'Reading Comprehension', durationSec: 15 * 60 }
+          { id: 'script', name: 'Script and Vocabulary', durationSec: 20 * 60 },
+          { id: 'conversation', name: 'Conversation and Expression', durationSec: 20 * 60 },
+          { id: 'listening', name: 'Listening Comprehension', durationSec: 20 * 60 },
+          { id: 'reading', name: 'Reading Comprehension', durationSec: 20 * 60 }
         ];
         loadedPaketSections = secDefs.map(sd => ({
           id: sd.id,
@@ -1115,7 +1117,7 @@
     function startExamTimer(resumeExisting = false) {
       if (secTimerId) clearInterval(secTimerId);
       if (!resumeExisting) {
-        secSecondsLeft = mode === 'full' ? (60 * 60) : activeSections[secIdx].durationSec;
+        secSecondsLeft = mode === 'full' ? (80 * 60) : activeSections[secIdx].durationSec;
       }
       const lbl = document.getElementById('timerHeaderLabel');
       if (lbl) lbl.textContent = mode === 'full' ? 'Test Time Remaining' : 'Section Time Remaining';
@@ -1331,6 +1333,60 @@
       } catch (e) { return false; }
     }
 
+
+    async function saveJftScoreToCloud(scaledScore) {
+      const stEl = document.getElementById('resCloudStatus');
+      const activeUser = (localStorage.getItem('jejepangan_lur_current_user_v1') || '').trim();
+      if (!activeUser) {
+        if (stEl) stEl.textContent = 'Mode tamu: masuk akun di beranda agar skor simulasi tersimpan ke guru.';
+        return;
+      }
+      if (stEl) stEl.textContent = 'Menyimpan skor simulasi ke server guru...';
+      try {
+        const hdr = {
+          'apikey': JFT_SB_KEY,
+          'Authorization': 'Bearer ' + JFT_SB_KEY,
+          'Content-Type': 'application/json'
+        };
+        const selVal = (document.getElementById('paketSelect') && document.getElementById('paketSelect').value) || 'data/jft_paket1.json';
+        const jftSessId = selVal.includes('jft_paket2') ? 'jft_paket2' : (selVal.includes('jft_paket1') ? 'jft_paket1' : 'jft_demo');
+        if (jftSessId === 'jft_demo') return;
+        const prevRes = await fetch(`${JFT_SB_URL}/rest/v1/lur_scores?username=eq.${encodeURIComponent(activeUser)}&session_id=eq.${encodeURIComponent(jftSessId)}&select=best_score,attempts`, { headers: hdr });
+        let prevBest = 0, prevAtt = 0;
+        if (prevRes.ok) {
+          const rows = await prevRes.json();
+          if (Array.isArray(rows) && rows[0]) {
+            prevBest = rows[0].best_score || 0;
+            prevAtt = rows[0].attempts || 0;
+          }
+        }
+        const nowIso = new Date().toISOString();
+        const postRes = await fetch(`${JFT_SB_URL}/rest/v1/lur_scores?on_conflict=username,session_id`, {
+          method: 'POST',
+          headers: Object.assign({}, hdr, { 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+          body: JSON.stringify({
+            username: activeUser,
+            session_id: jftSessId,
+            best_score: Math.max(prevBest, scaledScore),
+            last_score: scaledScore,
+            attempts: prevAtt + 1,
+            updated_at: nowIso
+          })
+        });
+        await fetch(`${JFT_SB_URL}/rest/v1/lur_accounts?username=eq.${encodeURIComponent(activeUser)}`, {
+          method: 'PATCH',
+          headers: Object.assign({}, hdr, { 'Prefer': 'return=minimal' }),
+          body: JSON.stringify({ last_active_at: nowIso })
+        });
+        if (stEl) {
+          stEl.textContent = postRes.ok ? '✓ Skor simulasi berhasil tersimpan ke server guru.' : '⚠ Gagal menyimpan skor ke server.';
+          stEl.className = postRes.ok ? 'text-[11px] font-semibold text-emerald-700 mt-1' : 'text-[11px] font-semibold text-amber-700 mt-1';
+        }
+      } catch (_) {
+        if (stEl) stEl.textContent = '⚠ Koneksi bermasalah saat menyimpan skor.';
+      }
+    }
+
     function showResults() {
       stopTimers();
       clearExamSession();
@@ -1391,6 +1447,7 @@
       document.getElementById('resPassBadge').textContent = scaled >= 200 ? 'PASSED (A2.2 / A2)' : `Hasil: ${level}`;
       document.getElementById('resScorePin').style.left = pinPct.toFixed(2) + '%';
       document.getElementById('resScorePinLabel').textContent = String(scaled);
+      saveJftScoreToCloud(scaled);
       document.getElementById('resSectionBars').innerHTML = secBarsHtml.join('');
       document.getElementById('resAdminWrongCount').textContent = `Salah: ${wrongCount} / ${totalQs} soal`;
 

@@ -1674,10 +1674,12 @@
         return;
       }
 
-      const jftRec = scores['jft_paket1'];
+      const jftP1 = scores['jft_paket1'];
+      const jftP2 = scores['jft_paket2'];
+      const jftRec = (jftP1 && jftP2) ? (jftP2.best >= jftP1.best ? jftP2 : jftP1) : (jftP2 || jftP1);
       const jftBadgeHtml = jftRec
         ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${jftRec.best >= 200 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">Terbaik: ${jftRec.best}/250 ${jftRec.best >= 200 ? '(Lulus A2)' : ''}</span>`
-        : `<span class="text-xs font-semibold text-[#5C7A1E]">50 Soal • 60 Menit</span>`;
+        : `<span class="text-xs font-semibold text-[#5C7A1E]">50 Soal • 80 Menit</span>`;
 
       const jftSimCardHtml = showJftSimCard ? `
           <div class="bg-white rounded-2xl p-5 border-2 border-[#7A9E2B] shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
@@ -3631,8 +3633,12 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
           });
           const jftOpt = document.createElement('option');
           jftOpt.value = 'jft_paket1';
-          jftOpt.textContent = 'Simulasi JFT-Basic A2 (Skor 10–250)';
+          jftOpt.textContent = 'Simulasi JFT-Basic A2 — Paket 1 (Skor 10–250)';
           lbSessEl.appendChild(jftOpt);
+          const jftOpt2 = document.createElement('option');
+          jftOpt2.value = 'jft_paket2';
+          jftOpt2.textContent = 'Simulasi JFT-Basic A2 — Paket 2 (Skor 10–250)';
+          lbSessEl.appendChild(jftOpt2);
           for (let kb = 1; kb <= 25; kb++) {
             const kOpt = document.createElement('option');
             kOpt.value = 'kotoba_bab' + kb;
@@ -3674,7 +3680,7 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
                 </div>
                 <div class="shrink-0">${lbSess === 'all'
                   ? `<span class="font-bold text-red-700">${r.done ? r.total + ' pts' : '-'}</span> <span class="text-slate-500">(${r.done}/${SESSIONS.length} • Rata² ${r.avg})</span>`
-                  : `<span class="font-bold text-red-700">${r.sessBest}/${lbSess === 'jft_paket1' ? '250' : '100'}</span> <span class="text-slate-500">(${r.sessAttempts}× coba)</span>`
+                  : `<span class="font-bold text-red-700">${r.sessBest}/${(lbSess === 'jft_paket1' || lbSess === 'jft_paket2') ? '250' : '100'}</span> <span class="text-slate-500">(${r.sessAttempts}× coba)</span>`
                 }</div>
               </div>
             `).join('');
