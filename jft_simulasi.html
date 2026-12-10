@@ -96,6 +96,7 @@
               <select id="paketSelect" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800">
                 <option value="data/jft_paket1.json">Paket 1 (80 menit)</option>
                 <option value="data/jft_paket2.json">Paket 2 (50 Soal • 80 menit)</option>
+                <option value="data/jft_paket3.json">Paket 3 (50 Soal • 80 menit)</option>
                 <option value="demo">Paket Demo Bawaan</option>
               </select>
               <span id="paketLoadStatus" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Memuat paket...</span>
@@ -1349,7 +1350,7 @@
           'Content-Type': 'application/json'
         };
         const selVal = (document.getElementById('paketSelect') && document.getElementById('paketSelect').value) || 'data/jft_paket1.json';
-        const jftSessId = selVal.includes('jft_paket2') ? 'jft_paket2' : (selVal.includes('jft_paket1') ? 'jft_paket1' : 'jft_demo');
+        const jftSessId = selVal.includes('jft_paket3') ? 'jft_paket3' : (selVal.includes('jft_paket2') ? 'jft_paket2' : (selVal.includes('jft_paket1') ? 'jft_paket1' : 'jft_demo'));
         if (jftSessId === 'jft_demo') return;
         const prevRes = await fetch(`${JFT_SB_URL}/rest/v1/lur_scores?username=eq.${encodeURIComponent(activeUser)}&session_id=eq.${encodeURIComponent(jftSessId)}&select=best_score,attempts`, { headers: hdr });
         let prevBest = 0, prevAtt = 0;
