@@ -69,40 +69,39 @@
       </a>
     </div>
 
-    <!-- Summary Stats Bar -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
-        <div class="text-[11px] font-semibold text-slate-500">Bab Lulus</div>
-        <div class="mt-0.5 flex items-baseline gap-1">
-          <span id="statPassed" class="text-xl font-extrabold text-emerald-600">0</span>
-          <span class="text-xs font-semibold text-slate-400">/ 25</span>
-        </div>
-      </div>
-      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
-        <div class="text-[11px] font-semibold text-slate-500">Kata Dihafal</div>
-        <div class="mt-0.5 flex items-baseline gap-1">
-          <span id="statMastered" class="text-xl font-extrabold text-slate-900">0</span>
-          <span id="statTotalWords" class="text-xs font-semibold text-slate-400">/ 2251</span>
-        </div>
-      </div>
-      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
-        <div class="text-[11px] font-semibold text-slate-500">Kata Sulit</div>
-        <div class="mt-0.5 flex items-baseline gap-1">
-          <span id="statHard" class="text-xl font-extrabold text-rose-600">0</span>
-          <span class="text-xs font-semibold text-slate-400">kata</span>
-        </div>
-      </div>
-      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
-        <div class="text-[11px] font-semibold text-slate-500">Syarat Lulus Bab</div>
-        <div class="mt-0.5 flex items-baseline gap-1">
-          <span id="statKkm" class="text-xl font-extrabold text-indigo-600">80</span>
-          <span class="text-xs font-semibold text-slate-400">/ 100</span>
-        </div>
-      </div>
-    </section>
-
     <!-- View 1: Chapter Grid -->
-    <section id="chapterGridView" class="space-y-3">
+    <section id="chapterGridView" class="space-y-4">
+      <!-- Summary Stats Bar (hanya tampil di halaman awal) -->
+      <div id="summaryStatsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+          <div class="text-[11px] font-semibold text-slate-500">Bab Lulus</div>
+          <div class="mt-0.5 flex items-baseline gap-1">
+            <span id="statPassed" class="text-xl font-extrabold text-emerald-600">0</span>
+            <span class="text-xs font-semibold text-slate-400">/ 25</span>
+          </div>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+          <div class="text-[11px] font-semibold text-slate-500">Kata Dihafal</div>
+          <div class="mt-0.5 flex items-baseline gap-1">
+            <span id="statMastered" class="text-xl font-extrabold text-slate-900">0</span>
+            <span id="statTotalWords" class="text-xs font-semibold text-slate-400">/ 2251</span>
+          </div>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+          <div class="text-[11px] font-semibold text-slate-500">Kata Sulit</div>
+          <div class="mt-0.5 flex items-baseline gap-1">
+            <span id="statHard" class="text-xl font-extrabold text-rose-600">0</span>
+            <span class="text-xs font-semibold text-slate-400">kata</span>
+          </div>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+          <div class="text-[11px] font-semibold text-slate-500">Syarat Lulus Bab</div>
+          <div class="mt-0.5 flex items-baseline gap-1">
+            <span id="statKkm" class="text-xl font-extrabold text-indigo-600">80</span>
+            <span class="text-xs font-semibold text-slate-400">/ 100</span>
+          </div>
+        </div>
+      </div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h1 class="text-base sm:text-lg font-extrabold text-slate-900">Pilih Bab Kosakata (Minna 1–25 + Irodori)</h1>
@@ -185,7 +184,7 @@
         </div>
 
         <!-- Flashcard View -->
-        <div id="flashcardContainer" class="space-y-3">
+        <div id="flashcardContainer" class="space-y-3 pb-24">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500 px-1">
             <span id="fcCounter">1 / 10</span>
             <div class="flex items-center gap-2">
@@ -224,19 +223,21 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-4 gap-2">
-            <button id="fcPrevBtn" type="button" class="py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center gap-1 transition">
-              <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
-            </button>
-            <button id="fcMarkHardBtn" type="button" class="py-2.5 rounded-xl bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-xs font-bold flex items-center justify-center gap-1 transition">
-              <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Sulit
-            </button>
-            <button id="fcMarkMasterBtn" type="button" class="py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition">
-              <i data-lucide="check" class="w-3.5 h-3.5"></i> Hafal
-            </button>
-            <button id="fcNextBtn" type="button" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1 transition">
-              Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </button>
+          <div class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 sm:px-4 pt-2.5 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
+            <div class="max-w-5xl mx-auto grid grid-cols-4 gap-2">
+              <button id="fcPrevBtn" type="button" class="py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center gap-1 transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
+              </button>
+              <button id="fcMarkHardBtn" type="button" class="py-2.5 rounded-xl bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-xs font-bold flex items-center justify-center gap-1 transition">
+                <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Sulit
+              </button>
+              <button id="fcMarkMasterBtn" type="button" class="py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i> Hafal
+              </button>
+              <button id="fcNextBtn" type="button" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1 transition">
+                Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
         </div>
 

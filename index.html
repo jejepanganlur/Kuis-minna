@@ -1677,7 +1677,8 @@
       const jftP1 = scores['jft_paket1'];
       const jftP2 = scores['jft_paket2'];
       const jftP3 = scores['jft_paket3'];
-      const jftCandidates = [jftP1, jftP2, jftP3].filter(Boolean);
+      const jftP4 = scores['jft_paket4'];
+      const jftCandidates = [jftP1, jftP2, jftP3, jftP4].filter(Boolean);
       const jftRec = jftCandidates.length ? jftCandidates.reduce((a, b) => (b.best >= a.best ? b : a)) : null;
       const jftBadgeHtml = jftRec
         ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${jftRec.best >= 200 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">Terbaik: ${jftRec.best}/250 ${jftRec.best >= 200 ? '(Lulus A2)' : ''}</span>`
@@ -3645,6 +3646,10 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
           jftOpt3.value = 'jft_paket3';
           jftOpt3.textContent = 'Simulasi JFT-Basic A2 — Paket 3 (Skor 10–250)';
           lbSessEl.appendChild(jftOpt3);
+          const jftOpt4 = document.createElement('option');
+          jftOpt4.value = 'jft_paket4';
+          jftOpt4.textContent = 'Simulasi JFT-Basic A2 — Paket 4 (Skor 10–250)';
+          lbSessEl.appendChild(jftOpt4);
           for (let kb = 1; kb <= 25; kb++) {
             const kOpt = document.createElement('option');
             kOpt.value = 'kotoba_bab' + kb;
@@ -3686,7 +3691,7 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
                 </div>
                 <div class="shrink-0">${lbSess === 'all'
                   ? `<span class="font-bold text-red-700">${r.done ? r.total + ' pts' : '-'}</span> <span class="text-slate-500">(${r.done}/${SESSIONS.length} • Rata² ${r.avg})</span>`
-                  : `<span class="font-bold text-red-700">${r.sessBest}/${(lbSess === 'jft_paket1' || lbSess === 'jft_paket2' || lbSess === 'jft_paket3') ? '250' : '100'}</span> <span class="text-slate-500">(${r.sessAttempts}× coba)</span>`
+                  : `<span class="font-bold text-red-700">${r.sessBest}/${(lbSess === 'jft_paket1' || lbSess === 'jft_paket2' || lbSess === 'jft_paket3' || lbSess === 'jft_paket4') ? '250' : '100'}</span> <span class="text-slate-500">(${r.sessAttempts}× coba)</span>`
                 }</div>
               </div>
             `).join('');
