@@ -146,6 +146,7 @@
 
   <!-- OFFICIAL JFT-BASIC CBT EXAM SHELL -->
   <div id="examScreen" class="hidden min-h-screen flex flex-col bg-[#222222]">
+    <div class="sticky top-0 z-30 shrink-0">
     <!-- TOP BAR 1: Black Official Header -->
     <header class="jft-black text-white px-3 sm:px-5 py-2 flex items-center justify-between gap-2 border-b border-black">
       <div class="text-xs sm:text-sm leading-tight min-w-0">
@@ -186,11 +187,12 @@
       <div id="mobSec2" class="py-1 px-1 border-r border-slate-200 truncate">3. List</div>
       <div id="mobSec3" class="py-1 px-1 truncate">4. Read</div>
     </div>
+    </div>
 
     <!-- MAIN CBT BODY -->
     <div class="flex-1 flex bg-white overflow-hidden">
       <!-- Far-Left Vertical Section Progress Rail (Desktop/Tablet) -->
-      <aside class="hidden sm:flex flex-col w-14 bg-white border-r border-slate-300 py-3 px-1.5 items-center justify-start gap-2.5 text-[10px] text-slate-700 shrink-0 sticky top-0 self-start">
+      <aside class="hidden sm:flex flex-col w-14 bg-white border-r border-slate-300 py-3 px-1.5 items-center justify-start gap-2.5 text-[10px] text-slate-700 shrink-0 sticky top-[74px] self-start">
         <div class="w-full flex flex-col items-center gap-1 py-1 px-0.5">
           <span id="railLbl0" class="truncate w-full text-center">Scri...</span>
           <div class="w-1.5 h-12 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
@@ -218,7 +220,7 @@
       </aside>
 
       <!-- Left Question Numbers Column (1..12) -->
-      <aside id="questionNumCol" class="w-20 sm:w-24 bg-white border-r border-slate-200 p-1.5 grid grid-cols-2 gap-1 content-start max-h-[calc(100vh-125px)] overflow-y-auto sticky top-0 self-start shrink-0"></aside>
+      <aside id="questionNumCol" class="w-20 sm:w-24 bg-white border-r border-slate-200 p-1.5 grid grid-cols-2 gap-1 content-start max-h-[calc(100vh-130px)] overflow-y-auto sticky top-[74px] self-start shrink-0"></aside>
 
       <!-- Main Question Content Canvas -->
       <main class="flex-1 bg-white p-4 sm:p-7 overflow-y-auto flex flex-col justify-between">
