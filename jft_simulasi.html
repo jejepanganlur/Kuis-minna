@@ -1164,12 +1164,12 @@
           const isCur = sec.id === activeId;
           const isDone = idx < secIdx;
           lbl.className = isCur
-            ? 'truncate w-full text-center font-extrabold text-[#365314]'
-            : (isDone ? 'truncate w-full text-center font-bold text-emerald-700' : 'truncate w-full text-center text-slate-400');
+            ? 'truncate w-full text-center shrink-0 font-extrabold text-[#365314]'
+            : (isDone ? 'truncate w-full text-center shrink-0 font-bold text-emerald-700' : 'truncate w-full text-center shrink-0 text-slate-400');
           if (box) {
             box.className = isCur
-              ? 'w-full flex flex-col items-center gap-1 py-1 px-0.5 rounded-lg bg-[#ECFCCB] border-2 border-[#65A30D] shadow-xs'
-              : (isDone ? 'w-full flex flex-col items-center gap-1 py-1 px-0.5 rounded-lg bg-emerald-50 border border-emerald-200' : 'w-full flex flex-col items-center gap-1 py-1 px-0.5 opacity-60');
+              ? 'w-full flex-1 min-h-0 flex flex-col items-center gap-1.5 py-1.5 px-0.5 rounded-lg bg-[#ECFCCB] border-2 border-[#65A30D] shadow-xs'
+              : (isDone ? 'w-full flex-1 min-h-0 flex flex-col items-center gap-1.5 py-1.5 px-0.5 rounded-lg bg-emerald-50 border border-emerald-200' : 'w-full flex-1 min-h-0 flex flex-col items-center gap-1.5 py-1.5 px-0.5 opacity-60');
           }
         }
         if (!el) return;
