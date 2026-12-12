@@ -192,28 +192,28 @@
     <!-- MAIN CBT BODY -->
     <div class="flex-1 min-h-0 flex bg-white overflow-hidden">
       <!-- Far-Left Vertical Section Progress Rail (Desktop/Tablet) -->
-      <aside class="hidden sm:flex flex-col w-14 bg-white border-r border-slate-300 pt-1.5 pb-2 px-1.5 items-center justify-start gap-2 text-[10px] text-slate-700 shrink-0 overflow-y-auto">
-        <div class="w-full flex flex-col items-center gap-1 py-1 px-0.5">
-          <span id="railLbl0" class="truncate w-full text-center">Scri...</span>
-          <div class="w-1.5 h-12 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
+      <aside class="hidden sm:flex flex-col w-14 bg-white border-r border-slate-300 py-2 px-1.5 items-stretch justify-between gap-2 text-[10px] text-slate-700 shrink-0 h-full overflow-hidden">
+        <div class="w-full flex-1 min-h-0 flex flex-col items-center gap-1.5 py-1.5 px-0.5">
+          <span id="railLbl0" class="truncate w-full text-center shrink-0">Scri...</span>
+          <div class="w-1.5 flex-1 min-h-[24px] rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
             <div id="railProg0" class="w-full bg-[#7A9E2B] transition-all" style="height: 0%"></div>
           </div>
         </div>
-        <div class="w-full flex flex-col items-center gap-1 py-1 px-0.5">
-          <span id="railLbl1" class="truncate w-full text-center">Co...</span>
-          <div class="w-1.5 h-12 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
+        <div class="w-full flex-1 min-h-0 flex flex-col items-center gap-1.5 py-1.5 px-0.5">
+          <span id="railLbl1" class="truncate w-full text-center shrink-0">Co...</span>
+          <div class="w-1.5 flex-1 min-h-[24px] rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
             <div id="railProg1" class="w-full bg-[#7A9E2B] transition-all" style="height: 0%"></div>
           </div>
         </div>
-        <div class="w-full flex flex-col items-center gap-1 py-1 px-0.5">
-          <span id="railLbl2" class="truncate w-full text-center">List...</span>
-          <div class="w-1.5 h-12 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
+        <div class="w-full flex-1 min-h-0 flex flex-col items-center gap-1.5 py-1.5 px-0.5">
+          <span id="railLbl2" class="truncate w-full text-center shrink-0">List...</span>
+          <div class="w-1.5 flex-1 min-h-[24px] rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
             <div id="railProg2" class="w-full bg-[#7A9E2B] transition-all" style="height: 0%"></div>
           </div>
         </div>
-        <div class="w-full flex flex-col items-center gap-1 py-1 px-0.5">
-          <span id="railLbl3" class="truncate w-full text-center">Rea...</span>
-          <div class="w-1.5 h-12 rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
+        <div class="w-full flex-1 min-h-0 flex flex-col items-center gap-1.5 py-1.5 px-0.5">
+          <span id="railLbl3" class="truncate w-full text-center shrink-0">Rea...</span>
+          <div class="w-1.5 flex-1 min-h-[24px] rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
             <div id="railProg3" class="w-full bg-[#7A9E2B] transition-all" style="height: 0%"></div>
           </div>
         </div>
@@ -1232,6 +1232,10 @@
       const illWrap = document.getElementById('qIllustWrap');
       const illImg = document.getElementById('qIllustImg');
       if (q.image) {
+        const isReadingSec = (activeSections[secIdx] && activeSections[secIdx].id === 'reading');
+        illImg.className = isReadingSec
+          ? 'w-full max-w-2xl max-h-[360px] sm:max-h-[460px] rounded-lg border border-slate-200 object-contain'
+          : 'w-full max-w-xl max-h-[260px] sm:max-h-[340px] rounded-lg border border-slate-200 object-contain';
         illImg.src = q.image;
         illWrap.classList.remove('hidden');
       } else {
