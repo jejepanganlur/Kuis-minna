@@ -261,7 +261,7 @@
 
           <!-- Listening Audio Bar (Only for Section 3) -->
           <div id="listeningBox" class="hidden px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 flex items-center gap-3 max-w-md">
-            <button id="playAudioBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-bold jft-olive text-white hover:bg-[#5C7A1E] shrink-0 transition">
+            <button id="playAudioBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-bold jft-olive text-white hover:bg-[#5C7A1E] disabled:opacity-50 disabled:cursor-not-allowed shrink-0 transition">
               <span>▶</span>
               <span id="playAudioLabel">Play</span>
             </button>
@@ -1006,17 +1006,40 @@
 
     
     let currentAudioObj = null;
+    let isAudioPlaying = false;
+    let lastAudioClickAt = 0;
     let loadedPaketSections = null;
 
+    function syncPlayButtonState(q) {
+      const btn = document.getElementById('playAudioBtn');
+      const lbl = document.getElementById('playAudioLabel');
+      const leftEl = document.getElementById('audioPlaysLeft');
+      if (!btn || !lbl || !leftEl) return;
+      const rem = q && audioPlays[q.id] !== undefined ? audioPlays[q.id] : 0;
+      leftEl.textContent = `Sisa: ${rem}×`;
+      if (isAudioPlaying) {
+        btn.disabled = true;
+        lbl.textContent = 'Memutar...';
+      } else {
+        btn.disabled = rem <= 0;
+        lbl.textContent = rem > 0 ? 'Play' : 'Habis';
+      }
+    }
+
     function stopCurrentAudio() {
+      isAudioPlaying = false;
       if (currentAudioObj) {
         try {
+          currentAudioObj.onended = null;
+          currentAudioObj.onerror = null;
           currentAudioObj.pause();
           currentAudioObj.currentTime = 0;
         } catch (e) {}
         currentAudioObj = null;
       }
       if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      const q = activeSections[secIdx]?.questions[qIdx];
+      syncPlayButtonState(q);
     }
 
     async function loadSelectedPaket(val) {
@@ -1228,8 +1251,7 @@
       if (q.audioUrl || q.audioText) {
         listBox.classList.remove('hidden');
         if (audioPlays[q.id] === undefined) audioPlays[q.id] = 2;
-        document.getElementById('audioPlaysLeft').textContent = `Sisa: ${audioPlays[q.id]}×`;
-        document.getElementById('playAudioBtn').disabled = audioPlays[q.id] <= 0;
+        syncPlayButtonState(q);
         document.getElementById('audioProgressBar').style.width = '0%';
         // status: 'Klik Play Audio untuk mendengarkan percakapan bahasa Jepang.';
       } else {
@@ -1584,26 +1606,49 @@
     });
 
     document.getElementById('playAudioBtn').addEventListener('click', () => {
+      const now = Date.now();
+      if (isAudioPlaying || (now - lastAudioClickAt) < 500) return;
       const q = activeSections[secIdx]?.questions[qIdx];
       if (!q || (!q.audioUrl && !q.audioText)) return;
       if ((audioPlays[q.id] || 0) <= 0) return;
-      audioPlays[q.id]--;
-      document.getElementById('audioPlaysLeft').textContent = `Sisa: ${audioPlays[q.id]}×`;
-      if (audioPlays[q.id] <= 0) document.getElementById('playAudioBtn').disabled = true;
 
+      lastAudioClickAt = now;
       stopCurrentAudio();
+      isAudioPlaying = true;
+      audioPlays[q.id]--;
+      syncPlayButtonState(q);
+
       const bar = document.getElementById('audioProgressBar');
+      const finishPlayback = () => {
+        isAudioPlaying = false;
+        currentAudioObj = null;
+        const currQ = activeSections[secIdx]?.questions[qIdx];
+        if (currQ && currQ.id === q.id) {
+          syncPlayButtonState(currQ);
+        }
+      };
 
       const playTtsFallback = () => {
-        if (!q.audioText || !window.speechSynthesis) return;
+        if (!q.audioText || !window.speechSynthesis) {
+          finishPlayback();
+          return;
+        }
         try {
           const utter = new SpeechSynthesisUtterance(q.audioText);
           utter.lang = 'ja-JP';
           utter.rate = speechRate;
           bar.style.width = '40%';
-          utter.onend = () => { bar.style.width = '100%'; };
+          utter.onend = () => {
+            bar.style.width = '100%';
+            finishPlayback();
+          };
+          utter.onerror = () => {
+            finishPlayback();
+          };
           window.speechSynthesis.speak(utter);
-        } catch (e) {}
+        } catch (e) {
+          finishPlayback();
+        }
       };
 
       if (q.audioUrl) {
@@ -1612,18 +1657,26 @@
         currentAudioObj = audio;
         bar.style.width = '5%';
         audio.addEventListener('timeupdate', () => {
-          if (audio.duration && !isNaN(audio.duration)) {
+          if (currentAudioObj === audio && audio.duration && !isNaN(audio.duration)) {
             bar.style.width = Math.min(100, Math.round((audio.currentTime / audio.duration) * 100)) + '%';
           }
         });
-        audio.addEventListener('ended', () => { bar.style.width = '100%'; });
-        audio.addEventListener('error', () => { playTtsFallback(); });
+        audio.addEventListener('ended', () => {
+          if (currentAudioObj !== audio) return;
+          bar.style.width = '100%';
+          finishPlayback();
+        });
+        audio.addEventListener('error', () => {
+          if (currentAudioObj !== audio) return;
+          playTtsFallback();
+        });
         audio.play().catch((err) => {
+          if (currentAudioObj !== audio) return;
+          if (err && err.name === 'AbortError') return;
           if (err && err.name === 'NotAllowedError') {
             audioPlays[q.id]++;
-            document.getElementById('audioPlaysLeft').textContent = `Sisa: ${audioPlays[q.id]}×`;
-            document.getElementById('playAudioBtn').disabled = false;
             bar.style.width = '0%';
+            finishPlayback();
           } else {
             playTtsFallback();
           }
