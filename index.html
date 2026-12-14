@@ -1048,7 +1048,8 @@
       { id: 'jft_paket2', title: 'Simulasi JFT-Basic A2 — Paket 2', kkm: 200, maxScore: 250 },
       { id: 'jft_paket3', title: 'Simulasi JFT-Basic A2 — Paket 3', kkm: 200, maxScore: 250 },
       { id: 'jft_paket4', title: 'Simulasi JFT-Basic A2 — Paket 4', kkm: 200, maxScore: 250 },
-      { id: 'jft_paket5', title: 'Simulasi JFT-Basic A2 — Paket 5', kkm: 200, maxScore: 250 }
+      { id: 'jft_paket5', title: 'Simulasi JFT-Basic A2 — Paket 5', kkm: 200, maxScore: 250 },
+      { id: 'jft_paket6', title: 'Simulasi JFT-Basic A2 — Paket 6', kkm: 200, maxScore: 250 }
     ];
     const ACCOUNTS_KEY = 'jejepangan_lur_accounts_v1';
     const INVITE_CODES_KEY = 'jejepangan_lur_invite_codes_v1';
@@ -1686,11 +1687,12 @@
       const jftP3 = scores['jft_paket3'];
       const jftP4 = scores['jft_paket4'];
       const jftP5 = scores['jft_paket5'];
-      const jftCandidates = [jftP1, jftP2, jftP3, jftP4, jftP5].filter(Boolean);
+      const jftP6 = scores['jft_paket6'];
+      const jftCandidates = [jftP1, jftP2, jftP3, jftP4, jftP5, jftP6].filter(Boolean);
       const jftRec = jftCandidates.length ? jftCandidates.reduce((a, b) => (b.best >= a.best ? b : a)) : null;
       const jftBadgeHtml = jftRec
         ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${jftRec.best >= 200 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">Terbaik: ${jftRec.best}/250 ${jftRec.best >= 200 ? '(Lulus A2)' : ''}</span>`
-        : `<span class="text-xs font-semibold text-[#5C7A1E]">50 Soal • 80 Menit</span>`;
+        : `<span class="text-xs font-semibold text-[#5C7A1E]">50 Soal • 60 Menit</span>`;
 
       const jftSimCardHtml = showJftSimCard ? `
           <div class="bg-white rounded-2xl p-5 border-2 border-[#7A9E2B] shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
@@ -3848,6 +3850,10 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
           jftOpt5.value = 'jft_paket5';
           jftOpt5.textContent = 'Simulasi JFT-Basic A2 — Paket 5 (Skor 10–250)';
           lbSessEl.appendChild(jftOpt5);
+          const jftOpt6 = document.createElement('option');
+          jftOpt6.value = 'jft_paket6';
+          jftOpt6.textContent = 'Simulasi JFT-Basic A2 — Paket 6 (Skor 10–250)';
+          lbSessEl.appendChild(jftOpt6);
           for (let kb = 1; kb <= 25; kb++) {
             const kOpt = document.createElement('option');
             kOpt.value = 'kotoba_bab' + kb;
@@ -3889,7 +3895,7 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
                 </div>
                 <div class="shrink-0">${lbSess === 'all'
                   ? `<span class="font-bold text-red-700">${r.done ? r.total + ' pts' : '-'}</span> <span class="text-slate-500">(${r.done}/${SESSIONS.length} • Rata² ${r.avg})</span>`
-                  : `<span class="font-bold text-red-700">${r.sessBest}/${(lbSess === 'jft_paket1' || lbSess === 'jft_paket2' || lbSess === 'jft_paket3' || lbSess === 'jft_paket4' || lbSess === 'jft_paket5') ? '250' : '100'}</span> <span class="text-slate-500">(${r.sessAttempts}× coba)</span>`
+                  : `<span class="font-bold text-red-700">${r.sessBest}/${(lbSess === 'jft_paket1' || lbSess === 'jft_paket2' || lbSess === 'jft_paket3' || lbSess === 'jft_paket4' || lbSess === 'jft_paket5' || lbSess === 'jft_paket6') ? '250' : '100'}</span> <span class="text-slate-500">(${r.sessAttempts}× coba)</span>`
                 }</div>
               </div>
             `).join('');
