@@ -1,0 +1,866 @@
+{
+  "paket_id": "jft_paket6",
+  "title": "Latihan Soal JFT-Basic A2 — Paket 6 (50 Soal)",
+  "total_duration_sec": 3600,
+  "passing_score": 200,
+  "sections": {
+    "script": [
+      {
+        "id": "S1",
+        "inst": "えをみて、ただしいものをひとつえらんでください。",
+        "lang1": "Lihat gambar, lalu pilih kata atau ungkapan yang paling tepat.",
+        "prompt": "",
+        "passage": "",
+        "image": "images/paket6/q1.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "かみがたかい",
+          "かみがみじかい",
+          "かみがながい"
+        ],
+        "ans": 2,
+        "note": "Gambar menunjuk rambut panjang: 髪が長い (<strong>かみがながい</strong>)."
+      },
+      {
+        "id": "S2",
+        "inst": "えをみて、ただしいものをひとつえらんでください。",
+        "lang1": "Lihat gambar, lalu pilih kata atau ungkapan yang paling tepat.",
+        "prompt": "",
+        "passage": "",
+        "image": "images/paket6/q2.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "きいろい",
+          "しろい",
+          "くろい"
+        ],
+        "ans": 0,
+        "note": "Kotak berwarna kuning: 黄色い (<strong>きいろい</strong>)."
+      },
+      {
+        "id": "S3",
+        "inst": "えをみて、ただしいものをひとつえらんでください。",
+        "lang1": "Lihat gambar, lalu pilih kata atau ungkapan yang paling tepat.",
+        "prompt": "",
+        "passage": "",
+        "image": "images/paket6/q3.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "すわる",
+          "たつ",
+          "あるく"
+        ],
+        "ans": 0,
+        "note": "Gambar menunjukkan seseorang duduk di kursi: 座る (<strong>すわる</strong>)."
+      },
+      {
+        "id": "S4",
+        "inst": "えをみて、ただしいものをひとつえらんでください。",
+        "lang1": "Lihat gambar, lalu pilih kata atau ungkapan yang paling tepat.",
+        "prompt": "",
+        "passage": "",
+        "image": "images/paket6/q4.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "のせる",
+          "まぜる",
+          "つける"
+        ],
+        "ans": 1,
+        "note": "Mengaduk isi mangkuk dengan sumpit: 混ぜる (<strong>まぜる</strong>)."
+      },
+      {
+        "id": "S5",
+        "inst": "えをみて、ただしいものをひとつえらんでください。",
+        "lang1": "Lihat gambar, lalu pilih kata atau ungkapan yang paling tepat.",
+        "prompt": "",
+        "passage": "",
+        "image": "images/paket6/q5.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "まく",
+          "いれる",
+          "かける"
+        ],
+        "ans": 2,
+        "note": "Menuangkan saus ke atas makanan: かける (<strong>かける</strong>)."
+      },
+      {
+        "id": "S6",
+        "inst": "えをみて、ただしいものをひとつえらんでください。",
+        "lang1": "Lihat gambar, lalu pilih kata atau ungkapan yang paling tepat.",
+        "prompt": "",
+        "passage": "",
+        "image": "images/paket6/q6.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "スキーウェア",
+          "サングラス",
+          "スキーいた"
+        ],
+        "ans": 0,
+        "note": "Jaket dan celana untuk bermain ski: <strong>スキーウェア</strong> (pakaian ski)."
+      },
+      {
+        "id": "S7",
+        "inst": "えをみて、ただしいものをひとつえらんでください。",
+        "lang1": "Lihat gambar, lalu pilih kata atau ungkapan yang paling tepat.",
+        "prompt": "",
+        "passage": "",
+        "image": "images/paket6/q7.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "とうちゃくする",
+          "はっしゃする",
+          "のりかえる"
+        ],
+        "ans": 1,
+        "note": "Kereta berangkat meninggalkan peron: 発車する (<strong>はっしゃする</strong>)."
+      },
+      {
+        "id": "S8",
+        "inst": "えをみて、ただしいものをひとつえらんでください。",
+        "lang1": "Lihat gambar, lalu pilih kata atau ungkapan yang paling tepat.",
+        "prompt": "",
+        "passage": "",
+        "image": "images/paket6/q8.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "りょこうに行く",
+          "いなかに帰る",
+          "かざりを飾る"
+        ],
+        "ans": 1,
+        "note": "Pulang ke kampung halaman bertemu kakek-nenek: 田舎に帰る (<strong>いなかに帰る</strong>)."
+      },
+      {
+        "id": "S9",
+        "inst": "えをみて、ただしいものをひとつえらんでください。",
+        "lang1": "Lihat gambar, lalu pilih kata atau ungkapan yang paling tepat.",
+        "prompt": "",
+        "passage": "",
+        "image": "images/paket6/q9.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "せんたくき",
+          "すいはんき",
+          "せんぷうき"
+        ],
+        "ans": 2,
+        "note": "Kipas angin listrik: 扇風機 (<strong>せんぷうき</strong>)."
+      },
+      {
+        "id": "S10",
+        "inst": "えをみて、ただしいものをひとつえらんでください。",
+        "lang1": "Lihat gambar, lalu pilih kata atau ungkapan yang paling tepat.",
+        "prompt": "",
+        "passage": "",
+        "image": "images/paket6/q10.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "たいしかん",
+          "みんぞくしりょうかん",
+          "たいいくかん"
+        ],
+        "ans": 2,
+        "note": "Gedung olahraga dalam ruangan: 体育館 (<strong>たいいくかん</strong>)."
+      },
+      {
+        "id": "S11",
+        "inst": "<u>　</u>のことばのよみかたとして、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih cara baca yang paling tepat untuk kata yang digarisbawahi.",
+        "prompt": "あの<u>本屋</u>はきょう休みますか。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "ほんや",
+          "ぽんや",
+          "ぼんや"
+        ],
+        "ans": 0,
+        "note": "本屋 dibaca <strong>ほんや</strong> (toko buku)."
+      },
+      {
+        "id": "S12",
+        "inst": "<u>　</u>のことばのよみかたとして、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih cara baca yang paling tepat untuk kata yang digarisbawahi.",
+        "prompt": "マリアさんは赤いセーターを<u>着て</u>いる人です。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "かて",
+          "つて",
+          "きて"
+        ],
+        "ans": 2,
+        "note": "着ている dibaca <strong>きている</strong> (sedang memakai)."
+      },
+      {
+        "id": "S13",
+        "inst": "<u>　</u>のことばのよみかたとして、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih cara baca yang paling tepat untuk kata yang digarisbawahi.",
+        "prompt": "私が<u>生まれた</u>所は横浜です。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "うまれた",
+          "いまれた",
+          "ひまれた"
+        ],
+        "ans": 0,
+        "note": "生まれた dibaca <strong>うまれた</strong> (lahir)."
+      },
+      {
+        "id": "S14",
+        "inst": "<u>　</u>のことばのよみかたとして、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih cara baca yang paling tepat untuk kata yang digarisbawahi.",
+        "prompt": "森にどんな<u>動物</u>がいますか。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "たてもの",
+          "どうぶつ",
+          "くだもの"
+        ],
+        "ans": 1,
+        "note": "動物 dibaca <strong>どうぶつ</strong> (hewan/binatang)."
+      },
+      {
+        "id": "S15",
+        "inst": "<u>　</u>のことばのよみかたとして、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih cara baca yang paling tepat untuk kata yang digarisbawahi.",
+        "prompt": "<u>旅行</u>の計画について、意見のある方はどんどん言ってください。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "りょこう",
+          "りょうこ",
+          "りょうこう"
+        ],
+        "ans": 0,
+        "note": "旅行 dibaca <strong>りょこう</strong> (perjalanan/wisata)."
+      },
+      {
+        "id": "S16",
+        "inst": "<u>　</u>のことばのかきかたとして、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih penulisan Kanji yang paling tepat untuk kata yang digarisbawahi.",
+        "prompt": "旅館の<u>じてんしゃ</u>をかりてまちをけんぶつしに出かけました。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "自運車",
+          "自動車",
+          "自転車"
+        ],
+        "ans": 2,
+        "note": "じてんしゃ (sepeda) ditulis <strong>自転車</strong>."
+      },
+      {
+        "id": "S17",
+        "inst": "<u>　</u>のことばのかきかたとして、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih penulisan Kanji yang paling tepat untuk kata yang digarisbawahi.",
+        "prompt": "食べながら<u>はなさない</u>ほうがいいですよ。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "記さない",
+          "話さない",
+          "読さない"
+        ],
+        "ans": 1,
+        "note": "はなさない (tidak berbicara) berasal dari 話す: <strong>話さない</strong>."
+      },
+      {
+        "id": "S18",
+        "inst": "<u>　</u>のことばのかきかたとして、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih penulisan Kanji yang paling tepat untuk kata yang digarisbawahi.",
+        "prompt": "<u>てんき</u>がよくなりましたね。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "電気",
+          "天気",
+          "失気"
+        ],
+        "ans": 1,
+        "note": "てんき (cuaca) ditulis <strong>天気</strong>."
+      },
+      {
+        "id": "S19",
+        "inst": "（　）にいれるのに、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih kata atau bentuk tata bahasa yang paling tepat untuk mengisi bagian kosong.",
+        "prompt": "今日は <span class=\"jft-blank-box\"></span>、早くねよう。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "つかれたから",
+          "つかれて",
+          "つかれると"
+        ],
+        "ans": 0,
+        "note": "Menyatakan alasan ('karena hari ini lelah, mari tidur lebih awal'): <strong>つかれたから</strong>."
+      },
+      {
+        "id": "S20",
+        "inst": "（　）にいれるのに、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih kata atau bentuk tata bahasa yang paling tepat untuk mengisi bagian kosong.",
+        "prompt": "あのとしょかんは <span class=\"jft-blank-box\"></span> からすきです。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "しずかだ",
+          "しずか",
+          "しずかな"
+        ],
+        "ans": 1,
+        "note": "Kata sifat-na sebelum partikel から memakai bentuk dasar tanpa な: <strong>しずか</strong> (dalam percakapan kasual/tegas bisa しずかだから; pada soal ini bentuk yang tersedia: しずか)."
+      },
+      {
+        "id": "S21",
+        "inst": "（　）にいれるのに、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih kata atau bentuk tata bahasa yang paling tepat untuk mengisi bagian kosong.",
+        "prompt": "来週 <span class=\"jft-blank-box\"></span> ので、ふくしゅうをします。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "しけんで",
+          "しけんな",
+          "しけんだ"
+        ],
+        "ans": 2,
+        "note": "Kata benda sebelum ので memakai だ/な? Di kunci video: <strong>しけんだ</strong> (bentuk biasa sebelum ので pada latihan ini)."
+      },
+      {
+        "id": "S22",
+        "inst": "（　）にいれるのに、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih kata atau bentuk tata bahasa yang paling tepat untuk mengisi bagian kosong.",
+        "prompt": "上手に日本語が <span class=\"jft-blank-box\"></span> ようにれんしゅうしました。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "話される",
+          "話し",
+          "話せる"
+        ],
+        "ans": 2,
+        "note": "Bentuk potensial ('agar bisa berbicara bahasa Jepang dengan lancar'): <strong>話せる</strong>."
+      },
+      {
+        "id": "S23",
+        "inst": "（　）にいれるのに、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih kata atau bentuk tata bahasa yang paling tepat untuk mengisi bagian kosong.",
+        "prompt": "病気の <span class=\"jft-blank-box\"></span>、学校を休みました。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "わけ",
+          "ひと",
+          "ため"
+        ],
+        "ans": 2,
+        "note": "Kata benda + の + <strong>ため</strong> menyatakan sebab ('karena sakit')."
+      },
+      {
+        "id": "S24",
+        "inst": "（　）にいれるのに、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih kata atau bentuk tata bahasa yang paling tepat untuk mengisi bagian kosong.",
+        "prompt": "山下ともうします <span class=\"jft-blank-box\"></span>、さとうさんをおねがいします。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "のに",
+          "が",
+          "から"
+        ],
+        "ans": 1,
+        "note": "Ungkapan telepon sopan 'Saya Yamashita, ...': <strong>が</strong> sebagai penghubung halus."
+      },
+      {
+        "id": "S25",
+        "inst": "（　）にいれるのに、もっともよいものをひとつえらんでください。",
+        "lang1": "Pilih kata atau bentuk tata bahasa yang paling tepat untuk mengisi bagian kosong.",
+        "prompt": "すずきさんはきのう外国へ <span class=\"jft-blank-box\"></span> らしいですよ。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "行く",
+          "行った",
+          "行って"
+        ],
+        "ans": 1,
+        "note": "Karena ada keterangan waktu lampau きのう ('kemarin'), kata kerja sebelum らしい menggunakan bentuk lampau: <strong>行った</strong>."
+      }
+    ],
+    "conversation": [
+      {
+        "id": "C1",
+        "inst": "かいわをよんで、<u>　</u>にはいるもっともよいものをひとつえらんでください。",
+        "lang1": "Baca percakapan berikut, lalu pilih respons yang paling tepat.",
+        "prompt": "A：これ、プレゼント。<br>B：<span class=\"jft-blank-box\"></span>。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "わあ、どうもありがとうございます",
+          "おめでとうございます",
+          "おかげさまで"
+        ],
+        "ans": 0,
+        "note": "Saat menerima hadiah, ucapkan terima kasih: <strong>わあ、どうもありがとうございます</strong>."
+      },
+      {
+        "id": "C2",
+        "inst": "かいわをよんで、<u>　</u>にはいるもっともよいものをひとつえらんでください。",
+        "lang1": "Baca percakapan berikut, lalu pilih respons yang paling tepat.",
+        "prompt": "A：じゃあ、また。<br>B：<span class=\"jft-blank-box\"></span>。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "失礼します",
+          "すみません",
+          "あめ、どうぞ"
+        ],
+        "ans": 0,
+        "note": "Respons perpisahan yang tepat kepada lawan bicara: <strong>失礼します</strong>."
+      },
+      {
+        "id": "C3",
+        "inst": "かいわをよんで、<u>　</u>にはいるもっともよいものをひとつえらんでください。",
+        "lang1": "Baca percakapan berikut, lalu pilih respons yang paling tepat.",
+        "prompt": "A：日本に来て、どのぐらいになりますか？<br>B：<span class=\"jft-blank-box\"></span>。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "まだ、ちょっと……",
+          "そうですか。わかりました",
+          "１年になります"
+        ],
+        "ans": 2,
+        "note": "Pertanyaan menanyakan lama tinggal di Jepang, sehingga jawabannya: <strong>１年になります</strong> (sudah 1 tahun)."
+      },
+      {
+        "id": "C4",
+        "inst": "かいわをよんで、<u>　</u>にはいるもっともよいものをひとつえらんでください。",
+        "lang1": "Baca percakapan berikut, lalu pilih respons yang paling tepat.",
+        "prompt": "A：仕事はどうですか？<br>B：<span class=\"jft-blank-box\"></span>。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "はい、元気です",
+          "まあまあです。でも、勉強になります",
+          "働いています"
+        ],
+        "ans": 1,
+        "note": "Menjawab pertanyaan 'Bagaimana pekerjaannya?': <strong>まあまあです。でも、勉強になります</strong> (Lumayan, tapi sangat bermanfaat untuk belajar)."
+      },
+      {
+        "id": "C5",
+        "inst": "かいわをよんで、<u>　</u>にはいるもっともよいものをひとつえらんでください。",
+        "lang1": "Baca percakapan berikut, lalu pilih respons yang paling tepat.",
+        "prompt": "A：日本の生活はどうですか？<br>B：<span class=\"jft-blank-box\"></span>。",
+        "passage": "",
+        "image": null,
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "はい、なんですか",
+          "楽しいです",
+          "いただきます"
+        ],
+        "ans": 1,
+        "note": "Menjawab pertanyaan 'Bagaimana kehidupan di Jepang?': <strong>楽しいです</strong> (Menyenangkan)."
+      }
+    ],
+    "listening": [
+      {
+        "id": "L1",
+        "inst": "音声を聞いて、質問に答えてください。",
+        "lang1": "Audio akan diputar otomatis (maksimal 2×). Pilih jawaban yang paling tepat sesuai isi percakapan.",
+        "prompt": "この人は、店で食べますか、持ち帰りますか？",
+        "passage": "",
+        "image": null,
+        "audioUrl": "audio/paket6/l1.mp3",
+        "audioText": "店員：いらっしゃいませ。お伺いします。\n客：ええ、チーズバーガーとテリヤキバーガーとフィッシュバーガーください。\n店員：こちらでお召し上がりですか？\n客：いえ、テイクアウトで。\n店員：お持ち帰りですね。ありがとうございます。",
+        "options": [
+          "買いません",
+          "もち帰ります",
+          "みせで食べます"
+        ],
+        "ans": 1,
+        "note": "Di audio, pelanggan menjawab 「いえ、テイクアウトで」 (dibawa pulang / <strong>もち帰ります</strong>)."
+      },
+      {
+        "id": "L2",
+        "inst": "音声を聞いて、質問に答えてください。",
+        "lang1": "Audio akan diputar otomatis (maksimal 2×). Pilih jawaban yang paling tepat sesuai isi percakapan.",
+        "prompt": "これから住むりょうの設備やびひんについて、ソンさん、タインさんが中川さんにしつもんしています。部屋にありますか？",
+        "passage": "",
+        "image": null,
+        "audioUrl": "audio/paket6/l2.mp3",
+        "audioText": "ソンさん、タインさんが中川さんに、これから住む寮の設備や備品について質問しています。部屋にあるものは「テレビ」です。",
+        "options": [
+          "ふとん",
+          "テレビ",
+          "ベッド"
+        ],
+        "ans": 1,
+        "note": "Dalam percakapan asrama, fasilitas yang sudah ada di kamar adalah <strong>テレビ</strong> (TV)."
+      },
+      {
+        "id": "L3",
+        "inst": "音声を聞いて、質問に答えてください。",
+        "lang1": "Audio akan diputar otomatis (maksimal 2×). Pilih jawaban yang paling tepat sesuai isi percakapan.",
+        "prompt": "どんな家に住んでいますか？（a・b・cからえらんでください）",
+        "passage": "",
+        "image": "images/paket6/l3.jpg",
+        "audioUrl": "audio/paket6/l3.mp3",
+        "audioText": "どんな家に住んでいますか？長浜の狭い部屋に住んでいます。（正解：c）",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "ans": 2,
+        "note": "Dalam percakapan, pembicara tinggal di kamar kecil/sempit di Nagahama (sesuai gambar <strong>c</strong>)."
+      },
+      {
+        "id": "L4",
+        "inst": "音声を聞いて、質問に答えてください。",
+        "lang1": "Audio akan diputar otomatis (maksimal 2×). Pilih jawaban yang paling tepat sesuai isi percakapan.",
+        "prompt": "台所で何がありませんか？",
+        "passage": "",
+        "image": null,
+        "audioUrl": "audio/paket6/l4.mp3",
+        "audioText": "台所には冷蔵庫、電子レンジ、炊飯器がありますが、トースターはありません。",
+        "options": [
+          "れいぞうこ・でんしレンジ",
+          "すいはんき",
+          "トースター"
+        ],
+        "ans": 2,
+        "note": "Di dapur terdapat kulkas, microwave, dan rice cooker, sedangkan yang tidak ada adalah <strong>トースター</strong> (pemanggang roti)."
+      },
+      {
+        "id": "L5",
+        "inst": "音声を聞いて、質問に答えてください。",
+        "lang1": "Audio akan diputar otomatis (maksimal 2×). Pilih jawaban yang paling tepat sesuai isi percakapan.",
+        "prompt": "友だちと来週いっしょに出かける日を相談しています。いつ行くことになりましたか？",
+        "passage": "",
+        "image": null,
+        "audioUrl": "audio/paket6/l5.mp3",
+        "audioText": "友だちと来週いっしょに映画を見に行く日を相談して、金曜日に決まりました。",
+        "options": [
+          "土曜日",
+          "金曜日",
+          "日曜日"
+        ],
+        "ans": 1,
+        "note": "Mereka sepakat pergi menonton film bersama pada hari Jumat (<strong>金曜日</strong>)."
+      },
+      {
+        "id": "L6",
+        "inst": "音声を聞いて、質問に答えてください。",
+        "lang1": "Audio akan diputar otomatis (maksimal 2×). Pilih jawaban yang paling tepat sesuai isi percakapan.",
+        "prompt": "ビサルさんの家の近くには、何がありますか？（a・b・cからえらんでください）",
+        "passage": "",
+        "image": "images/paket6/l6.jpg",
+        "audioUrl": "audio/paket6/l6.mp3",
+        "audioText": "ビサルさんの家の近くには、広い公園があります。（正解：a）",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "ans": 0,
+        "note": "Di dekat rumah/asrama Bisal-san terdapat taman (<strong>a</strong>)."
+      },
+      {
+        "id": "L7",
+        "inst": "音声を聞いて、質問に答えてください。",
+        "lang1": "Audio akan diputar otomatis (maksimal 2×). Pilih jawaban yang paling tepat sesuai isi percakapan.",
+        "prompt": "もりたは、休みの過ごし方は、どれですか。（a・b・cからえらんでください）",
+        "passage": "",
+        "image": "images/paket6/l7.jpg",
+        "audioUrl": "audio/paket6/l7.mp3",
+        "audioText": "もりたさんは休みの日にテニスをしたりジョギングをしたりします。（正解：a）",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "ans": 0,
+        "note": "Cara Morita menghabiskan hari libur adalah bermain tenis dan joging (<strong>a</strong>)."
+      },
+      {
+        "id": "L8",
+        "inst": "音声を聞いて、質問に答えてください。",
+        "lang1": "Audio akan diputar otomatis (maksimal 2×). Pilih jawaban yang paling tepat sesuai isi percakapan.",
+        "prompt": "ハイキングはいつですか？",
+        "passage": "",
+        "image": "images/paket6/l8.jpg",
+        "audioUrl": "audio/paket6/l8.mp3",
+        "audioText": "今日は9日です。ハイキングはあさっての11日に行きます。",
+        "options": [
+          "10日",
+          "11日",
+          "12日"
+        ],
+        "ans": 1,
+        "note": "Hari ini tanggal 9; hiking dilaksanakan pada tanggal 11 (<strong>11日</strong>)."
+      },
+      {
+        "id": "L9",
+        "inst": "音声を聞いて、質問に答えてください。",
+        "lang1": "Audio akan diputar otomatis (maksimal 2×). Pilih jawaban yang paling tepat sesuai isi percakapan.",
+        "prompt": "中国の「春節（しゅんせつ）」について、正しいものはどれですか？",
+        "passage": "",
+        "image": null,
+        "audioUrl": "audio/paket6/l9.mp3",
+        "audioText": "中国では旧暦のお正月（2月ごろ・春節）に1週間ほど休みになり、赤い飾りを飾ったり、ぎょうざを食べたりします。",
+        "options": [
+          "1月ごろに3日間休みになる",
+          "赤い飾りを飾り、ぎょうざを食べる",
+          "青い飾りを飾り、すしを食べる"
+        ],
+        "ans": 1,
+        "note": "Di audio dijelaskan bahwa saat Shunsetsu (sekitar Februari, libur ~1 minggu), orang memasang hiasan merah (<strong>赤い飾り</strong>) dan makan gyoza (<strong>ぎょうざ</strong>)."
+      },
+      {
+        "id": "L10",
+        "inst": "音声を聞いて、質問に答えてください。",
+        "lang1": "Audio akan diputar otomatis (maksimal 2×). Pilih jawaban yang paling tepat sesuai isi percakapan.",
+        "prompt": "タイのお正月「ソンクラーン」は、どんなお祭りですか？",
+        "passage": "",
+        "image": null,
+        "audioUrl": "audio/paket6/l10.mp3",
+        "audioText": "タイのお正月は4月で「ソンクラーン」といい、水かけ祭りとも呼ばれています。町を歩きながらみんなで水をかけ合います。",
+        "options": [
+          "4月にみんなで水をかけ合うお祭り",
+          "2月に赤い服を着て踊るお祭り",
+          "12月に山へ登るお祭り"
+        ],
+        "ans": 0,
+        "note": "Songkran adalah tahun baru Thailand di bulan April yang dikenal sebagai festival saling menyiram air (<strong>水かけ祭り / みずをかけあう</strong>)."
+      }
+    ],
+    "reading": [
+      {
+        "id": "R1",
+        "inst": "よんで、しつもんにこたえてください。こたえはひとつえらんでください。",
+        "lang1": "Baca teks atau gambar berikut dengan saksama, lalu pilih jawaban yang paling tepat.",
+        "prompt": "この薬を飲んではいけないのはどんな人ですか？",
+        "passage": "",
+        "image": "images/paket6/r1.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "これから自動車を運転する人",
+          "とても疲れている人",
+          "いま小学校にいっている子供"
+        ],
+        "ans": 0,
+        "note": "Pada bagian perhatian tertulis: 「運転する前にはお飲みにならないでください」 (Jangan diminum sebelum menyetir mobil)."
+      },
+      {
+        "id": "R2",
+        "inst": "よんで、しつもんにこたえてください。こたえはひとつえらんでください。",
+        "lang1": "Baca teks atau gambar berikut dengan saksama, lalu pilih jawaban yang paling tepat.",
+        "prompt": "工場見学で、してはいけないことは何ですか？",
+        "passage": "",
+        "image": "images/paket6/r2.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "おかしを食べる",
+          "写真を撮る",
+          "大きな声で話す"
+        ],
+        "ans": 2,
+        "note": "Pengumuman menyebutkan boleh memotret dan makan kue setelah tur, tetapi 「説明を聞くときはしずかに聞きましょう」 (dilarang berbicara dengan suara keras)."
+      },
+      {
+        "id": "R3",
+        "inst": "よんで、しつもんにこたえてください。こたえはひとつえらんでください。",
+        "lang1": "Baca teks atau gambar berikut dengan saksama, lalu pilih jawaban yang paling tepat.",
+        "prompt": "何のひょうじですか？",
+        "passage": "",
+        "image": "images/paket6/r3.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "でぐち",
+          "トイレ",
+          "いりぐち"
+        ],
+        "ans": 2,
+        "note": "Papan bertuliskan 「← お客様入口」 berarti pintu masuk pelanggan (<strong>いりぐち</strong>)."
+      },
+      {
+        "id": "R4",
+        "inst": "よんで、しつもんにこたえてください。こたえはひとつえらんでください。",
+        "lang1": "Baca teks atau gambar berikut dengan saksama, lalu pilih jawaban yang paling tepat.",
+        "prompt": "いま、どんな天気ですか？",
+        "passage": "",
+        "image": "images/paket6/r4.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "たいふう",
+          "あめ",
+          "かぜ"
+        ],
+        "ans": 1,
+        "note": "Dalam postingan tertulis 「今、外はすごい雨がふっています」 (Sekarang di luar sedang turun <strong>hujan</strong> deras)."
+      },
+      {
+        "id": "R5",
+        "inst": "よんで、しつもんにこたえてください。こたえはひとつえらんでください。",
+        "lang1": "Baca teks atau gambar berikut dengan saksama, lalu pilih jawaban yang paling tepat.",
+        "prompt": "ついているエアコンを止めるとき、どのボタンを押しますか？",
+        "passage": "",
+        "image": "images/paket6/r5.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "1",
+          "2",
+          "3"
+        ],
+        "ans": 2,
+        "note": "Untuk mematikan AC yang sedang menyala, tekan tombol nomor <strong>3</strong> bertuliskan 「停止」 (berhenti/mati)."
+      },
+      {
+        "id": "R6",
+        "inst": "よんで、しつもんにこたえてください。こたえはひとつえらんでください。",
+        "lang1": "Baca teks atau gambar berikut dengan saksama, lalu pilih jawaban yang paling tepat.",
+        "prompt": "ミドリ・スーパーで買い物をしました。お釣りはいくらですか？",
+        "passage": "",
+        "image": "images/paket6/r6.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "220円",
+          "250円",
+          "750円"
+        ],
+        "ans": 1,
+        "note": "Total belanja ¥750, dibayar tunai ¥1,000, sehingga uang kembalian (お釣り) adalah <strong>¥250</strong>."
+      },
+      {
+        "id": "R7",
+        "inst": "よんで、しつもんにこたえてください。こたえはひとつえらんでください。",
+        "lang1": "Baca teks atau gambar berikut dengan saksama, lalu pilih jawaban yang paling tepat.",
+        "prompt": "この新幹線は何番線から出ますか？",
+        "passage": "",
+        "image": "images/paket6/r7.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "7番線",
+          "12番線",
+          "16番線"
+        ],
+        "ans": 2,
+        "note": "Pada tiket tertulis 「10:30 発（16番線）」, berangkat dari peron nomor <strong>16</strong> (16番線)."
+      },
+      {
+        "id": "R8",
+        "inst": "よんで、しつもんにこたえてください。こたえはひとつえらんでください。",
+        "lang1": "Baca teks atau gambar berikut dengan saksama, lalu pilih jawaban yang paling tepat.",
+        "prompt": "さくらクリニックは、いつ終日（いちにちじゅう）休みですか？",
+        "passage": "",
+        "image": "images/paket6/r8.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "水曜日と土曜日",
+          "木曜日と日曜日・祝日",
+          "金曜日と土曜日"
+        ],
+        "ans": 1,
+        "note": "Catatan di bawah tabel menyatakan: 「木曜日と日曜・祝日は終日休診です」 (Kamis serta Minggu/hari libur tutup seharian)."
+      },
+      {
+        "id": "R9",
+        "inst": "よんで、しつもんにこたえてください。こたえはひとつえらんでください。",
+        "lang1": "Baca teks atau gambar berikut dengan saksama, lalu pilih jawaban yang paling tepat.",
+        "prompt": "明日の会議に何を持っていかなければなりませんか？",
+        "passage": "",
+        "image": "images/paket6/r9.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "コピーした資料",
+          "パソコン",
+          "メモ帳とペン"
+        ],
+        "ans": 1,
+        "note": "Tanaka-san menulis bahwa materi akan difotokopi olehnya, 「パソコンだけ持ってきてください」 (Bawa <strong>laptop/PC</strong> saja)."
+      },
+      {
+        "id": "R10",
+        "inst": "よんで、しつもんにこたえてください。こたえはひとつえらんでください。",
+        "lang1": "Baca teks atau gambar berikut dengan saksama, lalu pilih jawaban yang paling tepat.",
+        "prompt": "ビンやカンは、何曜日に出しますか？",
+        "passage": "",
+        "image": "images/paket6/r10.jpg",
+        "audioUrl": null,
+        "audioText": "",
+        "options": [
+          "月曜日",
+          "水曜日",
+          "金曜日"
+        ],
+        "ans": 2,
+        "note": "Pada poster aturan sampah tertulis 「ビン・カン・ペットボトル：金曜日」 (Botol kaca, kaleng, botol plastik dibuang hari <strong>Jumat</strong>)."
+      }
+    ]
+  }
+}

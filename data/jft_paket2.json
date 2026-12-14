@@ -1,7 +1,7 @@
 {
   "paket_id": "jft_paket2",
   "title": "Latihan Soal JFT-Basic A2 — Paket 2 (50 Soal)",
-  "total_duration_sec": 4800,
+  "total_duration_sec": 3600,
   "passing_score": 200,
   "sections": {
     "script": [
