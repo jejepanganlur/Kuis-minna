@@ -1,0 +1,224 @@
+{
+  "package_id": "ssw_kaigo_paket3_jpn",
+  "title": "Paket 3 JPN — Tes Bahasa Jepang Kaigo (介護日本語評価試験)",
+  "language": "jpn",
+  "total_questions": 15,
+  "total_duration_sec": 1800,
+  "passing_percent": 73,
+  "passing_min_correct": 11,
+  "sections": [
+    {
+      "id": "kotoba",
+      "name": "Kosakata Kaigo (介護のことば)",
+      "questions": [
+        {
+          "id": "jpn3_q1",
+          "inst": "つぎの<ruby>文<rt>ぶん</rt></ruby>の（　　）に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを1つえらんでください。",
+          "prompt": "<ruby>転倒<rt>てんとう</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために、<ruby>廊下<rt>ろうか</rt></ruby>の（　　　）をつかんで<ruby>歩<rt>ある</rt></ruby>きます。",
+          "options": [
+            "<ruby>手<rt>て</rt></ruby>すり",
+            "<ruby>枕<rt>まくら</rt></ruby>",
+            "<ruby>毛布<rt>もうふ</rt></ruby>",
+            "<ruby>鏡<rt>かがみ</rt></ruby>"
+          ],
+          "ans": 0,
+          "note": "Tesuri (手すり) = pegangan tangan / handrail di lorong atau kamar mandi untuk mencegah jatuh."
+        },
+        {
+          "id": "jpn3_q2",
+          "inst": "つぎの<ruby>文<rt>ぶん</rt></ruby>の＿＿＿とだいたいおなじいみのものを1つえらんでください。",
+          "prompt": "<ruby>夜<rt>よる</rt></ruby>に<ruby>利用者<rt>りようしゃ</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>を<u><ruby>巡回<rt>じゅんかい</rt></ruby></u>します。",
+          "options": [
+            "<ruby>見<rt>み</rt></ruby>まわって<ruby>様子<rt>ようす</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>すること",
+            "<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ること",
+            "<ruby>洗濯<rt>せんたく</rt></ruby>をすること",
+            "<ruby>電話<rt>でんわ</rt></ruby>をかけること"
+          ],
+          "ans": 0,
+          "note": "Junkai (巡回) berarti berkeliling memeriksa kondisi pengguna layanan (mimawatte yōsu o kakunin suru koto)."
+        },
+        {
+          "id": "jpn3_q3",
+          "inst": "つぎの<ruby>文<rt>ぶん</rt></ruby>の（　　）に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを1つえらんでください。",
+          "prompt": "<ruby>脱水<rt>だっすい</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐために、こまめに（　　　）をとります。",
+          "options": [
+            "<ruby>水分<rt>すいぶん</rt></ruby>",
+            "<ruby>写真<rt>しゃしん</rt></ruby>",
+            "<ruby>メモ<rt>めも</rt></ruby>",
+            "<ruby>予約<rt>よやく</rt></ruby>"
+          ],
+          "ans": 0,
+          "note": "Suibun o torimasu (水分をとります) = mengonsumsi cairan / minum air secara berkala untuk mencegah dehidrasi."
+        },
+        {
+          "id": "jpn3_q4",
+          "inst": "つぎの<ruby>文<rt>ぶん</rt></ruby>の＿＿＿とだいたいおなじいみのものを1つえらんでください。",
+          "prompt": "<ruby>食事<rt>しょくじ</rt></ruby>のまえに<u><ruby>配膳<rt>はいぜん</rt></ruby></u>をします。",
+          "options": [
+            "<ruby>食事<rt>しょくじ</rt></ruby>をテーブルに<ruby>並<rt>なら</rt></ruby>べること",
+            "<ruby>食器<rt>しょっき</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>うこと",
+            "<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に<ruby>行<rt>い</rt></ruby>くこと",
+            "<ruby>歯<rt>は</rt></ruby>を<ruby>磨<rt>みが</rt></ruby>くこと"
+          ],
+          "ans": 0,
+          "note": "Haizen (配膳) = menyajikan/menata makanan di meja sebelum makan; kebalikannya Gezen (下膳) = membereskan piring setelah makan."
+        },
+        {
+          "id": "jpn3_q5",
+          "inst": "つぎの<ruby>文<rt>ぶん</rt></ruby>の（　　）に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを1つえらんでください。",
+          "prompt": "<ruby>床<rt>とこ</rt></ruby>ずれを<ruby>予防<rt>よぼう</rt></ruby>するために、シーツの（　　　）をきれいにのばします。",
+          "options": [
+            "しわ",
+            "<ruby>色<rt>いろ</rt></ruby>",
+            "<ruby>音<rt>おと</rt></ruby>",
+            "<ruby>名前<rt>なまえ</rt></ruby>"
+          ],
+          "ans": 0,
+          "note": "Shītsu no shiwa o nobasu (シーツのしわをのばす) = merapikan kerutan/lipatan seprai untuk mencegah luka tekan (tokozure)."
+        }
+      ]
+    },
+    {
+      "id": "kaiwa",
+      "name": "Percakapan & Sapaan Kaigo (介護の会話・声かけ)",
+      "questions": [
+        {
+          "id": "jpn3_q6",
+          "inst": "つぎの<ruby>会話<rt>かいわ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しいものを1つえらんでください。",
+          "prompt": "<div class='kaigo-dialog'><div class='kaigo-turn'><span class='kaigo-speaker'><ruby>介護職<rt>かいごしょく</rt></ruby></span><span class='kaigo-utterance'><ruby>井上<rt>いのうえ</rt></ruby>さん、これからみんなで<ruby>体操<rt>たいそう</rt></ruby>をしませんか。</span></div><div class='kaigo-turn is-user'><span class='kaigo-speaker'><ruby>井上<rt>いのうえ</rt></ruby></span><span class='kaigo-utterance'>きょうは<ruby>膝<rt>ひざ</rt></ruby>がすこし<ruby>痛<rt>いた</rt></ruby>いから、お<ruby>休<rt>やす</rt></ruby>みするよ。</span></div><div class='kaigo-turn'><span class='kaigo-speaker'><ruby>介護職<rt>かいごしょく</rt></ruby></span><span class='kaigo-utterance'>わかりました。では、<ruby>無理<rt>むり</rt></ruby>をしないで、<ruby>部屋<rt>へや</rt></ruby>でゆっくりしてくださいね。</span></div></div>",
+          "options": [
+            "<ruby>井上<rt>いのうえ</rt></ruby>さんはみんなと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>体操<rt>たいそう</rt></ruby>をします。",
+            "<ruby>井上<rt>いのうえ</rt></ruby>さんは<ruby>膝<rt>ひざ</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いので、<ruby>体操<rt>たいそう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>みます。",
+            "<ruby>介護職<rt>かいごしょく</rt></ruby>は<ruby>井上<rt>いのうえ</rt></ruby>さんに<ruby>無理<rt>むり</rt></ruby>やり<ruby>体操<rt>たいそう</rt></ruby>をさせます。",
+            "<ruby>井上<rt>いのうえ</rt></ruby>さんは<ruby>外<rt>そと</rt></ruby>へ<ruby>散歩<rt>さんぽ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。"
+          ],
+          "ans": 1,
+          "note": "Pak Inoue beristirahat di kamar dan tidak ikut senam karena lututnya sedikit sakit ('hiza ga sukoshi itai')."
+        },
+        {
+          "id": "jpn3_q7",
+          "inst": "つぎの<ruby>会話<rt>かいわ</rt></ruby>の（　　）に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを1つえらんでください。",
+          "prompt": "<div class='kaigo-dialog'><div class='kaigo-turn'><span class='kaigo-speaker'><ruby>介護職<rt>かいごしょく</rt></ruby></span><span class='kaigo-utterance'><ruby>清水<rt>しみず</rt></ruby>さん、きょうは<ruby>赤<rt>あか</rt></ruby>いセーターと<ruby>青<rt>あお</rt></ruby>いセーター、どちらにしましょうか。</span></div><div class='kaigo-turn is-user'><span class='kaigo-speaker'><ruby>清水<rt>しみず</rt></ruby></span><span class='kaigo-utterance'>きょうは<ruby>明<rt>あか</rt></ruby>るい<ruby>気分<rt>きぶん</rt></ruby>になりたいから、<ruby>赤<rt>あか</rt></ruby>いのを（　　　）。</span></div><div class='kaigo-turn'><span class='kaigo-speaker'><ruby>介護職<rt>かいごしょく</rt></ruby></span><span class='kaigo-utterance'>すてきですね。とてもよくお<ruby>似合<rt>にあ</rt></ruby>いですよ。</span></div></div>",
+          "options": [
+            "えらびます",
+            "わすれます",
+            "すてます",
+            "なおします"
+          ],
+          "ans": 0,
+          "note": "Bu Shimizu memilih sweter merah ('akai no o erabimasu') karena ingin suasana hati yang cerah."
+        },
+        {
+          "id": "jpn3_q8",
+          "inst": "つぎの<ruby>会話<rt>かいわ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しいものを1つえらんでください。",
+          "prompt": "<div class='kaigo-dialog'><div class='kaigo-turn'><span class='kaigo-speaker'><ruby>介護職<rt>かいごしょく</rt></ruby></span><span class='kaigo-utterance'><ruby>斎藤<rt>さいとう</rt></ruby>さん、お<ruby>手洗<rt>てあら</rt></ruby>いは<ruby>済<rt>す</rt></ruby>みましたか。</span></div><div class='kaigo-turn is-user'><span class='kaigo-speaker'><ruby>斎藤<rt>さいとう</rt></ruby></span><span class='kaigo-utterance'>はい。でも、<ruby>夜中<rt>よなか</rt></ruby>にまた<ruby>起<rt>お</rt></ruby>きるかもしれません。</span></div><div class='kaigo-turn'><span class='kaigo-speaker'><ruby>介護職<rt>かいごしょく</rt></ruby></span><span class='kaigo-utterance'>それでは、<ruby>足元<rt>あしもと</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>をつけたままにしておきますね。<ruby>呼<rt>よ</rt></ruby>びたいときはナースコールを<ruby>押<rt>お</rt></ruby>してください。</span></div></div>",
+          "options": [
+            "<ruby>介護職<rt>かいごしょく</rt></ruby>は<ruby>部屋<rt>へや</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>をすべて<ruby>消<rt>け</rt></ruby>します。",
+            "<ruby>介護職<rt>かいごしょく</rt></ruby>は<ruby>足元<rt>あしもと</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>をつけたままにします。",
+            "<ruby>斎藤<rt>さいとう</rt></ruby>さんは<ruby>夜中<rt>よなか</rt></ruby>に<ruby>絶対<rt>ぜったい</rt></ruby><ruby>起<rt>お</rt></ruby>きません。",
+            "<ruby>斎藤<rt>さいとう</rt></ruby>さんはナースコールを<ruby>使<rt>つか</rt></ruby>ってはいけません。"
+          ],
+          "ans": 1,
+          "note": "Staf kaigo tetap menyalakan lampu kaki (ashimoto no denki) agar aman jika Ibu Saito bangun ke toilet tengah malam."
+        },
+        {
+          "id": "jpn3_q9",
+          "inst": "つぎの<ruby>会話<rt>かいわ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しいものを1つえらんでください。",
+          "prompt": "<div class='kaigo-dialog'><div class='kaigo-turn'><span class='kaigo-speaker'><ruby>介護職<rt>かいごしょく</rt></ruby></span><span class='kaigo-utterance'><ruby>森<rt>もり</rt></ruby>さん、あしたの<ruby>午前<rt>ごぜん</rt></ruby>10<ruby>時<rt>じ</rt></ruby>に<ruby>お医者<rt>おいしゃ</rt></ruby>さんが<ruby>診察<rt>しんさつ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ますよ。</span></div><div class='kaigo-turn is-user'><span class='kaigo-speaker'><ruby>森<rt>もり</rt></ruby></span><span class='kaigo-utterance'>そうなんですね。その<ruby>時間<rt>じかん</rt></ruby>はお<ruby>風呂<rt>ふろ</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>じゃなかった？</span></div><div class='kaigo-turn'><span class='kaigo-speaker'><ruby>介護職<rt>かいごしょく</rt></ruby></span><span class='kaigo-utterance'>あしただけ、お<ruby>風呂<rt>ふろ</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>2<ruby>時<rt>じ</rt></ruby>に<ruby>変更<rt>へんこう</rt></ruby>しますね。</span></div></div>",
+          "options": [
+            "<ruby>森<rt>もり</rt></ruby>さんはあしたの<ruby>午前<rt>ごぜん</rt></ruby>10<ruby>時<rt>じ</rt></ruby>にお<ruby>風呂<rt>ふろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ります。",
+            "あしたの<ruby>診察<rt>しんさつ</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>2<ruby>時<rt>じ</rt></ruby>です。",
+            "あしただけ、<ruby>森<rt>もり</rt></ruby>さんのお<ruby>風呂<rt>ふろ</rt></ruby>は<ruby>午後<rt>ごご</rt></ruby>2<ruby>時<rt>じ</rt></ruby>になります。",
+            "<ruby>お医者<rt>おいしゃ</rt></ruby>さんは<ruby>来<rt>こ</rt></ruby>なくなりました。"
+          ],
+          "ans": 2,
+          "note": "Karena jam 10 pagi ada pemeriksaan dokter, khusus besok jadwal mandi Ibu Mori dipindahkan ke jam 2 siang (gogo 2-ji)."
+        },
+        {
+          "id": "jpn3_q10",
+          "inst": "つぎの<ruby>会話<rt>かいわ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しいものを1つえらんでください。",
+          "prompt": "<div class='kaigo-dialog'><div class='kaigo-turn'><span class='kaigo-speaker'><ruby>介護職<rt>かいごしょく</rt></ruby></span><span class='kaigo-utterance'><ruby>池田<rt>いけだ</rt></ruby>さん、お<ruby>口<rt>くち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>痛<rt>いた</rt></ruby>いところはありませんか。</span></div><div class='kaigo-turn is-user'><span class='kaigo-speaker'><ruby>池田<rt>いけだ</rt></ruby></span><span class='kaigo-utterance'><ruby>左<rt>ひだり</rt></ruby>の<ruby>奥歯<rt>おくば</rt></ruby>がちょっとしみるんだ。</span></div><div class='kaigo-turn'><span class='kaigo-speaker'><ruby>介護職<rt>かいごしょく</rt></ruby></span><span class='kaigo-utterance'>そうですか。すぐに<ruby>看護職<rt>かんごしょく</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えて、<ruby>歯医者<rt>はいしゃ</rt></ruby>さんに<ruby>診<rt>み</rt></ruby>てもらいましょうね。</span></div></div>",
+          "options": [
+            "<ruby>池田<rt>いけだ</rt></ruby>さんは<ruby>右<rt>みぎ</rt></ruby>の<ruby>前歯<rt>まえば</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いです。",
+            "<ruby>池田<rt>いけだ</rt></ruby>さんは<ruby>左<rt>ひだり</rt></ruby>の<ruby>奥歯<rt>おくば</rt></ruby>がしみるので、<ruby>看護職<rt>かんごしょく</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えます。",
+            "<ruby>介護職<rt>かいごしょく</rt></ruby>が<ruby>歯<rt>は</rt></ruby>をぬきます。",
+            "<ruby>池田<rt>いけだ</rt></ruby>さんはどこも<ruby>痛<rt>いた</rt></ruby>くありません。"
+          ],
+          "ans": 1,
+          "note": "Gigi geraham kiri (hidari no okuba) Pak Ikeda terasa ngilu sehingga staf kaigo segera melapor ke perawat untuk pemeriksaan dokter gigi."
+        }
+      ]
+    },
+    {
+      "id": "bunsho",
+      "name": "Dokumen & Catatan Kaigo (介護の文書)",
+      "questions": [
+        {
+          "id": "jpn3_q11",
+          "inst": "つぎの<ruby>水分<rt>すいぶん</rt></ruby><ruby>記録<rt>きろく</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>正<rt>ただ</rt></ruby>しいものを1つえらんでください。",
+          "prompt": "<div class='kaigo-doc-box'><p class='font-bold mb-2'>【<ruby>水分摂取<rt>すいぶんせっしゅ</rt></ruby><ruby>記録<rt>きろく</rt></ruby>：<ruby>原田<rt>はらだ</rt></ruby>さま】</p><div class='grid grid-cols-1 sm:grid-cols-2 gap-1.5'><span>08:00 お<ruby>茶<rt>ちゃ</rt></ruby> 200ml</span><span>10:00 <ruby>水<rt>みず</rt></ruby> 150ml</span><span>12:00 みそ<ruby>汁<rt>しる</rt></ruby> 150ml</span><span>15:00 ジュース 100ml</span></div></div>",
+          "options": [
+            "15:00までにとった<ruby>水分<rt>すいぶん</rt></ruby>は<ruby>合計<rt>ごうけい</rt></ruby>600mlです。",
+            "10:00にジュースを150ml<ruby>飲<rt>の</rt></ruby>みました。",
+            "<ruby>原田<rt>はらだ</rt></ruby>さまは1<ruby>日<rt>にち</rt></ruby>に200mlだけ<ruby>飲<rt>の</rt></ruby>みました。",
+            "12:00にお<ruby>茶<rt>ちゃ</rt></ruby>を200ml<ruby>飲<rt>の</rt></ruby>みました。"
+          ],
+          "ans": 0,
+          "note": "Total asupan cairan hingga pukul 15:00 adalah 200 + 150 + 150 + 100 = 600 ml."
+        },
+        {
+          "id": "jpn3_q12",
+          "inst": "つぎのアレルギー<ruby>注意<rt>ちゅうい</rt></ruby>カードを<ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しいものを1つえらんでください。",
+          "prompt": "<div class='kaigo-doc-box'><p class='font-bold'>【<ruby>食物<rt>しょくもつ</rt></ruby>アレルギー<ruby>確認<rt>かくにん</rt></ruby>】</p><p><ruby>氏名<rt>しめい</rt></ruby>：<ruby>山口<rt>やまぐち</rt></ruby>さま</p><p><ruby>禁止<rt>きんし</rt></ruby>：<ruby>卵<rt>たまご</rt></ruby>・えび（<ruby>強<rt>つよ</rt></ruby>いアレルギーあり）</p></div>",
+          "options": [
+            "<ruby>山口<rt>やまぐち</rt></ruby>さまには<ruby>卵<rt>たまご</rt></ruby>とえびを<ruby>出<rt>だ</rt></ruby>してはいけません。",
+            "<ruby>山口<rt>やまぐち</rt></ruby>さまはえびが<ruby>大好<rt>だいす</rt></ruby>きです。",
+            "<ruby>卵<rt>たまご</rt></ruby>をすこしだけ<ruby>食<rt>た</rt></ruby>べても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+            "<ruby>山口<rt>やまぐち</rt></ruby>さまはアレルギーがありません。"
+          ],
+          "ans": 0,
+          "note": "Ibu Yamaguchi memiliki alergi berat terhadap telur (tamago) dan udang (ebi), sehingga dilarang disajikan."
+        },
+        {
+          "id": "jpn3_q13",
+          "inst": "つぎの<ruby>外出<rt>がいしゅつ</rt></ruby><ruby>予定表<rt>よていひょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しいものを1つえらんでください。",
+          "prompt": "<div class='kaigo-doc-box'><p class='font-bold'>【<ruby>外出届<rt>がいしゅつとどけ</rt></ruby>：<ruby>岡田<rt>おかだ</rt></ruby>さま】</p><p><ruby>日時<rt>にちじ</rt></ruby>：<ruby>土曜日<rt>どようび</rt></ruby> 11:00〜16:00</p><p><ruby>同行者<rt>どうこうしゃ</rt></ruby>：<ruby>長男<rt>ちょうなん</rt></ruby>（<ruby>昼食<rt>ちゅうしょく</rt></ruby>は<ruby>外<rt>そと</rt></ruby>で<ruby>食<rt>た</rt></ruby>べます）</p></div>",
+          "options": [
+            "<ruby>岡田<rt>おかだ</rt></ruby>さまは<ruby>土曜日<rt>どようび</rt></ruby>の<ruby>昼食<rt>ちゅうしょく</rt></ruby>を<ruby>施設<rt>しせつ</rt></ruby>で<ruby>食<rt>た</rt></ruby>べます。",
+            "<ruby>岡田<rt>おかだ</rt></ruby>さまは<ruby>長男<rt>ちょうなん</rt></ruby>と<ruby>外出<rt>がいしゅつ</rt></ruby>し、<ruby>午後<rt>ごご</rt></ruby>4<ruby>時<rt>じ</rt></ruby>にもどります。",
+            "<ruby>岡田<rt>おかだ</rt></ruby>さまは<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>外出<rt>がいしゅつ</rt></ruby>します。",
+            "<ruby>岡田<rt>おかだ</rt></ruby>さまはひとりで<ruby>外出<rt>がいしゅつ</rt></ruby>します。"
+          ],
+          "ans": 1,
+          "note": "Pak Okada keluar bersama putra sulungnya (chōnan) pada hari Sabtu pukul 11:00–16:00 (kembali jam 4 sore) dan makan siang di luar."
+        },
+        {
+          "id": "jpn3_q14",
+          "inst": "つぎの<ruby>掃除<rt>そうじ</rt></ruby>当番表を<ruby>見<rt>み</rt></ruby>て、<ruby>正<rt>ただ</rt></ruby>しいものを1つえらんでください。",
+          "prompt": "<div class='kaigo-doc-box'><p class='font-bold'>【<ruby>今週<rt>こんしゅう</rt></ruby>の<ruby>清掃<rt>せいそう</rt></ruby><ruby>担当<rt>たんとう</rt></ruby>】</p><p><ruby>食堂<rt>しょくどう</rt></ruby>：<ruby>田中<rt>たなか</rt></ruby>・<ruby>浴室<rt>よくしつ</rt></ruby>：<ruby>鈴木<rt>すずき</rt></ruby>・トイレ：<ruby>佐藤<rt>さとう</rt></ruby></p></div>",
+          "options": [
+            "<ruby>田中<rt>たなか</rt></ruby>さんはトイレを<ruby>掃除<rt>そうじ</rt></ruby>します。",
+            "<ruby>鈴木<rt>すずき</rt></ruby>さんは<ruby>浴室<rt>よくしつ</rt></ruby>を<ruby>掃除<rt>そうじ</rt></ruby>します。",
+            "<ruby>佐藤<rt>さとう</rt></ruby>さんは<ruby>食堂<rt>しょくどう</rt></ruby>を<ruby>掃除<rt>そうじ</rt></ruby>します。",
+            "<ruby>全員<rt>ぜんいん</rt></ruby>で<ruby>駐車場<rt>ちゅうしゃじょう</rt></ruby>を<ruby>掃除<rt>そうじ</rt></ruby>します。"
+          ],
+          "ans": 1,
+          "note": "Sesuai daftar piket: Tanaka = ruang makan (shokudō), Suzuki = kamar mandi (yokushitsu), Sato = toilet."
+        },
+        {
+          "id": "jpn3_q15",
+          "inst": "つぎのお<ruby>知<rt>し</rt></ruby>らせを<ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しいものを1つえらんでください。",
+          "prompt": "<div class='kaigo-doc-box'><p class='font-bold'>【スタッフ<ruby>健康診断<rt>けんこうしんだん</rt></ruby>】</p><p>12<ruby>月<rt>がつ</rt></ruby>20<ruby>日<rt>にち</rt></ruby> 09:00から1<ruby>階<rt>かい</rt></ruby><ruby>会議室<rt>かいぎしつ</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>います。<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>食<rt>た</rt></ruby>べないで<ruby>来<rt>き</rt></ruby>てください。</p></div>",
+          "options": [
+            "<ruby>健康診断<rt>けんこうしんだん</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>は<ruby>食事<rt>しょくじ</rt></ruby>をしてから<ruby>来<rt>き</rt></ruby>ます。",
+            "12<ruby>月<rt>がつ</rt></ruby>20<ruby>日<rt>にち</rt></ruby>に1<ruby>階<rt>かい</rt></ruby>で<ruby>健康診断<rt>けんこうしんだん</rt></ruby>があります。",
+            "2<ruby>階<rt>かい</rt></ruby>の<ruby>食堂<rt>しょくどう</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>います。",
+            "<ruby>午後<rt>ごご</rt></ruby>9<ruby>時<rt>じ</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>まります。"
+          ],
+          "ans": 1,
+          "note": "Pemeriksaan kesehatan staf (kenkō shindan) diadakan 20 Desember pukul 09:00 di ruang rapat lantai 1, tanpa sarapan sebelumnya."
+        }
+      ]
+    }
+  ]
+}
