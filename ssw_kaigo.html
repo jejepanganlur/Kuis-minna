@@ -316,94 +316,125 @@
     </footer>
   </div>
 
-  <!-- RESULT & OFFICIAL KAIGO SCORE REPORT SCREEN (JFT-Style with Teal Theme) -->
+  <!-- RESULT & OFFICIAL KAIGO SCORE REPORT SCREEN (MHLW Notification Format, No Logo/Photo) -->
   <div id="resultScreen" class="hidden fixed inset-0 z-40 overflow-y-auto bg-[#0f1f1e] py-6 px-3 sm:px-6">
-    <div class="max-w-4xl mx-auto space-y-5">
+    <div class="max-w-3xl mx-auto space-y-5">
       <div class="bg-white rounded-xl shadow-2xl overflow-hidden border-2 border-[#0f766e]">
-        <div class="kaigo-black text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-          <span class="font-bold text-sm sm:text-base">SSW Kaigo Official Score Report (Simulasi)</span>
-          <div class="text-right">
-            <span id="resCandidateLabel" class="text-xs text-slate-300 block">Candidate: USER</span>
-            <p id="resCloudStatus" class="text-[11px] font-semibold text-teal-300"></p>
+        <div class="kaigo-black text-white px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold text-xs sm:text-sm">SSW Kaigo Result Notification (Simulasi)</span>
+          <p id="resCloudStatus" class="text-[11px] font-semibold text-teal-300"></p>
+        </div>
+
+        <!-- MHLW-Style Paper Sheet (No Logo & No Photo) -->
+        <div class="p-5 sm:p-10 bg-white text-slate-900 space-y-7">
+          <!-- Title Header -->
+          <div class="space-y-1">
+            <h2 id="resDocTitleJp" class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900 jp">介護技能評価試験結果通知書</h2>
+            <p id="resDocTitleEn" class="text-[10px] sm:text-xs font-bold text-slate-700">Notification of results for Nursing care skills evaluation test</p>
           </div>
-        </div>
-        <div class="kaigo-teal text-white px-5 py-1.5 text-xs font-medium flex flex-wrap items-center justify-between gap-2">
-          <span id="resPaketTitle">Test: SSW Kaigo (介護技能評価試験)</span>
-          <span id="resPassBadge" class="font-bold"></span>
-        </div>
 
-        <div class="p-4 sm:p-8 space-y-6">
-          <!-- Official Outer Frame -->
-          <div class="border-2 border-slate-400 bg-white p-5 sm:p-8 space-y-7">
-            <!-- Top Row: Score & Assessment vs Range & Passing Score -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-              <div class="grid grid-cols-[auto_1fr] gap-x-8 gap-y-4 items-center">
-                <div>
-                  <p class="text-sm font-bold text-slate-900 jp">総合得点率：</p>
-                  <p class="text-xs text-slate-600">Total Score</p>
-                </div>
-                <div class="flex items-baseline gap-2">
-                  <span id="resPercentScore" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0%</span>
-                  <span id="resRawScore" class="text-xs sm:text-sm font-bold text-teal-700">(0 / 0)</span>
-                </div>
+          <!-- Candidate Metadata Table -->
+          <div class="max-w-xl grid grid-cols-[140px_1fr] sm:grid-cols-[180px_1fr] gap-y-2 gap-x-4 text-xs sm:text-sm items-baseline">
+            <div>
+              <div class="font-bold text-slate-900 jp">受験番号</div>
+              <div class="text-[10px] font-semibold text-slate-600">Registration Number</div>
+            </div>
+            <div class="font-medium text-slate-900">: <span id="resRegNum">-</span></div>
 
-                <div>
-                  <p class="text-sm font-bold text-slate-900 jp">判定結果：</p>
-                  <p class="text-xs text-slate-600">Assessment Results</p>
-                </div>
-                <div id="resAssessmentLevel" class="text-xl sm:text-2xl font-extrabold text-slate-900">-</div>
-              </div>
+            <div>
+              <div class="font-bold text-slate-900 jp">氏名</div>
+              <div class="text-[10px] font-semibold text-slate-600">Name</div>
+            </div>
+            <div class="font-semibold text-slate-900 uppercase">: <span id="resCandidateNameVal">USER</span></div>
 
-              <div class="text-xs text-slate-700 space-y-2 md:pl-6">
-                <div>
-                  <p class="jp font-medium text-slate-800">得点範囲: 0% - 100%</p>
-                  <p class="text-slate-600">Range of Scores</p>
-                </div>
-                <div>
-                  <p id="resPassingTarget" class="jp font-medium text-slate-800">合格基準点: ≥ 60%</p>
-                  <p class="text-slate-600">Passing Criteria (MHLW)</p>
-                </div>
-              </div>
+            <div>
+              <div class="font-bold text-slate-900 jp">国籍</div>
+              <div class="text-[10px] font-semibold text-slate-600">Nationality</div>
+            </div>
+            <div class="font-medium text-slate-900">: Indonesia</div>
+
+            <div>
+              <div class="font-bold text-slate-900 jp">生年月日</div>
+              <div class="text-[10px] font-semibold text-slate-600">Date of Birth</div>
+            </div>
+            <div class="font-medium text-slate-900">: - (Simulasi)</div>
+
+            <div>
+              <div class="font-bold text-slate-900 jp">性別</div>
+              <div class="text-[10px] font-semibold text-slate-600">Sex</div>
+            </div>
+            <div class="font-medium text-slate-900">: - (Simulasi)</div>
+
+            <div>
+              <div class="font-bold text-slate-900 jp">受験地</div>
+              <div class="text-[10px] font-semibold text-slate-600">Test Location</div>
+            </div>
+            <div class="font-medium text-slate-900">: Indonesia</div>
+
+            <div>
+              <div class="font-bold text-slate-900 jp">受験日</div>
+              <div class="text-[10px] font-semibold text-slate-600">Test Date</div>
+            </div>
+            <div class="font-medium text-slate-900">: <span id="resTestDateVal">-</span></div>
+
+            <div>
+              <div class="font-bold text-slate-900 jp">発行者</div>
+              <div class="text-[10px] font-semibold text-slate-600">Issuer</div>
+            </div>
+            <div class="font-medium text-slate-900">: JEJEPANGAN_LUR (Simulasi Latihan)</div>
+          </div>
+
+          <!-- Test Results Summary -->
+          <div class="space-y-2 pt-2">
+            <div>
+              <p class="text-sm sm:text-base font-bold text-slate-900 jp">試験の結果は以下の通りです。</p>
+              <p class="text-[10px] sm:text-xs font-bold text-slate-700">Your test results are as follows.</p>
             </div>
 
-            <!-- Official Gradient Score Scale (0% to 100%) -->
-            <div class="pt-6 pb-8 px-2">
-              <div class="relative h-5 kaigo-score-gradient border border-slate-300">
-                <div class="absolute left-0 top-0 bottom-0 w-1 bg-slate-900"></div>
-                <div class="absolute left-0 top-6 -translate-x-1/2 text-xs font-semibold text-slate-800">0%</div>
-
-                <!-- Dynamic Passing Tick (60% or 73%) -->
-                <div id="resPassTick" class="absolute top-0 bottom-0 w-1 bg-slate-900" style="left: 60%"></div>
-                <div id="resPassTickLabel" class="absolute top-6 -translate-x-1/2 text-center leading-tight" style="left: 60%">
-                  <div id="resPassTickPct" class="text-xs font-semibold text-slate-800">60%</div>
-                  <div class="text-xs font-extrabold text-slate-900 whitespace-nowrap">合格 (Lulus)</div>
-                </div>
-
-                <div class="absolute right-0 top-0 bottom-0 w-1 bg-slate-900"></div>
-                <div class="absolute right-0 top-6 translate-x-1/2 text-xs font-semibold text-slate-800">100%</div>
-
-                <!-- Dynamic Candidate Score Pin -->
-                <div id="resScorePin" class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center transition-all duration-500" style="left: 60%">
-                  <span id="resScorePinLabel" class="absolute -top-6 text-xs font-bold text-slate-900 bg-white/90 px-1 rounded">60%</span>
-                  <span class="w-5 h-5 rounded-full bg-white border-2 border-slate-200 shadow-md flex items-center justify-center">
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Section Percentage Breakdown -->
-            <div class="space-y-4 pt-2">
+            <div class="border-t-2 border-b-2 border-slate-300 py-4 grid grid-cols-[120px_1fr] sm:grid-cols-[180px_1fr] gap-y-3.5 gap-x-4 text-xs sm:text-sm items-baseline">
               <div>
-                <p class="text-sm font-bold text-slate-900 jp">科目毎の正答率：</p>
-                <p class="text-xs text-slate-600">Percentage of Correct Answers for Each Section</p>
+                <div class="font-bold text-slate-900 jp">試験名</div>
+                <div class="text-[10px] font-semibold text-slate-600">Exam Name</div>
               </div>
-              <div id="resSectionBars" class="space-y-5 pt-2"></div>
+              <div class="font-medium text-slate-900">: <span id="resExamNameVal">-</span></div>
+
+              <div>
+                <div class="font-bold text-slate-900 jp">合格正答率</div>
+                <div class="text-[10px] font-semibold text-slate-600">Passing Score</div>
+              </div>
+              <div class="font-medium text-slate-900">: <span id="resPassingVal">60%</span></div>
+
+              <div>
+                <div class="font-bold text-slate-900 jp">あなたの得点</div>
+                <div class="text-[10px] font-semibold text-slate-600">Your Score</div>
+              </div>
+              <div class="font-bold text-slate-900">: <span id="resYourScoreVal">0%</span> <span id="resRawScore" class="text-xs font-semibold text-slate-500 ml-1"></span></div>
+
+              <div>
+                <div class="font-bold text-slate-900 jp">試験結果</div>
+                <div class="text-[10px] font-semibold text-slate-600">Exam Result</div>
+              </div>
+              <div class="font-extrabold">: <span id="resExamResultVal">-</span></div>
             </div>
+          </div>
+
+          <!-- Section Percentages -->
+          <div class="space-y-3">
+            <div>
+              <p class="text-sm sm:text-base font-bold text-slate-900 jp">各科目の正答率は以下の通りです。</p>
+              <p class="text-[10px] sm:text-xs font-bold text-slate-700">The percentage of correct answers for each section are as follows.</p>
+            </div>
+            <div id="resSectionList" class="border-t border-b border-slate-300 py-4 space-y-1.5 text-xs sm:text-sm"></div>
+          </div>
+
+          <!-- Footer Validity Note -->
+          <div class="pt-1 space-y-0.5">
+            <p class="text-xs sm:text-sm font-bold text-slate-900 jp">本結果通知書は受験日から10年間有効です。</p>
+            <p class="text-[10px] sm:text-xs font-bold text-slate-700">The evaluation result notification is valid for 10 years from the date of test. <span class="font-normal text-slate-500">(Simulasi Latihan)</span></p>
           </div>
 
           <!-- Action Bar -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
             <div class="flex flex-wrap gap-2">
               <a href="index.html" class="px-4 py-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">← Web Utama</a>
               <button id="retryBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold kaigo-teal text-white hover:bg-[#115e59] transition">Kembali ke Awal</button>
@@ -890,36 +921,38 @@
       const admBtn = document.getElementById('adminReviewBtn');
       if (admBtn) admBtn.classList.toggle('hidden', !isLoggedAdmin());
 
+      const OFFICIAL_SECTION_NAMES = {
+        fundamentals: '1.Fundamentals of care',
+        mind_body: '2.Mechanisms of the mind and the body',
+        communication: '3.Communication skills',
+        physical: '4.Physical care',
+        kotoba: '1.Technical terms of care',
+        kaiwa: '2.Communications of care',
+        bunsho: '3.Documents of care'
+      };
+
       let totalCorrect = 0;
       let totalQs = 0;
       const reviewItems = [];
-      const secBarsHtml = [];
+      const secRowsHtml = [];
 
-      activeSections.forEach(sec => {
+      activeSections.forEach((sec, secIdx) => {
+        const qs = sec.questions || [];
         let secCorr = 0;
-        (sec.questions || []).forEach((q, idx) => {
+        qs.forEach((q, qIdx) => {
           totalQs++;
           const uAns = answers[q.id];
           const ok = uAns === q.ans;
           if (ok) { totalCorrect++; secCorr++; }
-          reviewItems.push({ secName: sec.name, num: idx + 1, q, uAns, ok });
+          reviewItems.push({ secName: sec.name, num: qIdx + 1, q, uAns, ok });
         });
-        const secTotal = (sec.questions || []).length;
-        const secPct = secTotal > 0 ? Math.round((secCorr / secTotal) * 100) : 0;
-        secBarsHtml.push(`
-          <div class="grid grid-cols-1 sm:grid-cols-[240px_1fr] gap-2 sm:gap-4 items-center">
-            <div>
-              <p class="text-sm font-bold text-slate-900">${sec.name}</p>
-              <p class="text-xs text-slate-600">${secCorr} / ${secTotal} benar</p>
-            </div>
-            <div class="relative h-4 bg-slate-200 rounded-xs my-2">
-              <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center" style="left: ${secPct}%">
-                <span class="absolute -top-5 text-xs font-bold text-slate-800">${secPct}%</span>
-                <span class="w-4 h-4 rounded-full bg-white border border-slate-300 shadow flex items-center justify-center">
-                  <span class="w-2 h-2 rounded-full bg-teal-600"></span>
-                </span>
-              </div>
-            </div>
+        const secTotal = qs.length || 1;
+        const secPct = Math.round((secCorr / secTotal) * 100);
+        const officialSecLabel = OFFICIAL_SECTION_NAMES[sec.id] || `${secIdx + 1}.${sec.name}`;
+        secRowsHtml.push(`
+          <div class="grid grid-cols-[1fr_72px] sm:grid-cols-[1fr_100px] items-baseline gap-3 max-w-lg mx-auto">
+            <div class="text-right font-medium text-slate-900">${officialSecLabel}</div>
+            <div class="font-semibold text-slate-900">: ${secPct}%</div>
           </div>
         `);
       });
@@ -930,30 +963,36 @@
       const passed = totalCorrect >= passingMin || pctScore >= passingPct;
       const wrongCount = totalQs - totalCorrect;
 
-      document.getElementById('resCandidateLabel').textContent = `Candidate: ${candidateName}`;
-      document.getElementById('resPaketTitle').textContent = currentPaketData.title || 'Test: SSW Kaigo (介護技能評価試験)';
-      document.getElementById('resPercentScore').textContent = `${pctScore}%`;
+      const isJpn = (currentPaketFile || '').includes('jpn');
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const regNum = 'SIM-' + String(Math.floor(100000 + Math.random() * 900000));
+
+      document.getElementById('resDocTitleJp').textContent = isJpn
+        ? '介護特定技能評価試験(日本語)結果通知書'
+        : '介護技能評価試験結果通知書';
+      document.getElementById('resDocTitleEn').textContent = isJpn
+        ? 'Notification of results for Long-term Care Specified Skilled Worker Japanese Language Evaluation Test'
+        : 'Notification of results for Nursing care skills evaluation test';
+
+      document.getElementById('resRegNum').textContent = regNum;
+      document.getElementById('resCandidateNameVal').textContent = candidateName || 'USER';
+      document.getElementById('resTestDateVal').textContent = `${yyyy}/${mm}/${dd} (yyyy/mm/dd)`;
+
+      document.getElementById('resExamNameVal').textContent = isJpn
+        ? 'Long-term Care SSW Japanese Language Evaluation Test'
+        : 'Nursing care skills evaluation test (Indonesian)';
+      document.getElementById('resPassingVal').textContent = `${passingPct}%`;
+      document.getElementById('resYourScoreVal').textContent = `${pctScore}%`;
       document.getElementById('resRawScore').textContent = `(${totalCorrect} / ${totalQs} benar)`;
-      document.getElementById('resAssessmentLevel').textContent = passed ? '合格 (LULUS)' : '不合格 (BELUM LULUS)';
-      document.getElementById('resAssessmentLevel').className = passed
-        ? 'text-xl sm:text-2xl font-extrabold text-teal-700'
-        : 'text-xl sm:text-2xl font-extrabold text-rose-700';
-      document.getElementById('resPassingTarget').textContent = `合格基準点: ≥ ${passingPct}% (Min. ${passingMin} / ${totalQs} benar)`;
-      document.getElementById('resPassBadge').textContent = passed ? 'PASSED (合格 / LULUS)' : 'NOT PASSED (不合格)';
 
-      const passTick = document.getElementById('resPassTick');
-      const passTickLbl = document.getElementById('resPassTickLabel');
-      const passTickPct = document.getElementById('resPassTickPct');
-      if (passTick) passTick.style.left = passingPct + '%';
-      if (passTickLbl) passTickLbl.style.left = passingPct + '%';
-      if (passTickPct) passTickPct.textContent = passingPct + '%';
+      const resResultEl = document.getElementById('resExamResultVal');
+      resResultEl.textContent = passed ? 'Pass' : 'Fail';
+      resResultEl.className = passed ? 'text-teal-700 font-extrabold' : 'text-rose-700 font-extrabold';
 
-      const scorePin = document.getElementById('resScorePin');
-      const scorePinLbl = document.getElementById('resScorePinLabel');
-      if (scorePin) scorePin.style.left = Math.max(0, Math.min(100, pctScore)) + '%';
-      if (scorePinLbl) scorePinLbl.textContent = pctScore + '%';
-
-      document.getElementById('resSectionBars').innerHTML = secBarsHtml.join('');
+      document.getElementById('resSectionList').innerHTML = secRowsHtml.join('');
       document.getElementById('resAdminWrongCount').textContent = `Salah: ${wrongCount} / ${totalQs} soal`;
 
       document.getElementById('resReviewList').innerHTML = reviewItems.map(it => {
