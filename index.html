@@ -1678,9 +1678,10 @@
       });
 
       const showJftSimCard = (currentFilter === 'all' || currentFilter === 'jft_n4') && (!q || 'simulasi jft basic a2 paket 1 cbt'.includes(q));
+      const showKaigoSimCard = (currentFilter === 'all' || currentFilter === 'jft_n4') && (!q || 'simulasi ssw kaigo perawatan lansia cbt'.includes(q));
       const showKotobaCard = (currentFilter === 'all' || currentFilter === 'kotoba') && (!q || 'latihan kuis kotoba minna irodori bab 1 25 kosakata flashcard'.includes(q));
 
-      if (filtered.length === 0 && !showJftSimCard && !showKotobaCard) {
+      if (filtered.length === 0 && !showJftSimCard && !showKaigoSimCard && !showKotobaCard) {
         sessionGrid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500 text-sm">Tidak ada bab atau sesi yang cocok dengan pencarian.</div>`;
         return;
       }
@@ -1756,7 +1757,7 @@
         ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${kaigoBestRec.best >= kaigoBestRec.kkm ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">Terbaik (${kaigoBestRec.label}): ${kaigoBestRec.best}% ${kaigoBestRec.best >= kaigoBestRec.kkm ? '(Lulus)' : ''}</span>`
         : `<span class="text-xs font-semibold text-teal-700">Keterampilan &amp; B. Jepang</span>`;
 
-      const kaigoSimCardHtml = showJftSimCard ? `
+      const kaigoSimCardHtml = showKaigoSimCard ? `
           <div class="bg-white rounded-2xl p-5 border-2 border-teal-600 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
