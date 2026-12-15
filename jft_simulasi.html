@@ -100,6 +100,7 @@
                 <option value="data/jft_paket4.json">Paket 4 (50 Soal • 60 menit)</option>
                 <option value="data/jft_paket5.json">Paket 5 (50 Soal • 60 menit)</option>
                 <option value="data/jft_paket6.json">Paket 6 (50 Soal • 60 menit)</option>
+                <option value="data/jft_paket7.json">Paket 7 (50 Soal • 60 menit)</option>
                 <option value="demo">Paket Demo Bawaan</option>
               </select>
               <span id="paketLoadStatus" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Memuat paket...</span>
@@ -1389,7 +1390,7 @@
           'Content-Type': 'application/json'
         };
         const selVal = (document.getElementById('paketSelect') && document.getElementById('paketSelect').value) || 'data/jft_paket1.json';
-        const jftSessId = selVal.includes('jft_paket6') ? 'jft_paket6' : (selVal.includes('jft_paket5') ? 'jft_paket5' : (selVal.includes('jft_paket4') ? 'jft_paket4' : (selVal.includes('jft_paket3') ? 'jft_paket3' : (selVal.includes('jft_paket2') ? 'jft_paket2' : (selVal.includes('jft_paket1') ? 'jft_paket1' : 'jft_demo')))));
+        const jftSessId = selVal.includes('jft_paket7') ? 'jft_paket7' : (selVal.includes('jft_paket6') ? 'jft_paket6' : (selVal.includes('jft_paket5') ? 'jft_paket5' : (selVal.includes('jft_paket4') ? 'jft_paket4' : (selVal.includes('jft_paket3') ? 'jft_paket3' : (selVal.includes('jft_paket2') ? 'jft_paket2' : (selVal.includes('jft_paket1') ? 'jft_paket1' : 'jft_demo'))))));
         if (jftSessId === 'jft_demo') return;
         const prevRes = await fetch(`${JFT_SB_URL}/rest/v1/lur_scores?username=eq.${encodeURIComponent(activeUser)}&session_id=eq.${encodeURIComponent(jftSessId)}&select=best_score,attempts`, { headers: hdr });
         let prevBest = 0, prevAtt = 0;
