@@ -19,18 +19,27 @@
     }
     .jp-ruby {
       font-family: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
-      line-height: 2.25;
+      line-height: 2.35;
+      word-break: break-word;
     }
     ruby {
       ruby-position: over;
       -webkit-ruby-position: before;
+      ruby-align: center;
+      white-space: nowrap;
     }
     rt {
-      font-size: 0.6em;
+      font-size: 0.5em;
       font-weight: 500;
+      line-height: 1;
       color: #475569;
-      letter-spacing: 0.01em;
+      letter-spacing: 0;
       user-select: none;
+    }
+    #qPromptBox br {
+      display: block;
+      content: "";
+      margin-top: 0.5rem;
     }
     /* Kaigo CBT JFT-Style Theme (Teal) */
     .kaigo-teal { background-color: #0f766e; }
@@ -84,22 +93,11 @@
         <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">Simulasi SSW Kaigo</h1>
       </div>
 
-      <div id="examHeaderControls" class="hidden shrink-0 flex items-center gap-2.5">
-        <div class="text-right">
-          <div id="timerHeaderLabel" class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Sisa Waktu</div>
-          <div id="sectionTimerDisplay" class="text-sm sm:text-lg font-extrabold text-teal-700 tabular-nums">00:00</div>
-        </div>
-        <button id="finishEarlyBtn" type="button" class="whitespace-nowrap px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition">
-          Selesai
-        </button>
-      </div>
+
     </div>
   </header>
 
-  <!-- Toast Banner -->
-  <div id="timerToastBanner" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2 text-center">
-    <p id="timerToastText" class="text-xs font-bold text-amber-800"></p>
-  </div>
+
 
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
@@ -215,8 +213,7 @@
         <button type="button" onclick="document.getElementById('timerToastBanner').classList.add('hidden')" class="px-2 py-0.5 rounded bg-amber-200 hover:bg-amber-300 text-xs font-bold">Tutup</button>
       </div>
 
-      <!-- Mobile Section Indicator Bar -->
-      <div id="mobileSectionBar" class="sm:hidden grid bg-[#F1F5F9] border-b border-slate-300 text-[10px] font-semibold text-slate-600 text-center"></div>
+
     </div>
 
     <!-- MAIN CBT BODY -->
@@ -225,7 +222,7 @@
       <aside id="desktopSectionRail" class="hidden sm:flex flex-col w-14 bg-white border-r border-slate-300 py-2 px-1.5 items-stretch justify-between gap-2 text-[10px] text-slate-700 shrink-0 h-full overflow-hidden"></aside>
 
       <!-- Left Question Numbers Column (2-Column Grid) -->
-      <aside id="questionNumCol" class="w-20 sm:w-24 bg-white border-r border-slate-200 p-1.5 grid grid-cols-2 gap-1 content-start overflow-y-auto shrink-0"></aside>
+      <aside id="questionNumCol" class="w-16 sm:w-24 bg-white border-r border-slate-200 p-1.5 grid grid-cols-2 gap-1 content-start overflow-y-auto shrink-0"></aside>
 
       <!-- Main Question Content Canvas -->
       <main class="flex-1 min-h-0 bg-white p-3 sm:p-5 overflow-y-auto flex flex-col justify-between">
@@ -657,8 +654,8 @@
       document.getElementById('topQuestionNum').textContent = `${item.globalNum} / ${flatQuestions.length}`;
       document.getElementById('topSectionName').textContent = item.secName;
       document.getElementById('topCandidateName').textContent = candidateName || 'USER';
-      document.getElementById('topPaketLabel').textContent = currentPaketData?.title || '介護技能評価試験';
-      document.getElementById('qSectionLabel').textContent = `${item.secName} • Soal ${item.numInSec}`;
+      document.getElementById('topPaketLabel').textContent = (currentPaketData?.language === 'jpn') ? 'Paket 1 JPN' : 'Paket 1 ID';
+      document.getElementById('qSectionLabel').textContent = `${item.secName.split('(')[0].trim()} • Soal ${item.numInSec}`;
 
       const instBox = document.getElementById('qInstBox');
       if (q.inst) {
@@ -694,8 +691,8 @@
       document.getElementById('qOptionsList').innerHTML = (q.options || []).map((opt, idx) => {
         const sel = selectedIdx === idx;
         return `
-          <button type="button" onclick="selectOption(${idx})" class="kaigo-option-box jp-ruby w-full text-left px-4 py-2.5 text-sm sm:text-base font-medium text-slate-900 flex items-start gap-3 ${sel ? 'selected' : ''}">
-            <span class="font-bold text-slate-800 shrink-0 mt-0.5">${idx + 1}.</span>
+          <button type="button" onclick="selectOption(${idx})" class="kaigo-option-box jp-ruby w-full text-left px-3.5 sm:px-4 py-2.5 text-sm sm:text-base font-medium text-slate-900 flex items-baseline gap-2.5 sm:gap-3 ${sel ? 'selected' : ''}">
+            <span class="font-bold text-slate-800 shrink-0">${idx + 1}.</span>
             <span class="flex-1">${opt}</span>
           </button>
         `;
