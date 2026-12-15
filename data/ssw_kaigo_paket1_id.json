@@ -1,0 +1,586 @@
+{
+  "package_id": "ssw_kaigo_paket1_id",
+  "title": "Paket 1 ID — Tes Keterampilan Kaigo (介護技能評価試験)",
+  "subtitle": "Simulasi Ujian SSW Kaigo Bidang Keterampilan (Bahasa Indonesia)",
+  "language": "id",
+  "total_duration_sec": 3600,
+  "passing_percent": 60,
+  "passing_min_correct": 27,
+  "total_questions": 45,
+  "sections": [
+    {
+      "id": "dasar_kaigo",
+      "name": "Dasar-Dasar Perawatan Lansia (介護の基本)",
+      "questions": [
+        {
+          "id": "id_q1",
+          "prompt": "Apa tujuan utama dari konsep <strong>Dukungan Kemandirian (Jiritsu Shien / 自立支援)</strong> dalam perawatan lansia di Jepang?",
+          "options": [
+            "Melakukan seluruh aktivitas lansia agar mereka tidak perlu bergerak sama sekali",
+            "Mendukung lansia agar dapat memanfaatkan kemampuan yang masih dimilikinya untuk menjalani hidup sesuai keinginannya",
+            "Mempercepat pekerjaan staf perawatan dengan membatasi pilihan lansia",
+            "Memaksa lansia melakukan aktivitas berat tanpa bantuan alat"
+          ],
+          "ans": 1,
+          "note": "Jiritsu shien berfokus pada menjaga martabat (songen) dan memaksimalkan kemampuan yang tersisa pada pengguna layanan (riyōsha), bukan menggantikan seluruh aktivitasnya."
+        },
+        {
+          "id": "id_q2",
+          "prompt": "Dalam konsep <strong>ICF (International Classification of Functioning, Disability and Health)</strong> oleh WHO, komponen yang termasuk dalam 'Faktor Lingkungan' adalah...",
+          "options": [
+            "Usia dan jenis kelamin pengguna layanan",
+            "Fungsi jantung dan kekuatan otot lansia",
+            "Pemasangan pegangan tangan (tesuri) di koridor dan sikap staf perawatan",
+            "Riwayat penyakit kronis seperti diabetes"
+          ],
+          "ans": 2,
+          "note": "Faktor lingkungan mencakup lingkungan fisik (pegangan tangan, jalur landai), sistem sosial, serta sikap orang di sekitar. Usia dan riwayat penyakit termasuk faktor pribadi/kondisi kesehatan."
+        },
+        {
+          "id": "id_q3",
+          "prompt": "Seorang staf perawatan menemukan catatan kejadian hampir celaka saat lantai kamar mandi licin, namun lansia tidak sampai terjatuh. Laporan internal yang wajib dibuat untuk mencegah kecelakaan serupa disebut...",
+          "options": [
+            "Jiko Hōkokusho (Laporan Kecelakaan Fatal)",
+            "Hiyari Hatto Hōkokusho (Laporan Kejadian Hampir Celaka)",
+            "Shindan-sho (Surat Keterangan Dokter)",
+            "Kaigo Hoken-shō (Kartu Asuransi Perawatan)"
+          ],
+          "ans": 1,
+          "note": "Hiyari Hatto berasal dari rasa kaget/nyaris celaka (hiyari / hatto). Mencatat dan menganalisis Hiyari Hatto sangat penting untuk mencegah kecelakaan nyata."
+        },
+        {
+          "id": "id_q4",
+          "prompt": "Tindakan mana yang merupakan pelanggaran terhadap <strong>perlindungan privasi dan martabat (Songen no Hoji)</strong> pengguna layanan?",
+          "options": [
+            "Mengetuk pintu sebelum masuk ke kamar lansia dan menunggu jawaban",
+            "Menutup tirai atau pintu saat membantu lansia mengganti pakaian",
+            "Membicarakan kondisi buang air besar lansia dengan suara keras di ruang makan umum",
+            "Memanggil lansia dengan nama keluarga diikuti '-san' sesuai kesepakatan"
+          ],
+          "ans": 2,
+          "note": "Membicarakan informasi sensitif atau kondisi tubuh lansia di tempat umum melanggar privasi dan merendahkan martabat pengguna layanan."
+        },
+        {
+          "id": "id_q5",
+          "prompt": "Kapan waktu yang paling tepat bagi staf perawatan untuk mencuci tangan atau melakukan disinfeksi alkohol guna mencegah infeksi silang?",
+          "options": [
+            "Hanya saat awal masuk shift dan sebelum pulang kerja",
+            "Setiap sebelum dan sesudah melakukan kontak langsung atau perawatan terhadap satu pengguna layanan",
+            "Cukup sehari sekali setelah makan siang",
+            "Hanya jika tangan terlihat kotor secara kasat mata"
+          ],
+          "ans": 1,
+          "note": "Prinsip dasar pencegahan infeksi (1 perawatan = 1 kali cuci tangan/disinfeksi) mewajibkan kebersihan tangan sebelum dan sesudah merawat setiap individu."
+        },
+        {
+          "id": "id_q6",
+          "prompt": "Penyakit menular yang sering menyebabkan wabah muntah dan diare hebat di panti lansia pada musim dingin dan tidak mempan hanya dengan disinfektan alkohol biasa adalah...",
+          "options": [
+            "Norovirus",
+            "Diabetes Melitus",
+            "Osteoporosis",
+            "Katarak"
+          ],
+          "ans": 0,
+          "note": "Norovirus sangat menular melalui muntahan/feses. Disinfektan alkohol kurang efektif untuk Norovirus, sehingga harus menggunakan natrium hipoklorit (larutan pemutih) dan mencuci tangan dengan sabun serta air mengalir."
+        },
+        {
+          "id": "id_q7",
+          "prompt": "Dalam tim multidisiplin di fasilitas perawatan lansia Jepang, siapa yang bertugas menyusun rencana perawatan jangka panjang (<em>Care Plan</em>) berdasarkan hasil asesmen kondisi lansia?",
+          "options": [
+            "Ahli Gizi (Eiyōshi)",
+            "Care Manager (Kaigo Shien Senmon-in)",
+            "Petugas Kebersihan Fasilitas",
+            "Apoteker (Yakuzaishi)"
+          ],
+          "ans": 1,
+          "note": "Care Manager (Kaigo Shien Senmon-in) bertanggung jawab melakukan asesmen dan menyusun Care Plan bersama pengguna layanan dan keluarganya."
+        },
+        {
+          "id": "id_q8",
+          "prompt": "Manakah prinsip <strong>kewajiban menjaga kerahasiaan (Shuhi Gimu)</strong> yang benar bagi pekerja kaigo?",
+          "options": [
+            "Boleh mengunggah foto kegiatan lansia ke media sosial pribadi selama wajahnya tersenyum",
+            "Kewajiban menjaga rahasia hanya berlaku selama jam kerja di dalam panti",
+            "Dilarang membocorkan informasi pribadi pengguna layanan kepada pihak luar, termasuk setelah berhenti bekerja",
+            "Boleh menceritakan riwayat penyakit lansia kepada teman di luar fasilitas sebagai bahan diskusi santai"
+          ],
+          "ans": 2,
+          "note": "Kewajiban menjaga kerahasiaan (Shuhi Gimu) berlaku terus-menerus, bahkan setelah staf tidak lagi bekerja di fasilitas tersebut."
+        },
+        {
+          "id": "id_q9",
+          "prompt": "Apa yang dimaksud dengan <strong>Physical Restraint (Shintai Kōsoku / 身体拘束)</strong> yang pada prinsipnya dilarang keras di fasilitas kaigo Jepang?",
+          "options": [
+            "Mengikat tubuh lansia ke kursi roda atau menaikkan seluruh pagar tempat tidur agar lansia tidak bisa keluar tanpa alasan darurat yang sah",
+            "Memasang pegangan tangan di dinding kamar mandi untuk keselamatan",
+            "Memberikan kursi roda dengan ukuran yang sesuai postur lansia",
+            "Mendampingi lansia berjalan di taman menggunakan sabuk bantu"
+          ],
+          "ans": 0,
+          "note": "Shintai Kōsoku (pengekangan fisik) dilarang keras kecuali memenuhi 3 syarat ketat darurat (keterdesakan, tidak ada alternatif, dan sementara) dengan persetujuan dan pencatatan resmi."
+        },
+        {
+          "id": "id_q10",
+          "prompt": "Untuk mencegah cedera punggung bawah (<em>Yōtsū / 腰痛</em>) pada pekerja kaigo saat bekerja, langkah pencegahan mana yang paling tepat?",
+          "options": [
+            "Selalu membungkukkan punggung dengan lutut lurus saat mengangkat barang berat",
+            "Menggunakan alat bantu transfer (<em>sliding board/lift</em>) dan menerapkan prinsip <em>body mechanics</em>",
+            "Menahan napas dan memutar pinggang secara cepat saat memindahkan lansia",
+            "Menghindari pemanasan atau peregangan sebelum mulai shift"
+          ],
+          "ans": 1,
+          "note": "Penggunaan alat bantu (fukushi yōgu) dan penerapan body mechanics menjaga tulang belakang tetap netral dan mengurangi beban pada pinggang."
+        }
+      ]
+    },
+    {
+      "id": "mekanisme",
+      "name": "Mekanisme Pikiran & Tubuh (こころとからだのしくみ)",
+      "questions": [
+        {
+          "id": "id_q11",
+          "prompt": "Perubahan fisiologis normal akibat penuaan (<em>Rōka</em>) pada lansia antara lain adalah...",
+          "options": [
+            "Kapasitas kandung kemih meningkat sehingga jarang buang air kecil",
+            "Produksi air liur dan kemampuan menelan menurun sehingga risiko tersedak (<em>goen</em>) meningkat",
+            "Sensitivitas rasa haus meningkat tajam sehingga lansia selalu minum cukup",
+            "Kepadatan tulang bertambah kuat secara alami"
+          ],
+          "ans": 1,
+          "note": "Seiring penuaan, otot menelan melemah dan air liur berkurang sehingga risiko aspirasi/tersedak (goen) meningkat. Rasa haus justru menurun sehingga lansia rentan dehidrasi."
+        },
+        {
+          "id": "id_q12",
+          "prompt": "Jenis demensia (<em>Ninchishō</em>) yang paling sering ditemukan dan ditandai dengan penyusutan otak serta gangguan daya ingat baru secara bertahap adalah...",
+          "options": [
+            "Demensia Alzheimer (Arutsuhaimā-gata Ninchishō)",
+            "Demensia Vaskular akibat cedera olahraga",
+            "Radang sendi lutut (Osteoartritis)",
+            "Infeksi saluran kemih akut"
+          ],
+          "ans": 0,
+          "note": "Demensia Alzheimer adalah jenis demensia yang paling umum, berkembang perlahan dengan gejala awal lupa kejadian yang baru saja terjadi."
+        },
+        {
+          "id": "id_q13",
+          "prompt": "Gejala perilaku dan psikologis pada demensia (BPSD), seperti mondar-mandir (<em>haikai</em>) atau curiga barangnya dicuri (<em>monotorare mōsō</em>), umumnya dipicu oleh...",
+          "options": [
+            "Keinginan lansia untuk menyusahkan staf perawatan",
+            "Kecemasan, kebingungan terhadap lingkungan, atau kebutuhan fisik yang belum terpenuhi",
+            "Terlalu banyak tidur di malam hari",
+            "Kelebihan asupan vitamin dari makanan"
+          ],
+          "ans": 1,
+          "note": "BPSD muncul akibat interaksi antara penurunan fungsi kognitif, faktor fisik (nyeri, sembelit, haus), lingkungan yang tidak nyaman, serta respons psikologis cemas."
+        },
+        {
+          "id": "id_q14",
+          "prompt": "Mengapa lansia lebih mudah mengalami <strong>dehidrasi (Dassui)</strong> dibandingkan orang dewasa muda?",
+          "options": [
+            "Karena kadar air dalam tubuh lansia lebih tinggi daripada anak-anak",
+            "Karena kepekaan terhadap rasa haus menurun dan cadangan cairan di otot berkurang",
+            "Karena lansia tidak pernah berkeringat sama sekali",
+            "Karena ginjal lansia memproduksi cairan baru secara otomatis"
+          ],
+          "ans": 1,
+          "note": "Pada lansia, massa otot (penyimpan cairan) berkurang dan pusat rasa haus di otak kurang sensitif, sehingga dehidrasi sering terjadi tanpa disadari."
+        },
+        {
+          "id": "id_q15",
+          "prompt": "Apa yang dimaksud dengan <strong>Disfagia (Enge Shōgai / 嚥下障害)</strong> pada lansia?",
+          "options": [
+            "Kesulitan tidur nyenyak di malam hari",
+            "Kesulitan mengunyah atau menelan makanan/cairan dengan aman ke lambung",
+            "Ketidakmampuan melihat tulisan kecil dari jarak dekat",
+            "Nyeri pada persendian jari tangan saat bangun pagi"
+          ],
+          "ans": 1,
+          "note": "Enge shōgai adalah gangguan proses menelan yang dapat menyebabkan makanan atau cairan masuk ke saluran napas (goen / aspirasi)."
+        },
+        {
+          "id": "id_q16",
+          "prompt": "Bagaimana karakteristik tidur yang sering dialami lansia secara alami?",
+          "options": [
+            "Tidur jauh lebih dalam dan tidak pernah terbangun hingga pagi",
+            "Tidur menjadi lebih dangkal, mudah terbangun di malam hari, dan waktu tidur total cenderung lebih pendek",
+            "Lansia membutuhkan waktu tidur minimal 14 jam setiap malam",
+            "Lansia tidak memerlukan paparan cahaya matahari pagi untuk mengatur ritme tidur"
+          ],
+          "ans": 1,
+          "note": "Tidur lansia cenderung lebih dangkal (tidur non-REM dalam berkurang) dan mudah terbangun, misalnya karena ingin buang air kecil."
+        }
+      ]
+    },
+    {
+      "id": "komunikasi",
+      "name": "Teknik Komunikasi (コミュニケーション技術)",
+      "questions": [
+        {
+          "id": "id_q17",
+          "prompt": "Saat berkomunikasi dengan pengguna layanan yang menggunakan kursi roda, posisi tubuh staf perawatan yang paling tepat adalah...",
+          "options": [
+            "Berdiri tegak di belakang kursi roda sambil berbicara keras",
+            "Menyamakan tinggi pandangan mata (berjongkok atau duduk) di depan sisi yang mudah dilihat lansia",
+            "Berjalan menjauh sambil memberi instruksi dari pintu",
+            "Menepuk bahu dari belakang secara tiba-tiba agar lansia menoleh"
+          ],
+          "ans": 1,
+          "note": "Menyamakan tinggi pandangan mata (eye level) memberikan rasa aman, setara, dan memudahkan lansia membaca ekspresi wajah serta gerak bibir staf."
+        },
+        {
+          "id": "id_q18",
+          "prompt": "Teknik mendengarkan aktif (<strong>Keichō / 傾聴</strong>) yang benar saat lansia menceritakan kekhawatirannya adalah...",
+          "options": [
+            "Langsung memotong pembicaraan dan mengatakan bahwa kekhawatirannya tidak masuk akal",
+            "Mengangguk, menjaga kontak mata yang nyaman, dan menerima perasaannya dengan empati tanpa menghakimi",
+            "Menatap layar ponsel sambil sesekali menjawab 'iya'",
+            "Mengalihkan topik pembicaraan secepat mungkin ke jadwal mandi"
+          ],
+          "ans": 1,
+          "note": "Keichō berarti mendengarkan dengan penuh perhatian dan menerima perasaan pengguna layanan (juyō & kyōkan) sehingga mereka merasa dihargai."
+        },
+        {
+          "id": "id_q19",
+          "prompt": "Bagaimana cara berkomunikasi yang efektif dengan lansia yang mengalami gangguan pendengaran (<em>Nanchō</em>)?",
+          "options": [
+            "Berteriak sekeras mungkin tepat di samping telinga yang sakit",
+            "Berbicara dari arah depan dengan artikulasi jelas, tempo sedikit lebih lambat, nada rendah, dan di tempat yang tenang",
+            "Berbicara sangat cepat agar kalimat cepat selesai",
+            "Menutup mulut dengan masker tebal tanpa menggunakan gestur sama sekali"
+          ],
+          "ans": 1,
+          "note": "Lansia umumnya mengalami penurunan pendengaran pada frekuensi tinggi (presbikusis). Suara bernada lebih rendah, jelas, tenang, dan dari arah depan lebih mudah dipahami."
+        },
+        {
+          "id": "id_q20",
+          "prompt": "Dalam pencatatan laporan kerja kaigo (<em>Kaigo Kiroku</em>), penulisan yang paling profesional dan objektif adalah...",
+          "options": [
+            "'Tuan Sato hari ini sepertinya sangat malas dan marah-marah tidak jelas'",
+            "'Pukul 12.15 Tuan Sato menghabiskan 50% nasi dan 100% lauk, suhu tubuh 36,6°C, tidak ada keluhan nyeri'",
+            "'Sepertinya Tuan Sato sakit perut karena makan terlalu banyak kemarin'",
+            "'Semuanya aman terkendali seperti biasa'"
+          ],
+          "ans": 1,
+          "note": "Catatan kaigo harus memisahkan fakta objektif (angka, waktu, observasi langsung) dari opini pribadi agar akurat bagi tim multidisiplin."
+        }
+      ]
+    },
+    {
+      "id": "dukungan_hidup",
+      "name": "Teknik Dukungan Kehidupan (生活支援技術)",
+      "questions": [
+        {
+          "id": "id_q21",
+          "image": "images/kaigo/kaigo_body_mechanics.jpg",
+          "prompt": "Perhatikan ilustrasi di atas. Prinsip <strong>Body Mechanics</strong> yang diterapkan perawat saat membantu lansia berdiri adalah...",
+          "options": [
+            "Menjaga punggung tetap lurus, menekuk lutut untuk merendahkan pusat gravitasi, melebarkan tumpuan kaki, dan mendekatkan tubuh ke lansia",
+            "Merapatkan kedua kaki, meluruskan lutut, dan menarik lengan lansia dengan kekuatan punggung",
+            "Menjauhkan jarak tubuh perawat dari kursi agar ruang gerak lebih bebas",
+            "Memutar pinggang secara mendadak sambil menahan beban dengan ujung jari"
+          ],
+          "ans": 0,
+          "note": "Sesuai gambar, dasar tumpuan yang lebar, lutut ditekuk (merendahkan pusat gravitasi), punggung netral, dan mendekatkan dua pusat gravitasi melindungi pinggang staf dan memberi rasa aman pada lansia."
+        },
+        {
+          "id": "id_q22",
+          "prompt": "Sebelum memindahkan pengguna layanan dari tempat tidur ke kursi roda (<em>Ijō</em>), hal pertama yang wajib dipastikan pada kursi roda adalah...",
+          "options": [
+            "Menurunkan pijakan kaki (<em>footrest</em>) ke bawah terlebih dahulu agar lansia menginjaknya",
+            "Mengunci rem kedua roda kursi roda dan melipat/menggeser pijakan kaki ke samping",
+            "Melepaskan bantal duduk kursi roda",
+            "Memposisikan kursi roda sejauh 2 meter dari tempat tidur"
+          ],
+          "ans": 1,
+          "note": "Rem kursi roda wajib dikunci penuh sebelum transfer dan footrest dilipat/dibuka agar lansia tidak tersandung atau kursi roda tergelincir."
+        },
+        {
+          "id": "id_q23",
+          "image": "images/kaigo/kaigo_cane_walking.jpg",
+          "prompt": "Perhatikan ilustrasi di atas. Ketika mendampingi lansia dengan kelemahan pada sisi tubuh sebelah kanan (<em>hemiplegia kanan</em>) berjalan menggunakan tongkat, di posisi manakah staf perawatan sebaiknya berdiri?",
+          "options": [
+            "Di sisi yang sehat (kiri) agak ke depan",
+            "Di sisi yang lemah/lumpuh (kanan) agak ke belakang",
+            "Tepat di depan lansia berjalan mundur",
+            "Jauh di belakang dengan jarak 3 meter"
+          ],
+          "ans": 1,
+          "note": "Staf berdiri di sisi yang lemah (kanan) agak ke belakang agar segera dapat menopang jika lansia kehilangan keseimbangan ke arah sisi yang lemah, tanpa menghalangi pandangan ke depan."
+        },
+        {
+          "id": "id_q24",
+          "prompt": "Untuk lansia dengan kelemahan pada kaki kanan yang menggunakan tongkat di tangan kiri, urutan yang aman saat <strong>menaiki tangga</strong> adalah...",
+          "options": [
+            "Kaki yang sakit → Tongkat → Kaki yang sehat",
+            "Tongkat → Kaki yang sehat → Kaki yang sakit",
+            "Tongkat → Kaki yang sakit → Kaki yang sehat",
+            "Kaki yang sehat → Kaki yang sakit → Tongkat"
+          ],
+          "ans": 1,
+          "note": "Rumus naik tangga dengan tongkat: Tongkat → Kaki Sehat → Kaki Sakit (Tsue → Ken → Kan). Kaki sehat naik terlebih dahulu untuk menopang beban tubuh."
+        },
+        {
+          "id": "id_q25",
+          "prompt": "Sebaliknya, urutan yang aman saat lansia bertongkat tersebut <strong>menuruni tangga</strong> adalah...",
+          "options": [
+            "Tongkat → Kaki yang sehat → Kaki yang sakit",
+            "Tongkat → Kaki yang sakit → Kaki yang sehat",
+            "Kaki yang sehat → Tongkat → Kaki yang sakit",
+            "Kaki yang sakit → Kaki yang sehat → Tongkat"
+          ],
+          "ans": 1,
+          "note": "Rumus turun tangga: Tongkat → Kaki Sakit → Kaki Sehat (Tsue → Kan → Ken), sehingga kaki sehat tetap berada di anak tangga atas untuk menahan berat badan saat kaki sakit turun."
+        },
+        {
+          "id": "id_q26",
+          "image": "images/kaigo/kaigo_meal_posture.jpg",
+          "prompt": "Perhatikan ilustrasi posisi makan di atas. Mengapa dagu lansia sebaiknya sedikit menunduk dan telapak kaki menapak rata di lantai saat makan?",
+          "options": [
+            "Agar lansia bisa makan lebih cepat dalam waktu 5 menit",
+            "Untuk menjaga stabilitas tubuh dan menutup jalur napas secara optimal sehingga mencegah tersedak (<em>goen</em>)",
+            "Agar makanan langsung turun tanpa perlu dikunyah",
+            "Supaya staf dapat menyuapi dari posisi berdiri di belakang"
+          ],
+          "ans": 1,
+          "note": "Posisi duduk tegak 90°, kaki menapak, dan dagu sedikit menunduk (chin tuck) mempermudah refleks menelan dan mencegah makanan masuk ke trakea."
+        },
+        {
+          "id": "id_q27",
+          "prompt": "Jika lansia mengalami kelumpuhan pada sisi kanan wajah dan tubuh (hemiplegia kanan), ke arah sisi manakah makanan sebaiknya dimasukkan saat membantu menyuapi?",
+          "options": [
+            "Ke sisi kanan (sisi yang lumpuh)",
+            "Ke sisi kiri (sisi yang sehat)",
+            "Langsung ke bagian belakang tenggorokan tanpa dikunyah",
+            "Ke bawah lidah dengan posisi kepala mendongak ke atas"
+          ],
+          "ans": 1,
+          "note": "Makanan dimasukkan dari sisi yang sehat (kiri) agar dapat dikunyah dan dirasakan dengan baik serta tidak tertinggal di kantong pipi sisi yang lumpuh."
+        },
+        {
+          "id": "id_q28",
+          "prompt": "Setelah selesai makan, mengapa lansia sebaiknya tetap dipertahankan dalam posisi duduk selama sekitar 30 menit sebelum berbaring?",
+          "options": [
+            "Agar mencegah refluks (naiknya kembali makanan/asam lambung) dan aspirasi",
+            "Agar staf sempat membersihkan meja makan saja",
+            "Karena lansia dilarang tidur di siang hari",
+            "Untuk meningkatkan tekanan darah secara drastis"
+          ],
+          "ans": 0,
+          "note": "Tetap duduk minimal 30 menit pascamakan membantu makanan turun ke lambung dengan gravitasi serta mencegah refluks dan tersedak."
+        },
+        {
+          "id": "id_q29",
+          "prompt": "Bagaimana urutan yang benar dalam merawat dan membersihkan gigi palsu (<em>Ireba</em>) milik pengguna layanan?",
+          "options": [
+            "Menyikat gigi palsu di mulut terlebih dahulu, lalu melepasnya dan merendam dalam air panas mendidih",
+            "Melepas gigi palsu terlebih dahulu (bagian bawah/atas sesuai kemampuan), membersihkannya di atas baskom berisi air, lalu merendamnya dalam air dingin/pembersih khusus",
+            "Menggunakan pasta gigi pemutih abrasif dan air mendidih agar steril",
+            "Membiarkan gigi palsu terpasang terus selama 24 jam termasuk saat tidur"
+          ],
+          "ans": 1,
+          "note": "Gigi palsu dilepas sebelum disikat (bukan disikat dulu baru dilepas), dibersihkan di atas wadah air agar tidak pecah jika jatuh, dan tidak boleh direndam air panas karena dapat berubah bentuk."
+        },
+        {
+          "id": "id_q30",
+          "prompt": "Saat membantu lansia mengganti pakaian (<em>Kigae</em>) yang memiliki kelumpuhan pada lengan kanan, prinsip yang benar adalah...",
+          "options": [
+            "Melepas dari sisi yang sakit (kanan) dulu, lalu memakai dari sisi yang sehat (kiri) dulu",
+            "Melepas dari sisi yang sehat (kiri) dulu, lalu memakai dari sisi yang sakit (kanan) dulu",
+            "Selalu melepas dan memakai dari sisi kanan secara paksa",
+            "Menarik baju melewati kepala tanpa membuka kancing"
+          ],
+          "ans": 1,
+          "note": "Prinsip Dakkoku-Chakui: <strong>Dakken-Chakkan (脱健着患)</strong> — Melepas pakaian dari sisi SEHAT dulu, dan memakai pakaian dari sisi SAKIT dulu."
+        },
+        {
+          "id": "id_q31",
+          "prompt": "Hal paling penting yang harus diperiksa staf perawatan <strong>sebelum</strong> membawa lansia masuk ke kamar mandi untuk berendam (<em>Nyūyoku</em>) adalah...",
+          "options": [
+            "Memeriksa kondisi fisik/tanda vital lansia (suhu, tekanan darah, rona wajah) dan menyarankan buang air kecil/besar terlebih dahulu",
+            "Memastikan air bak mandi bersuhu 48°C agar sangat panas",
+            "Membuka seluruh jendela kamar mandi agar udara dingin masuk",
+            "Menyuruh lansia makan porsi besar tepat sebelum masuk bak mandi"
+          ],
+          "ans": 0,
+          "note": "Pengecekan tanda vital mencegah syok termal/heat shock, dan buang air sebelum mandi membuat lansia nyaman (raku) saat berendam."
+        },
+        {
+          "id": "id_q32",
+          "prompt": "Suhu air bak mandi (<em>Yuo-n</em>) yang umumnya aman dan nyaman bagi lansia di Jepang berkisar pada...",
+          "options": [
+            "25°C – 28°C",
+            "38°C – 41°C",
+            "45°C – 48°C",
+            "50°C ke atas"
+          ],
+          "ans": 1,
+          "note": "Suhu air mandi yang dianjurkan adalah sekitar 38°C–41°C (suam-suam kuku hingga hangat nyaman) untuk menghindari beban berlebih pada jantung dan tekanan darah."
+        },
+        {
+          "id": "id_q33",
+          "prompt": "Saat membantu menyiram air hangat ke tubuh lansia sebelum masuk bak mandi (<em>Kakeryu</em>), bagian tubuh mana yang sebaiknya disiram terlebih dahulu?",
+          "options": [
+            "Langsung ke bagian kepala dan dada secara mendadak",
+            "Dari bagian tubuh yang jauh dari jantung (ujung kaki dan tangan) secara bertahap",
+            "Hanya bagian punggung saja",
+            "Langsung ke bagian wajah dengan tekanan air kencang"
+          ],
+          "ans": 1,
+          "note": "Menyiram dari ujung kaki/tangan (bagian terjauh dari jantung) membantu tubuh beradaptasi dengan suhu air dan mencegah perubahan tekanan darah mendadak."
+        },
+        {
+          "id": "id_q34",
+          "prompt": "Dalam perawatan eliminasi (<em>Haisetsu Kaijo</em>), mengapa membantu pengguna layanan buang air di toilet lebih diutamakan daripada langsung memakaikan popok (<em>Omutsu</em>)?",
+          "options": [
+            "Karena popok lebih murah daripada air toilet",
+            "Untuk menjaga martabat, menstimulasi fungsi usus/kandung kemih, serta mendukung kemandirian",
+            "Karena staf tidak perlu membersihkan toilet",
+            "Agar lansia tidak pernah minum air lagi"
+          ],
+          "ans": 1,
+          "note": "Popok adalah pilihan terakhir jika toilet/pispot tidak memungkinkan. Buang air di toilet menjaga harga diri lansia dan mempertahankan kemampuan alami tubuh."
+        },
+        {
+          "id": "id_q35",
+          "prompt": "Saat membersihkan area genital pengguna layanan wanita setelah buang air, arah usapan yang benar untuk mencegah infeksi saluran kemih adalah...",
+          "options": [
+            "Dari arah anus (belakang) ke arah depan",
+            "Dari arah depan (saluran kemih) ke arah belakang (anus)",
+            "Mengusap bolak-balik dengan tisu yang sama",
+            "Membersihkan dari sisi kiri ke kanan secara acak"
+          ],
+          "ans": 1,
+          "note": "Mengusap dari depan ke belakang mencegah bakteri dari area anus berpindah ke saluran kemih (uretra)."
+        },
+        {
+          "id": "id_q36",
+          "prompt": "Untuk mencegah luka tekan atau dekubitus (<em>Jokusō / 褥瘡</em>) pada lansia yang berbaring lama di tempat tidur, pengubahan posisi tubuh (<em>Taii Henkan</em>) idealnya dilakukan setiap...",
+          "options": [
+            "12 jam sekali",
+            "2 jam sekali",
+            "24 jam sekali",
+            "1 minggu sekali"
+          ],
+          "ans": 1,
+          "note": "Pengubahan posisi tubuh setiap sekitar 2 jam mengurangi tekanan terus-menerus pada area tulang menonjol (sakrum, tumit, siku) dan melancarkan aliran darah."
+        },
+        {
+          "id": "id_q37",
+          "prompt": "Apa yang harus diperhatikan staf saat melakukan pergantian seprai (<em>Bed Making</em>) pada tempat tidur pengguna layanan?",
+          "options": [
+            "Membiarkan seprai berkerut-kerut di bawah punggung lansia agar terasa empuk",
+            "Menarik dan merapikan seprai hingga kencang tanpa lipatan/kerutan karena kerutan dapat memicu luka tekan (<em>jokusō</em>)",
+            "Mengibaskan seprai kotor sekuat tenaga agar debu beterbangan di kamar",
+            "Menggunakan seprai yang masih basah agar terasa sejuk"
+          ],
+          "ans": 1,
+          "note": "Kerutan seprai menimbulkan gesekan dan tekanan lokal pada kulit lansia yang tipis, sehingga meningkatkan risiko dekubitus. Selain itu, seprai kotor tidak boleh dikibaskan agar debu/patogen tidak menyebar."
+        },
+        {
+          "id": "id_q38",
+          "prompt": "Dalam penggunaan <strong>tempat tidur elektrik (Kaigo Bed)</strong> saat menaikkan bagian kepala (<em>back-up</em>), apa yang harus dilakukan staf setelah posisi sandaran dinaikkan?",
+          "options": [
+            "Langsung meninggalkan lansia tanpa mengecek apa pun",
+            "Mengangkat sedikit punggung/bahu lansia dari sandaran sejenak (<em>senuki / 背抜き</em>) untuk menghilangkan tekanan dan gesekan pada punggung",
+            "Menarik kaki lansia ke bawah dengan kuat",
+            "Menurunkan pagar tempat tidur di kedua sisi saat lansia tertidur pulas dan berisiko jatuh"
+          ],
+          "ans": 1,
+          "note": "Teknik Senuki (背抜き) melepaskan ketegangan kulit dan pakaian yang tertarik akibat pergeseran sandaran bed, sehingga mencegah rasa tidak nyaman dan dekubitus."
+        },
+        {
+          "id": "id_q39",
+          "prompt": "Lingkungan kamar tidur yang nyaman untuk membantu kualitas tidur lansia di malam hari adalah...",
+          "options": [
+            "Menyalakan lampu utama yang sangat terang tepat di atas wajah",
+            "Mengatur suhu ruangan yang sesuai, meredupkan pencahayaan dengan lampu kaki (<em>footlight</em>) agar aman ke toilet, serta meminimalkan kebisingan",
+            "Membiarkan pintu terbuka lebar ke koridor yang ramai",
+            "Menyetel suhu AC sangat dingin di bawah 16°C"
+          ],
+          "ans": 1,
+          "note": "Pencahayaan redup dengan lampu kaki menjaga keamanan lansia saat terbangun ke toilet tanpa mengganggu produksi hormon tidur (melatonin)."
+        },
+        {
+          "id": "id_q40",
+          "prompt": "Jika ditemukan tanda kemerahan pada area tulang ekor lansia yang tidak hilang meski sudah ditekan ringan, tindakan awal yang tepat bagi staf kaigo adalah...",
+          "options": [
+            "Memijat area yang memerah tersebut dengan keras",
+            "Tidak memijat area tersebut, mengurangi tekanan di area tersebut, dan segera melapor kepada perawat medis (<em>kangoshi</em>)",
+            "Mengoleskan alkohol 70% dan membiarkannya",
+            "Menutupinya dengan selimut tebal tanpa melapor"
+          ],
+          "ans": 1,
+          "note": "Kemerahan menetap adalah tanda awal dekubitus stadium 1. Area tersebut DILARANG dipijat karena dapat merusak jaringan lebih dalam; segera kurangi tekanan dan lapor ke perawat medis."
+        }
+      ]
+    },
+    {
+      "id": "kasus_praktis",
+      "name": "Soal Praktis / Studi Kasus (判断試験・事例)",
+      "questions": [
+        {
+          "id": "id_q41",
+          "prompt": "<strong>Kasus 1:</strong> Ibu Yamada (82 tahun, demensia) tiba-tiba mengemasi pakaiannya pada pukul 16.30 dan berkata, <em>'Saya harus pulang sekarang untuk memasak makan malam buat anak saya!'</em> Respons staf kaigo yang paling tepat adalah...",
+          "options": [
+            "Mengunci pintu kamar dan berkata, 'Ibu sudah tua, anak Ibu sudah punya keluarga sendiri, jangan mengada-ada!'",
+            "Menerima perasaannya dengan tenang, misalnya berkata, 'Ibu khawatir ya soal makan malam. Di luar sudah mulai gelap, sambil minum teh hangat dulu yuk, Bu', lalu mendampinginya",
+            "Merebut tas pakaiannya secara paksa agar ia tidak bisa pergi",
+            "Membiarkannya keluar gerbang fasilitas sendirian"
+          ],
+          "ans": 1,
+          "note": "Menyangkal langsung atau berdebat dengan penderita demensia hanya menambah kecemasan. Pendekatan validasi perasaan dan pengalihan perhatian yang lembut (teh/aktivitas) lebih efektif dan aman."
+        },
+        {
+          "id": "id_q42",
+          "prompt": "<strong>Kasus 2:</strong> Saat makan siang, Tuan Tanaka tiba-tiba batuk keras, memegang lehernya, wajahnya memerah, dan tidak bisa bersuara karena tersedak potongan daging. Tindakan darurat pertama yang harus dilakukan staf adalah...",
+          "options": [
+            "Memberinya segelas besar air putih agar daging terdorong ke bawah",
+            "Memanggil bantuan staf lain/perawat sambil segera melakukan tepukan punggung (<em>haibu kōda-hō</em>) atau hentakan perut (<em>Heimlich</em>) sesuai kondisi",
+            "Menyuruhnya berbaring telentang di lantai",
+            "Menunggu 10 menit untuk melihat apakah batuknya berhenti sendiri"
+          ],
+          "ans": 1,
+          "note": "Jika jalan napas tersumbat benda padat (tidak bisa bersuara), DILARANG memberi air minum karena memperparah sumbatan. Segera panggil bantuan darurat dan lakukan teknik pembebasan jalan napas (tepukan punggung/Heimlich)."
+        },
+        {
+          "id": "id_q43",
+          "prompt": "<strong>Kasus 3:</strong> Anda mendengar suara keras dari kamar Tuan Suzuki dan melihat beliau terjatuh di lantai di samping tempat tidur sambil memegangi pinggul kanannya. Apa tindakan pertama yang paling tepat?",
+          "options": [
+            "Langsung mengangkat Tuan Suzuki sekuat tenaga kembali ke atas tempat tidur seorang diri",
+            "Jangan langsung memindahkan; cek kesadaran, tanya bagian yang sakit, amati adanya kelainan bentuk tulang/luka, dan segera panggil perawat medis (<em>kangoshi</em>)",
+            "Memarahinya karena tidak memencet bel perawat (<em>nurse call</em>)",
+            "Menyuruhnya berdiri sendiri sambil memegang kursi roda"
+          ],
+          "ans": 1,
+          "note": "Pada lansia yang jatuh, ada risiko patah tulang panggul/paha atau cedera kepala. Mengangkat secara paksa dapat memperparah cedera; lakukan observasi kondisi terlebih dahulu dan panggil perawat medis."
+        },
+        {
+          "id": "id_q44",
+          "prompt": "<strong>Kasus 4:</strong> Tuan Sato (menggunakan popok) buang air besar saat sedang berada di ruang bersama. Staf hendak melakukan penggantian popok (<em>omutsu kōkan</em>). Langkah menjaga privasi dan kenyamanan yang paling tepat adalah...",
+          "options": [
+            "Mengganti popok langsung di ruang makan agar cepat",
+            "Mengajak Tuan Sato dengan suara pelan ke kamar atau toilet, menutup pintu/tirai, hanya membuka bagian tubuh yang diperlukan, dan menjaga kehangatan ruangan",
+            "Mengumumkan kepada penghuni lain bahwa Tuan Sato buang air besar",
+            "Membiarkannya memakai popok kotor hingga pergantian shift malam"
+          ],
+          "ans": 1,
+          "note": "Penggantian popok wajib menjaga privasi (ruangan tertutup, tirai tertutup, meminimalkan area tubuh yang terbuka) serta mencegah paparan udara dingin."
+        },
+        {
+          "id": "id_q45",
+          "image": "images/kaigo/kaigo_iza_chair.jpg",
+          "prompt": "<strong>Kasus 5:</strong> Tuan Kobayashi yang baru pulih dari kelemahan kaki ringan kini duduk di kursi sesuai ilustrasi di atas. Untuk mencegah posisi duduknya merosot ke depan (<em>sliding</em>) dan menjaga postur tetap stabil, hal yang perlu diperhatikan staf adalah...",
+          "options": [
+            "Memastikan kedalaman kursi sesuai, punggung bersandar nyaman, sudut lutut dan pinggul sekitar 90°, serta kedua telapak kaki menapak rata di lantai",
+            "Memilih kursi yang terlalu tinggi sehingga kedua kaki menggantung di udara",
+            "Meletakkan bantal licin di bawah paha agar mudah bergeser ke depan",
+            "Membiarkan tubuh miring ke satu sisi tanpa penopang lengan"
+          ],
+          "ans": 0,
+          "note": "Posisi duduk di kursi (Iza) yang stabil memerlukan sudut pinggul, lutut, dan pergelangan kaki mendekati 90° dengan telapak kaki menapak penuh di lantai."
+        }
+      ]
+    }
+  ]
+}
