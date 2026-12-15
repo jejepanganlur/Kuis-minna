@@ -14,7 +14,7 @@
       "questions": [
         {
           "id": "jpn_q1",
-          "inst": "つぎの 文の （　　）に 入る 最も よい ものを 1つ えらんで ください。",
+          "inst": "つぎの <ruby>文<rt>ぶん</rt></ruby>の （　　）に <ruby>入<rt>はい</rt></ruby>る <ruby>最<rt>もっと</rt></ruby>も よい ものを 1つ えらんで ください。",
           "prompt": "<ruby>髪<rt>かみ</rt></ruby>が きれいに なる ために、くしで （　　　）。",
           "options": [
             "<ruby>とかします<rt></rt></ruby>",
@@ -27,7 +27,7 @@
         },
         {
           "id": "jpn_q2",
-          "inst": "つぎの 文の ＿＿＿ と だいたい おなじ いみの ものを 1つ えらんで ください。",
+          "inst": "つぎの <ruby>文<rt>ぶん</rt></ruby>の ＿＿＿ と だいたい おなじ いみの ものを 1つ えらんで ください。",
           "prompt": "<ruby>熱<rt>ねつ</rt></ruby>が <ruby>高<rt>たか</rt></ruby>いので、エアコンの <u><ruby>温度<rt>おんど</rt></ruby>を <ruby>下<rt>さ</rt></ruby>げます</u>。",
           "options": [
             "<ruby>温度<rt>おんど</rt></ruby>を <ruby>高<rt>たか</rt></ruby>くします",
@@ -54,7 +54,7 @@
         },
         {
           "id": "jpn_q4",
-          "inst": "つぎの 文の （　　）に 入る 最も よい ものを 1つ えらんで ください。",
+          "inst": "つぎの <ruby>文<rt>ぶん</rt></ruby>の （　　）に <ruby>入<rt>はい</rt></ruby>る <ruby>最<rt>もっと</rt></ruby>も よい ものを 1つ えらんで ください。",
           "prompt": "<ruby>田中<rt>たなか</rt></ruby>さんが コップの <ruby>水<rt>みず</rt></ruby>を こぼして、<ruby>服<rt>ふく</rt></ruby>が （　　　）。",
           "options": [
             "<ruby>乾<rt>かわ</rt></ruby>きます",
@@ -67,7 +67,7 @@
         },
         {
           "id": "jpn_q5",
-          "inst": "つぎの 文の ＿＿＿ と だいたい おなじ いみの ものを 1つ えらんで ください。",
+          "inst": "つぎの <ruby>文<rt>ぶん</rt></ruby>の ＿＿＿ と だいたい おなじ いみの ものを 1つ えらんで ください。",
           "prompt": "<u><ruby>更衣<rt>こうい</rt></ruby></u>を する とき、プライバシーの <ruby>配慮<rt>はいりょ</rt></ruby>を <ruby>忘<rt>わす</rt></ruby>れないで ください。",
           "options": [
             "<ruby>着替<rt>きが</rt></ruby>え",
@@ -99,7 +99,7 @@
         },
         {
           "id": "jpn_q7",
-          "inst": "つぎの <ruby>会話<rt>かいわ</rt></ruby>の （　　）に 入る 最も よい ものを 1つ えらんで ください。",
+          "inst": "つぎの <ruby>会話<rt>かいわ</rt></ruby>の （　　）に <ruby>入<rt>はい</rt></ruby>る <ruby>最<rt>もっと</rt></ruby>も よい ものを 1つ えらんで ください。",
           "prompt": "<div class='space-y-1.5 text-sm leading-relaxed'><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「<ruby>佐藤<rt>さとう</rt></ruby>さん、お<ruby>風呂<rt>ふろ</rt></ruby>の <ruby>時間<rt>じかん</rt></ruby>ですよ。その <ruby>前<rt>まえ</rt></ruby>に、トイレに <ruby>行<rt>い</rt></ruby>きましょう。」</p><p><b><ruby>佐藤<rt>さとう</rt></ruby>：</b>「えっ、なんで？」</p><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「お<ruby>風呂<rt>ふろ</rt></ruby>に <ruby>入<rt>はい</rt></ruby>る <ruby>前<rt>まえ</rt></ruby>に トイレに <ruby>行<rt>い</rt></ruby>くのは <ruby>楽<rt>らく</rt></ruby>でしょう。」</p><p><b><ruby>佐藤<rt>さとう</rt></ruby>：</b>「ああ、そうですね。では、<ruby>行<rt>い</rt></ruby>きます。」</p><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「<ruby>終<rt>お</rt></ruby>わってから、（　　　）を お<ruby>手伝<rt>てつだ</rt></ruby>いしますね。」</p></div>",
           "options": [
             "トイレ",
