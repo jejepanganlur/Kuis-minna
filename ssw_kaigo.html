@@ -32,17 +32,44 @@
       letter-spacing: 0.01em;
       user-select: none;
     }
-    .opt-card {
-      transition: all 0.15s ease;
+    /* Kaigo CBT JFT-Style Theme (Teal) */
+    .kaigo-teal { background-color: #0f766e; }
+    .kaigo-teal-dark { background-color: #115e59; }
+    .kaigo-black { background-color: #111111; }
+    .kaigo-finish-btn { background-color: #FDE68A; color: #111111; border: 1px solid #D97706; }
+    .kaigo-finish-btn:hover { background-color: #FCD34D; }
+    .kaigo-option-box {
+      border: 1.5px solid #334155;
+      background: #FFFFFF;
+      transition: background-color 0.12s, border-color 0.12s;
     }
-    .opt-card:hover {
-      border-color: #0d9488;
-      background-color: #f0fdfa;
+    .kaigo-option-box:hover { background: #f0fdfa; border-color: #0d9488; }
+    .kaigo-option-box.selected {
+      background: #0f766e;
+      color: #FFFFFF;
+      border-color: #115e59;
+      box-shadow: inset 0 0 0 1px #115e59;
     }
-    .opt-card.selected {
-      border-color: #0f766e;
-      background-color: #ccfbf1;
-      box-shadow: 0 0 0 1px #0f766e;
+    .kaigo-option-box.selected span,
+    .kaigo-option-box.selected rt { color: #FFFFFF !important; }
+    .kaigo-num-btn {
+      background-color: #FFFFFF;
+      color: #1E293B;
+      border: 1.5px solid #CBD5E1;
+    }
+    .kaigo-num-btn.active {
+      background-color: #99f6e4;
+      color: #0f172a;
+      border: 2px solid #0f766e;
+      font-weight: 800;
+    }
+    .kaigo-num-btn.answered:not(.active) {
+      background-color: #0f766e;
+      color: #FFFFFF;
+      border: 1.5px solid #115e59;
+    }
+    .kaigo-score-gradient {
+      background: linear-gradient(90deg, #FDF2F4 0%, #F47296 35%, #F59E0B 58%, #2dd4bf 75%, #0d9488 100%);
     }
   </style>
 </head>
@@ -150,116 +177,226 @@
       </div>
     </section>
 
-    <!-- EXAM SCREEN -->
-    <section id="examScreen" class="hidden grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-5 items-start">
-      <!-- Left: Question Area -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <div>
-            <span id="qSectionLabel" class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Bagian</span>
-            <h2 id="qNumberLabel" class="text-base sm:text-lg font-extrabold text-slate-900">Soal 1</h2>
+    <!-- EXAM SCREEN (JFT-Style CBT Shell with Teal Theme) -->
+  <div id="examScreen" class="hidden fixed inset-0 z-40 overflow-hidden flex flex-col bg-[#222222]">
+    <div class="shrink-0 z-30">
+      <!-- TOP BAR 1: Black Official Header -->
+      <header class="kaigo-black text-white px-3 sm:px-5 py-2 flex items-center justify-between gap-2 border-b border-black">
+        <div class="text-xs sm:text-sm leading-tight min-w-0">
+          <div><span class="text-slate-300">Question:</span> <strong id="topQuestionNum" class="text-white">1</strong></div>
+          <div class="truncate"><span class="text-slate-300">Section:</span> <strong id="topSectionName" class="text-white">-</strong></div>
+        </div>
+
+        <div class="flex items-center gap-2 text-center">
+          <svg class="w-6 h-6 text-white shrink-0 hidden sm:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+          </svg>
+          <div class="text-xs sm:text-sm leading-tight">
+            <div id="timerHeaderLabel" class="text-slate-200 text-[11px] sm:text-xs">Time Remaining</div>
+            <div id="sectionTimerDisplay" class="font-mono font-bold text-sm sm:text-base tracking-wider">00:60:00</div>
           </div>
-          <button id="flagBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-amber-50 hover:border-amber-300 transition">
-            ⚑ Tandai Ragu-Ragu
-          </button>
         </div>
 
-        <div id="qInstBox" class="hidden text-xs sm:text-sm font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 jp-ruby"></div>
+        <button id="finishEarlyBtn" type="button" class="kaigo-finish-btn px-3 sm:px-4 py-1.5 rounded text-xs sm:text-sm font-bold shadow-xs shrink-0 transition">
+          Finish Test
+        </button>
+      </header>
 
-        <div id="qImageWrap" class="hidden rounded-xl border border-slate-200 bg-white p-3 flex justify-center">
-          <img id="qImageEl" src="" alt="Ilustrasi Soal Kaigo" onerror="if(!this.dataset.triedAlt && this.src){this.dataset.triedAlt='1'; if(this.src.includes('images/kaigo/')) this.src=this.src.replace('images/kaigo/','images/Kaigo/'); else if(this.src.includes('images/Kaigo/')) this.src=this.src.replace('images/Kaigo/','images/kaigo/');}" class="max-h-72 object-contain rounded-lg cursor-zoom-in" />
-        </div>
-
-        <div id="qPromptBox" class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed jp-ruby"></div>
-
-        <div id="qOptionsList" class="space-y-2.5 pt-1"></div>
-
-        <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
-          <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 disabled:opacity-40 transition">
-            ← Sebelumnya
-          </button>
-          <span id="qProgressMini" class="text-xs font-bold text-slate-500">1 / 45</span>
-          <button id="nextBtn" type="button" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold transition">
-            Selanjutnya →
-          </button>
-        </div>
+      <!-- TOP BAR 2: Teal Sub-header -->
+      <div class="kaigo-teal text-white px-3 sm:px-5 py-1 text-[11px] sm:text-xs font-medium flex items-center justify-between gap-2">
+        <span class="truncate">Test: SSW Kaigo (<span id="topPaketLabel">介護技能評価試験</span>)</span>
+        <span class="truncate">Candidate: <strong id="topCandidateName">USER</strong></span>
       </div>
 
-      <!-- Right: Navigator Panel -->
-      <aside class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4 lg:sticky lg:top-20">
-        <div class="flex items-center justify-between">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Navigasi Soal</h3>
-          <span id="answeredCountBadge" class="text-xs font-bold text-teal-700">0/0 terjawab</span>
-        </div>
-        <div id="navigatorGrid" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
-        <div class="pt-3 border-t border-slate-100 grid grid-cols-3 gap-1.5 text-[10px] font-semibold text-slate-600">
-          <div class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-teal-600 inline-block"></span> Terjawab</div>
-          <div class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu</div>
-          <div class="flex items-center gap-1"><span class="w-3 h-3 rounded border border-slate-300 bg-white inline-block"></span> Kosong</div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- RESULT SCREEN -->
-    <section id="resultScreen" class="hidden max-w-4xl mx-auto space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-6">
-        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-5">
-          <div>
-            <p id="resCandidateLabel" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Peserta: -</p>
-            <h2 id="resPaketTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Hasil Simulasi SSW Kaigo</h2>
-            <p id="resCloudStatus" class="text-[11px] font-semibold text-slate-500 mt-1"></p>
-          </div>
-          <div id="resPassBadge" class="px-4 py-2 rounded-xl text-sm font-extrabold border">-</div>
-        </div>
-
-        <!-- Score Summary -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-center">
-            <span class="block text-xs font-bold text-slate-500">Skor Persentase</span>
-            <span id="resPercentScore" class="text-3xl font-extrabold text-slate-900 mt-1 block">0%</span>
-          </div>
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-center">
-            <span class="block text-xs font-bold text-slate-500">Jawaban Benar</span>
-            <span id="resRawScore" class="text-3xl font-extrabold text-teal-700 mt-1 block">0 / 0</span>
-          </div>
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-center">
-            <span class="block text-xs font-bold text-slate-500">Standar Lulus MHLW</span>
-            <span id="resPassingTarget" class="text-3xl font-extrabold text-slate-700 mt-1 block">≥ 60%</span>
-          </div>
-        </div>
-
-        <!-- Section Breakdown -->
-        <div class="space-y-3">
-          <h3 class="text-sm font-extrabold text-slate-800">Rincian Penguasaan per Bagian</h3>
-          <div id="resSectionBars" class="space-y-3"></div>
-        </div>
-
-        <!-- Actions -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
-          <div class="flex flex-wrap items-center gap-2">
-            <a href="index.html" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
-              ← Kembali ke Web Utama
-            </a>
-            <button id="retryBtn" type="button" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">
-              Ulangi / Pilih Paket Lain
-            </button>
-          </div>
-          <button id="adminReviewBtn" type="button" class="hidden px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition">
-            Buka Pembahasan & Kunci Jawaban (Mode Admin)
-          </button>
-        </div>
+      <!-- Timer Milestone Notification Banner -->
+      <div id="timerToastBanner" class="hidden bg-amber-100 border-b-2 border-amber-500 text-amber-950 px-4 py-2 text-xs sm:text-sm font-bold flex items-center justify-between gap-3 shadow-sm">
+        <span id="timerToastText">⏰ Perhatian: Sisa waktu ujian tinggal 15 menit lagi!</span>
+        <button type="button" onclick="document.getElementById('timerToastBanner').classList.add('hidden')" class="px-2 py-0.5 rounded bg-amber-200 hover:bg-amber-300 text-xs font-bold">Tutup</button>
       </div>
 
-      <!-- Admin Review Panel -->
-      <div id="resAdminReviewWrap" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <h3 class="text-base font-extrabold text-slate-900">Pembahasan & Kunci Jawaban (Mode Admin)</h3>
-          <span id="resAdminWrongCount" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Salah: 0</span>
+      <!-- Mobile Section Indicator Bar -->
+      <div id="mobileSectionBar" class="sm:hidden grid bg-[#F1F5F9] border-b border-slate-300 text-[10px] font-semibold text-slate-600 text-center"></div>
+    </div>
+
+    <!-- MAIN CBT BODY -->
+    <div class="flex-1 min-h-0 flex bg-white overflow-hidden">
+      <!-- Far-Left Vertical Section Progress Rail (Desktop/Tablet) -->
+      <aside id="desktopSectionRail" class="hidden sm:flex flex-col w-14 bg-white border-r border-slate-300 py-2 px-1.5 items-stretch justify-between gap-2 text-[10px] text-slate-700 shrink-0 h-full overflow-hidden"></aside>
+
+      <!-- Left Question Numbers Column (2-Column Grid) -->
+      <aside id="questionNumCol" class="w-20 sm:w-24 bg-white border-r border-slate-200 p-1.5 grid grid-cols-2 gap-1 content-start overflow-y-auto shrink-0"></aside>
+
+      <!-- Main Question Content Canvas -->
+      <main class="flex-1 min-h-0 bg-white p-3 sm:p-5 overflow-y-auto flex flex-col justify-between">
+        <div id="questionContentWrap" class="max-w-3xl w-full mx-auto space-y-3">
+          <div class="space-y-1.5">
+            <p id="qSectionLabel" class="text-[11px] font-bold uppercase tracking-wider text-teal-700"></p>
+            <p id="qInstBox" class="hidden text-sm sm:text-base font-medium text-slate-800 jp-ruby"></p>
+          </div>
+
+          <!-- Illustration Box (When Question Has Illustration) -->
+          <div id="qImageWrap" class="hidden flex justify-center py-1">
+            <img id="qImageEl" src="" alt="Ilustrasi Soal Kaigo" onerror="if(!this.dataset.triedAlt && this.src){this.dataset.triedAlt='1'; if(this.src.includes('images/kaigo/')) this.src=this.src.replace('images/kaigo/','images/Kaigo/'); else if(this.src.includes('images/Kaigo/')) this.src=this.src.replace('images/Kaigo/','images/kaigo/');}" class="max-h-56 sm:max-h-72 w-auto max-w-full rounded border border-slate-200 object-contain cursor-zoom-in" />
+          </div>
+
+          <!-- Main Question Prompt -->
+          <div id="qPromptBox" class="jp-ruby text-base sm:text-lg font-medium text-slate-900 leading-loose py-1"></div>
+
+          <!-- 4 Rectangular Bordered Options -->
+          <div id="qOptionsList" class="space-y-2 pt-0.5 max-w-2xl"></div>
         </div>
-        <div id="resReviewList" class="space-y-3"></div>
+      </main>
+    </div>
+
+    <!-- BOTTOM FOOTER BAR -->
+    <footer class="shrink-0 z-30 kaigo-black text-white px-3 sm:px-5 py-2 flex items-center justify-between gap-2 border-t-4 border-[#0f766e]">
+      <div class="flex items-center gap-2">
+        <button id="settingsBtn" type="button" title="Pengaturan Tampilan Teks" class="p-1.5 rounded hover:bg-slate-800 text-white transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"></path></svg>
+        </button>
+        <button id="gridOverviewBtn" type="button" title="Ringkasan Nomor Soal" class="p-1.5 rounded hover:bg-slate-800 text-white transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+        </button>
       </div>
-    </section>
-  </main>
+
+      <div class="flex items-center gap-2">
+        <button id="flagBtn" type="button" title="Tandai Soal (Flag)" class="px-2.5 py-1.5 rounded text-xs font-bold kaigo-teal hover:bg-[#115e59] text-white transition flex items-center gap-1">
+          <span>⚑</span>
+          <span class="hidden sm:inline" id="flagBtnText">Flag</span>
+        </button>
+        <button id="prevBtn" type="button" class="px-3.5 py-1.5 rounded text-xs sm:text-sm font-bold kaigo-teal hover:bg-[#115e59] text-white disabled:opacity-40 transition">
+          &lt; Back
+        </button>
+        <button id="nextBtn" type="button" class="px-3.5 py-1.5 rounded text-xs sm:text-sm font-bold kaigo-teal hover:bg-[#115e59] text-white disabled:opacity-40 transition">
+          Next &gt;
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- RESULT & OFFICIAL KAIGO SCORE REPORT SCREEN (JFT-Style with Teal Theme) -->
+  <div id="resultScreen" class="hidden fixed inset-0 z-40 overflow-y-auto bg-[#0f1f1e] py-6 px-3 sm:px-6">
+    <div class="max-w-4xl mx-auto space-y-5">
+      <div class="bg-white rounded-xl shadow-2xl overflow-hidden border-2 border-[#0f766e]">
+        <div class="kaigo-black text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold text-sm sm:text-base">SSW Kaigo Official Score Report (Simulasi)</span>
+          <div class="text-right">
+            <span id="resCandidateLabel" class="text-xs text-slate-300 block">Candidate: USER</span>
+            <p id="resCloudStatus" class="text-[11px] font-semibold text-teal-300"></p>
+          </div>
+        </div>
+        <div class="kaigo-teal text-white px-5 py-1.5 text-xs font-medium flex flex-wrap items-center justify-between gap-2">
+          <span id="resPaketTitle">Test: SSW Kaigo (介護技能評価試験)</span>
+          <span id="resPassBadge" class="font-bold"></span>
+        </div>
+
+        <div class="p-4 sm:p-8 space-y-6">
+          <!-- Official Outer Frame -->
+          <div class="border-2 border-slate-400 bg-white p-5 sm:p-8 space-y-7">
+            <!-- Top Row: Score & Assessment vs Range & Passing Score -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+              <div class="grid grid-cols-[auto_1fr] gap-x-8 gap-y-4 items-center">
+                <div>
+                  <p class="text-sm font-bold text-slate-900 jp">総合得点率：</p>
+                  <p class="text-xs text-slate-600">Total Score</p>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <span id="resPercentScore" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0%</span>
+                  <span id="resRawScore" class="text-xs sm:text-sm font-bold text-teal-700">(0 / 0)</span>
+                </div>
+
+                <div>
+                  <p class="text-sm font-bold text-slate-900 jp">判定結果：</p>
+                  <p class="text-xs text-slate-600">Assessment Results</p>
+                </div>
+                <div id="resAssessmentLevel" class="text-xl sm:text-2xl font-extrabold text-slate-900">-</div>
+              </div>
+
+              <div class="text-xs text-slate-700 space-y-2 md:pl-6">
+                <div>
+                  <p class="jp font-medium text-slate-800">得点範囲: 0% - 100%</p>
+                  <p class="text-slate-600">Range of Scores</p>
+                </div>
+                <div>
+                  <p id="resPassingTarget" class="jp font-medium text-slate-800">合格基準点: ≥ 60%</p>
+                  <p class="text-slate-600">Passing Criteria (MHLW)</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Official Gradient Score Scale (0% to 100%) -->
+            <div class="pt-6 pb-8 px-2">
+              <div class="relative h-5 kaigo-score-gradient border border-slate-300">
+                <div class="absolute left-0 top-0 bottom-0 w-1 bg-slate-900"></div>
+                <div class="absolute left-0 top-6 -translate-x-1/2 text-xs font-semibold text-slate-800">0%</div>
+
+                <!-- Dynamic Passing Tick (60% or 73%) -->
+                <div id="resPassTick" class="absolute top-0 bottom-0 w-1 bg-slate-900" style="left: 60%"></div>
+                <div id="resPassTickLabel" class="absolute top-6 -translate-x-1/2 text-center leading-tight" style="left: 60%">
+                  <div id="resPassTickPct" class="text-xs font-semibold text-slate-800">60%</div>
+                  <div class="text-xs font-extrabold text-slate-900 whitespace-nowrap">合格 (Lulus)</div>
+                </div>
+
+                <div class="absolute right-0 top-0 bottom-0 w-1 bg-slate-900"></div>
+                <div class="absolute right-0 top-6 translate-x-1/2 text-xs font-semibold text-slate-800">100%</div>
+
+                <!-- Dynamic Candidate Score Pin -->
+                <div id="resScorePin" class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center transition-all duration-500" style="left: 60%">
+                  <span id="resScorePinLabel" class="absolute -top-6 text-xs font-bold text-slate-900 bg-white/90 px-1 rounded">60%</span>
+                  <span class="w-5 h-5 rounded-full bg-white border-2 border-slate-200 shadow-md flex items-center justify-center">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section Percentage Breakdown -->
+            <div class="space-y-4 pt-2">
+              <div>
+                <p class="text-sm font-bold text-slate-900 jp">科目毎の正答率：</p>
+                <p class="text-xs text-slate-600">Percentage of Correct Answers for Each Section</p>
+              </div>
+              <div id="resSectionBars" class="space-y-5 pt-2"></div>
+            </div>
+          </div>
+
+          <!-- Action Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              <a href="index.html" class="px-4 py-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">← Web Utama</a>
+              <button id="retryBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold kaigo-teal text-white hover:bg-[#115e59] transition">Kembali ke Awal</button>
+            </div>
+            <button id="adminReviewBtn" type="button" class="hidden px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">🔓 Buka Pembahasan (Admin)</button>
+          </div>
+
+          <!-- Hidden Review Panel (Unlocked Only by Admin) -->
+          <div id="resAdminReviewWrap" class="hidden space-y-3 pt-2 border-t border-slate-200">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-slate-900">Pembahasan &amp; Kunci Jawaban (Mode Admin)</h2>
+              <span id="resAdminWrongCount" class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded"></span>
+            </div>
+            <div id="resReviewList" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-PAGE MODALS (Confirm Finish, Settings, Grid Overview) -->
+  <div id="cbtModalOverlay" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-[#0f766e]">
+      <div class="kaigo-black text-white px-4 py-2.5 flex items-center justify-between">
+        <span id="cbtModalTitle" class="text-sm font-bold">Konfirmasi</span>
+        <button id="cbtModalCloseX" type="button" class="text-xs text-slate-300 hover:text-white">✕</button>
+      </div>
+      <div id="cbtModalBody" class="p-5 text-sm text-slate-700 space-y-3"></div>
+      <div id="cbtModalFooter" class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button id="cbtModalCancel" type="button" class="px-4 py-1.5 rounded text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300">Batal</button>
+        <button id="cbtModalOk" type="button" class="px-4 py-1.5 rounded text-xs font-bold kaigo-teal text-white hover:bg-[#115e59]">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Image Zoom Modal -->
   <div id="imgZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
@@ -282,6 +419,7 @@
     let secSecondsLeft = 0;
     let secTimerId = null;
     let examStartTime = 0;
+    let fontSizeClass = 'text-base sm:text-lg';
 
     function isLoggedAdmin() {
       try {
@@ -300,12 +438,33 @@
 
     function formatHMS(sec) {
       const s = Math.max(0, Math.floor(sec));
-      const m = Math.floor(s / 60);
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
       const r = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function openCbtModal(title, bodyHtml, showCancel, onOk, hideFooterOk) {
+      document.getElementById('cbtModalTitle').textContent = title;
+      document.getElementById('cbtModalBody').innerHTML = bodyHtml;
+      document.getElementById('cbtModalCancel').classList.toggle('hidden', !showCancel);
+      const okBtn = document.getElementById('cbtModalOk');
+      okBtn.classList.toggle('hidden', Boolean(hideFooterOk));
+      document.getElementById('cbtModalOverlay').classList.remove('hidden');
+      const close = () => document.getElementById('cbtModalOverlay').classList.add('hidden');
+      document.getElementById('cbtModalCancel').onclick = close;
+      document.getElementById('cbtModalCloseX').onclick = close;
+      okBtn.onclick = () => {
+        if (onOk) {
+          const res = onOk();
+          if (res === false) return;
+        }
+        close();
+      };
     }
 
     const FALLBACK_KAIGO_DATA = {"ssw_kaigo_paket1_id.json": {"package_id": "ssw_kaigo_paket1_id", "title": "Paket 1 ID — Tes Keterampilan Kaigo (介護技能評価試験)", "subtitle": "Simulasi Ujian SSW Kaigo Bidang Keterampilan (Bahasa Indonesia)", "language": "id", "total_duration_sec": 3600, "passing_percent": 60, "passing_min_correct": 27, "total_questions": 45, "sections": [{"id": "dasar_kaigo", "name": "Dasar-Dasar Perawatan Lansia (介護の基本)", "questions": [{"id": "id_q1", "prompt": "Apa tujuan utama dari konsep <strong>Dukungan Kemandirian (Jiritsu Shien / 自立支援)</strong> dalam perawatan lansia di Jepang?", "options": ["Melakukan seluruh aktivitas lansia agar mereka tidak perlu bergerak sama sekali", "Mendukung lansia agar dapat memanfaatkan kemampuan yang masih dimilikinya untuk menjalani hidup sesuai keinginannya", "Mempercepat pekerjaan staf perawatan dengan membatasi pilihan lansia", "Memaksa lansia melakukan aktivitas berat tanpa bantuan alat"], "ans": 1, "note": "Jiritsu shien berfokus pada menjaga martabat (songen) dan memaksimalkan kemampuan yang tersisa pada pengguna layanan (riyōsha), bukan menggantikan seluruh aktivitasnya."}, {"id": "id_q2", "prompt": "Dalam konsep <strong>ICF (International Classification of Functioning, Disability and Health)</strong> oleh WHO, komponen yang termasuk dalam 'Faktor Lingkungan' adalah...", "options": ["Usia dan jenis kelamin pengguna layanan", "Fungsi jantung dan kekuatan otot lansia", "Pemasangan pegangan tangan (tesuri) di koridor dan sikap staf perawatan", "Riwayat penyakit kronis seperti diabetes"], "ans": 2, "note": "Faktor lingkungan mencakup lingkungan fisik (pegangan tangan, jalur landai), sistem sosial, serta sikap orang di sekitar. Usia dan riwayat penyakit termasuk faktor pribadi/kondisi kesehatan."}, {"id": "id_q3", "prompt": "Seorang staf perawatan menemukan catatan kejadian hampir celaka saat lantai kamar mandi licin, namun lansia tidak sampai terjatuh. Laporan internal yang wajib dibuat untuk mencegah kecelakaan serupa disebut...", "options": ["Jiko Hōkokusho (Laporan Kecelakaan Fatal)", "Hiyari Hatto Hōkokusho (Laporan Kejadian Hampir Celaka)", "Shindan-sho (Surat Keterangan Dokter)", "Kaigo Hoken-shō (Kartu Asuransi Perawatan)"], "ans": 1, "note": "Hiyari Hatto berasal dari rasa kaget/nyaris celaka (hiyari / hatto). Mencatat dan menganalisis Hiyari Hatto sangat penting untuk mencegah kecelakaan nyata."}, {"id": "id_q4", "prompt": "Tindakan mana yang merupakan pelanggaran terhadap <strong>perlindungan privasi dan martabat (Songen no Hoji)</strong> pengguna layanan?", "options": ["Mengetuk pintu sebelum masuk ke kamar lansia dan menunggu jawaban", "Menutup tirai atau pintu saat membantu lansia mengganti pakaian", "Membicarakan kondisi buang air besar lansia dengan suara keras di ruang makan umum", "Memanggil lansia dengan nama keluarga diikuti '-san' sesuai kesepakatan"], "ans": 2, "note": "Membicarakan informasi sensitif atau kondisi tubuh lansia di tempat umum melanggar privasi dan merendahkan martabat pengguna layanan."}, {"id": "id_q5", "prompt": "Kapan waktu yang paling tepat bagi staf perawatan untuk mencuci tangan atau melakukan disinfeksi alkohol guna mencegah infeksi silang?", "options": ["Hanya saat awal masuk shift dan sebelum pulang kerja", "Setiap sebelum dan sesudah melakukan kontak langsung atau perawatan terhadap satu pengguna layanan", "Cukup sehari sekali setelah makan siang", "Hanya jika tangan terlihat kotor secara kasat mata"], "ans": 1, "note": "Prinsip dasar pencegahan infeksi (1 perawatan = 1 kali cuci tangan/disinfeksi) mewajibkan kebersihan tangan sebelum dan sesudah merawat setiap individu."}, {"id": "id_q6", "prompt": "Penyakit menular yang sering menyebabkan wabah muntah dan diare hebat di panti lansia pada musim dingin dan tidak mempan hanya dengan disinfektan alkohol biasa adalah...", "options": ["Norovirus", "Diabetes Melitus", "Osteoporosis", "Katarak"], "ans": 0, "note": "Norovirus sangat menular melalui muntahan/feses. Disinfektan alkohol kurang efektif untuk Norovirus, sehingga harus menggunakan natrium hipoklorit (larutan pemutih) dan mencuci tangan dengan sabun serta air mengalir."}, {"id": "id_q7", "prompt": "Dalam tim multidisiplin di fasilitas perawatan lansia Jepang, siapa yang bertugas menyusun rencana perawatan jangka panjang (<em>Care Plan</em>) berdasarkan hasil asesmen kondisi lansia?", "options": ["Ahli Gizi (Eiyōshi)", "Care Manager (Kaigo Shien Senmon-in)", "Petugas Kebersihan Fasilitas", "Apoteker (Yakuzaishi)"], "ans": 1, "note": "Care Manager (Kaigo Shien Senmon-in) bertanggung jawab melakukan asesmen dan menyusun Care Plan bersama pengguna layanan dan keluarganya."}, {"id": "id_q8", "prompt": "Manakah prinsip <strong>kewajiban menjaga kerahasiaan (Shuhi Gimu)</strong> yang benar bagi pekerja kaigo?", "options": ["Boleh mengunggah foto kegiatan lansia ke media sosial pribadi selama wajahnya tersenyum", "Kewajiban menjaga rahasia hanya berlaku selama jam kerja di dalam panti", "Dilarang membocorkan informasi pribadi pengguna layanan kepada pihak luar, termasuk setelah berhenti bekerja", "Boleh menceritakan riwayat penyakit lansia kepada teman di luar fasilitas sebagai bahan diskusi santai"], "ans": 2, "note": "Kewajiban menjaga kerahasiaan (Shuhi Gimu) berlaku terus-menerus, bahkan setelah staf tidak lagi bekerja di fasilitas tersebut."}, {"id": "id_q9", "prompt": "Apa yang dimaksud dengan <strong>Physical Restraint (Shintai Kōsoku / 身体拘束)</strong> yang pada prinsipnya dilarang keras di fasilitas kaigo Jepang?", "options": ["Mengikat tubuh lansia ke kursi roda atau menaikkan seluruh pagar tempat tidur agar lansia tidak bisa keluar tanpa alasan darurat yang sah", "Memasang pegangan tangan di dinding kamar mandi untuk keselamatan", "Memberikan kursi roda dengan ukuran yang sesuai postur lansia", "Mendampingi lansia berjalan di taman menggunakan sabuk bantu"], "ans": 0, "note": "Shintai Kōsoku (pengekangan fisik) dilarang keras kecuali memenuhi 3 syarat ketat darurat (keterdesakan, tidak ada alternatif, dan sementara) dengan persetujuan dan pencatatan resmi."}, {"id": "id_q10", "prompt": "Untuk mencegah cedera punggung bawah (<em>Yōtsū / 腰痛</em>) pada pekerja kaigo saat bekerja, langkah pencegahan mana yang paling tepat?", "options": ["Selalu membungkukkan punggung dengan lutut lurus saat mengangkat barang berat", "Menggunakan alat bantu transfer (<em>sliding board/lift</em>) dan menerapkan prinsip <em>body mechanics</em>", "Menahan napas dan memutar pinggang secara cepat saat memindahkan lansia", "Menghindari pemanasan atau peregangan sebelum mulai shift"], "ans": 1, "note": "Penggunaan alat bantu (fukushi yōgu) dan penerapan body mechanics menjaga tulang belakang tetap netral dan mengurangi beban pada pinggang."}]}, {"id": "mekanisme", "name": "Mekanisme Pikiran & Tubuh (こころとからだのしくみ)", "questions": [{"id": "id_q11", "prompt": "Perubahan fisiologis normal akibat penuaan (<em>Rōka</em>) pada lansia antara lain adalah...", "options": ["Kapasitas kandung kemih meningkat sehingga jarang buang air kecil", "Produksi air liur dan kemampuan menelan menurun sehingga risiko tersedak (<em>goen</em>) meningkat", "Sensitivitas rasa haus meningkat tajam sehingga lansia selalu minum cukup", "Kepadatan tulang bertambah kuat secara alami"], "ans": 1, "note": "Seiring penuaan, otot menelan melemah dan air liur berkurang sehingga risiko aspirasi/tersedak (goen) meningkat. Rasa haus justru menurun sehingga lansia rentan dehidrasi."}, {"id": "id_q12", "prompt": "Jenis demensia (<em>Ninchishō</em>) yang paling sering ditemukan dan ditandai dengan penyusutan otak serta gangguan daya ingat baru secara bertahap adalah...", "options": ["Demensia Alzheimer (Arutsuhaimā-gata Ninchishō)", "Demensia Vaskular akibat cedera olahraga", "Radang sendi lutut (Osteoartritis)", "Infeksi saluran kemih akut"], "ans": 0, "note": "Demensia Alzheimer adalah jenis demensia yang paling umum, berkembang perlahan dengan gejala awal lupa kejadian yang baru saja terjadi."}, {"id": "id_q13", "prompt": "Gejala perilaku dan psikologis pada demensia (BPSD), seperti mondar-mandir (<em>haikai</em>) atau curiga barangnya dicuri (<em>monotorare mōsō</em>), umumnya dipicu oleh...", "options": ["Keinginan lansia untuk menyusahkan staf perawatan", "Kecemasan, kebingungan terhadap lingkungan, atau kebutuhan fisik yang belum terpenuhi", "Terlalu banyak tidur di malam hari", "Kelebihan asupan vitamin dari makanan"], "ans": 1, "note": "BPSD muncul akibat interaksi antara penurunan fungsi kognitif, faktor fisik (nyeri, sembelit, haus), lingkungan yang tidak nyaman, serta respons psikologis cemas."}, {"id": "id_q14", "prompt": "Mengapa lansia lebih mudah mengalami <strong>dehidrasi (Dassui)</strong> dibandingkan orang dewasa muda?", "options": ["Karena kadar air dalam tubuh lansia lebih tinggi daripada anak-anak", "Karena kepekaan terhadap rasa haus menurun dan cadangan cairan di otot berkurang", "Karena lansia tidak pernah berkeringat sama sekali", "Karena ginjal lansia memproduksi cairan baru secara otomatis"], "ans": 1, "note": "Pada lansia, massa otot (penyimpan cairan) berkurang dan pusat rasa haus di otak kurang sensitif, sehingga dehidrasi sering terjadi tanpa disadari."}, {"id": "id_q15", "prompt": "Apa yang dimaksud dengan <strong>Disfagia (Enge Shōgai / 嚥下障害)</strong> pada lansia?", "options": ["Kesulitan tidur nyenyak di malam hari", "Kesulitan mengunyah atau menelan makanan/cairan dengan aman ke lambung", "Ketidakmampuan melihat tulisan kecil dari jarak dekat", "Nyeri pada persendian jari tangan saat bangun pagi"], "ans": 1, "note": "Enge shōgai adalah gangguan proses menelan yang dapat menyebabkan makanan atau cairan masuk ke saluran napas (goen / aspirasi)."}, {"id": "id_q16", "prompt": "Bagaimana karakteristik tidur yang sering dialami lansia secara alami?", "options": ["Tidur jauh lebih dalam dan tidak pernah terbangun hingga pagi", "Tidur menjadi lebih dangkal, mudah terbangun di malam hari, dan waktu tidur total cenderung lebih pendek", "Lansia membutuhkan waktu tidur minimal 14 jam setiap malam", "Lansia tidak memerlukan paparan cahaya matahari pagi untuk mengatur ritme tidur"], "ans": 1, "note": "Tidur lansia cenderung lebih dangkal (tidur non-REM dalam berkurang) dan mudah terbangun, misalnya karena ingin buang air kecil."}]}, {"id": "komunikasi", "name": "Teknik Komunikasi (コミュニケーション技術)", "questions": [{"id": "id_q17", "prompt": "Saat berkomunikasi dengan pengguna layanan yang menggunakan kursi roda, posisi tubuh staf perawatan yang paling tepat adalah...", "options": ["Berdiri tegak di belakang kursi roda sambil berbicara keras", "Menyamakan tinggi pandangan mata (berjongkok atau duduk) di depan sisi yang mudah dilihat lansia", "Berjalan menjauh sambil memberi instruksi dari pintu", "Menepuk bahu dari belakang secara tiba-tiba agar lansia menoleh"], "ans": 1, "note": "Menyamakan tinggi pandangan mata (eye level) memberikan rasa aman, setara, dan memudahkan lansia membaca ekspresi wajah serta gerak bibir staf."}, {"id": "id_q18", "prompt": "Teknik mendengarkan aktif (<strong>Keichō / 傾聴</strong>) yang benar saat lansia menceritakan kekhawatirannya adalah...", "options": ["Langsung memotong pembicaraan dan mengatakan bahwa kekhawatirannya tidak masuk akal", "Mengangguk, menjaga kontak mata yang nyaman, dan menerima perasaannya dengan empati tanpa menghakimi", "Menatap layar ponsel sambil sesekali menjawab 'iya'", "Mengalihkan topik pembicaraan secepat mungkin ke jadwal mandi"], "ans": 1, "note": "Keichō berarti mendengarkan dengan penuh perhatian dan menerima perasaan pengguna layanan (juyō & kyōkan) sehingga mereka merasa dihargai."}, {"id": "id_q19", "prompt": "Bagaimana cara berkomunikasi yang efektif dengan lansia yang mengalami gangguan pendengaran (<em>Nanchō</em>)?", "options": ["Berteriak sekeras mungkin tepat di samping telinga yang sakit", "Berbicara dari arah depan dengan artikulasi jelas, tempo sedikit lebih lambat, nada rendah, dan di tempat yang tenang", "Berbicara sangat cepat agar kalimat cepat selesai", "Menutup mulut dengan masker tebal tanpa menggunakan gestur sama sekali"], "ans": 1, "note": "Lansia umumnya mengalami penurunan pendengaran pada frekuensi tinggi (presbikusis). Suara bernada lebih rendah, jelas, tenang, dan dari arah depan lebih mudah dipahami."}, {"id": "id_q20", "prompt": "Dalam pencatatan laporan kerja kaigo (<em>Kaigo Kiroku</em>), penulisan yang paling profesional dan objektif adalah...", "options": ["'Tuan Sato hari ini sepertinya sangat malas dan marah-marah tidak jelas'", "'Pukul 12.15 Tuan Sato menghabiskan 50% nasi dan 100% lauk, suhu tubuh 36,6°C, tidak ada keluhan nyeri'", "'Sepertinya Tuan Sato sakit perut karena makan terlalu banyak kemarin'", "'Semuanya aman terkendali seperti biasa'"], "ans": 1, "note": "Catatan kaigo harus memisahkan fakta objektif (angka, waktu, observasi langsung) dari opini pribadi agar akurat bagi tim multidisiplin."}]}, {"id": "dukungan_hidup", "name": "Teknik Dukungan Kehidupan (生活支援技術)", "questions": [{"id": "id_q21", "image": "images/kaigo/kaigo_body_mechanics.jpg", "prompt": "Perhatikan ilustrasi di atas. Prinsip <strong>Body Mechanics</strong> yang diterapkan perawat saat membantu lansia berdiri adalah...", "options": ["Menjaga punggung tetap lurus, menekuk lutut untuk merendahkan pusat gravitasi, melebarkan tumpuan kaki, dan mendekatkan tubuh ke lansia", "Merapatkan kedua kaki, meluruskan lutut, dan menarik lengan lansia dengan kekuatan punggung", "Menjauhkan jarak tubuh perawat dari kursi agar ruang gerak lebih bebas", "Memutar pinggang secara mendadak sambil menahan beban dengan ujung jari"], "ans": 0, "note": "Sesuai gambar, dasar tumpuan yang lebar, lutut ditekuk (merendahkan pusat gravitasi), punggung netral, dan mendekatkan dua pusat gravitasi melindungi pinggang staf dan memberi rasa aman pada lansia."}, {"id": "id_q22", "prompt": "Sebelum memindahkan pengguna layanan dari tempat tidur ke kursi roda (<em>Ijō</em>), hal pertama yang wajib dipastikan pada kursi roda adalah...", "options": ["Menurunkan pijakan kaki (<em>footrest</em>) ke bawah terlebih dahulu agar lansia menginjaknya", "Mengunci rem kedua roda kursi roda dan melipat/menggeser pijakan kaki ke samping", "Melepaskan bantal duduk kursi roda", "Memposisikan kursi roda sejauh 2 meter dari tempat tidur"], "ans": 1, "note": "Rem kursi roda wajib dikunci penuh sebelum transfer dan footrest dilipat/dibuka agar lansia tidak tersandung atau kursi roda tergelincir."}, {"id": "id_q23", "image": "images/kaigo/kaigo_cane_walking.jpg", "prompt": "Perhatikan ilustrasi di atas. Ketika mendampingi lansia dengan kelemahan pada sisi tubuh sebelah kanan (<em>hemiplegia kanan</em>) berjalan menggunakan tongkat, di posisi manakah staf perawatan sebaiknya berdiri?", "options": ["Di sisi yang sehat (kiri) agak ke depan", "Di sisi yang lemah/lumpuh (kanan) agak ke belakang", "Tepat di depan lansia berjalan mundur", "Jauh di belakang dengan jarak 3 meter"], "ans": 1, "note": "Staf berdiri di sisi yang lemah (kanan) agak ke belakang agar segera dapat menopang jika lansia kehilangan keseimbangan ke arah sisi yang lemah, tanpa menghalangi pandangan ke depan."}, {"id": "id_q24", "prompt": "Untuk lansia dengan kelemahan pada kaki kanan yang menggunakan tongkat di tangan kiri, urutan yang aman saat <strong>menaiki tangga</strong> adalah...", "options": ["Kaki yang sakit → Tongkat → Kaki yang sehat", "Tongkat → Kaki yang sehat → Kaki yang sakit", "Tongkat → Kaki yang sakit → Kaki yang sehat", "Kaki yang sehat → Kaki yang sakit → Tongkat"], "ans": 1, "note": "Rumus naik tangga dengan tongkat: Tongkat → Kaki Sehat → Kaki Sakit (Tsue → Ken → Kan). Kaki sehat naik terlebih dahulu untuk menopang beban tubuh."}, {"id": "id_q25", "prompt": "Sebaliknya, urutan yang aman saat lansia bertongkat tersebut <strong>menuruni tangga</strong> adalah...", "options": ["Tongkat → Kaki yang sehat → Kaki yang sakit", "Tongkat → Kaki yang sakit → Kaki yang sehat", "Kaki yang sehat → Tongkat → Kaki yang sakit", "Kaki yang sakit → Kaki yang sehat → Tongkat"], "ans": 1, "note": "Rumus turun tangga: Tongkat → Kaki Sakit → Kaki Sehat (Tsue → Kan → Ken), sehingga kaki sehat tetap berada di anak tangga atas untuk menahan berat badan saat kaki sakit turun."}, {"id": "id_q26", "image": "images/kaigo/kaigo_meal_posture.jpg", "prompt": "Perhatikan ilustrasi posisi makan di atas. Mengapa dagu lansia sebaiknya sedikit menunduk dan telapak kaki menapak rata di lantai saat makan?", "options": ["Agar lansia bisa makan lebih cepat dalam waktu 5 menit", "Untuk menjaga stabilitas tubuh dan menutup jalur napas secara optimal sehingga mencegah tersedak (<em>goen</em>)", "Agar makanan langsung turun tanpa perlu dikunyah", "Supaya staf dapat menyuapi dari posisi berdiri di belakang"], "ans": 1, "note": "Posisi duduk tegak 90°, kaki menapak, dan dagu sedikit menunduk (chin tuck) mempermudah refleks menelan dan mencegah makanan masuk ke trakea."}, {"id": "id_q27", "prompt": "Jika lansia mengalami kelumpuhan pada sisi kanan wajah dan tubuh (hemiplegia kanan), ke arah sisi manakah makanan sebaiknya dimasukkan saat membantu menyuapi?", "options": ["Ke sisi kanan (sisi yang lumpuh)", "Ke sisi kiri (sisi yang sehat)", "Langsung ke bagian belakang tenggorokan tanpa dikunyah", "Ke bawah lidah dengan posisi kepala mendongak ke atas"], "ans": 1, "note": "Makanan dimasukkan dari sisi yang sehat (kiri) agar dapat dikunyah dan dirasakan dengan baik serta tidak tertinggal di kantong pipi sisi yang lumpuh."}, {"id": "id_q28", "prompt": "Setelah selesai makan, mengapa lansia sebaiknya tetap dipertahankan dalam posisi duduk selama sekitar 30 menit sebelum berbaring?", "options": ["Agar mencegah refluks (naiknya kembali makanan/asam lambung) dan aspirasi", "Agar staf sempat membersihkan meja makan saja", "Karena lansia dilarang tidur di siang hari", "Untuk meningkatkan tekanan darah secara drastis"], "ans": 0, "note": "Tetap duduk minimal 30 menit pascamakan membantu makanan turun ke lambung dengan gravitasi serta mencegah refluks dan tersedak."}, {"id": "id_q29", "prompt": "Bagaimana urutan yang benar dalam merawat dan membersihkan gigi palsu (<em>Ireba</em>) milik pengguna layanan?", "options": ["Menyikat gigi palsu di mulut terlebih dahulu, lalu melepasnya dan merendam dalam air panas mendidih", "Melepas gigi palsu terlebih dahulu (bagian bawah/atas sesuai kemampuan), membersihkannya di atas baskom berisi air, lalu merendamnya dalam air dingin/pembersih khusus", "Menggunakan pasta gigi pemutih abrasif dan air mendidih agar steril", "Membiarkan gigi palsu terpasang terus selama 24 jam termasuk saat tidur"], "ans": 1, "note": "Gigi palsu dilepas sebelum disikat (bukan disikat dulu baru dilepas), dibersihkan di atas wadah air agar tidak pecah jika jatuh, dan tidak boleh direndam air panas karena dapat berubah bentuk."}, {"id": "id_q30", "prompt": "Saat membantu lansia mengganti pakaian (<em>Kigae</em>) yang memiliki kelumpuhan pada lengan kanan, prinsip yang benar adalah...", "options": ["Melepas dari sisi yang sakit (kanan) dulu, lalu memakai dari sisi yang sehat (kiri) dulu", "Melepas dari sisi yang sehat (kiri) dulu, lalu memakai dari sisi yang sakit (kanan) dulu", "Selalu melepas dan memakai dari sisi kanan secara paksa", "Menarik baju melewati kepala tanpa membuka kancing"], "ans": 1, "note": "Prinsip Dakkoku-Chakui: <strong>Dakken-Chakkan (脱健着患)</strong> — Melepas pakaian dari sisi SEHAT dulu, dan memakai pakaian dari sisi SAKIT dulu."}, {"id": "id_q31", "prompt": "Hal paling penting yang harus diperiksa staf perawatan <strong>sebelum</strong> membawa lansia masuk ke kamar mandi untuk berendam (<em>Nyūyoku</em>) adalah...", "options": ["Memeriksa kondisi fisik/tanda vital lansia (suhu, tekanan darah, rona wajah) dan menyarankan buang air kecil/besar terlebih dahulu", "Memastikan air bak mandi bersuhu 48°C agar sangat panas", "Membuka seluruh jendela kamar mandi agar udara dingin masuk", "Menyuruh lansia makan porsi besar tepat sebelum masuk bak mandi"], "ans": 0, "note": "Pengecekan tanda vital mencegah syok termal/heat shock, dan buang air sebelum mandi membuat lansia nyaman (raku) saat berendam."}, {"id": "id_q32", "prompt": "Suhu air bak mandi (<em>Yuo-n</em>) yang umumnya aman dan nyaman bagi lansia di Jepang berkisar pada...", "options": ["25°C – 28°C", "38°C – 41°C", "45°C – 48°C", "50°C ke atas"], "ans": 1, "note": "Suhu air mandi yang dianjurkan adalah sekitar 38°C–41°C (suam-suam kuku hingga hangat nyaman) untuk menghindari beban berlebih pada jantung dan tekanan darah."}, {"id": "id_q33", "prompt": "Saat membantu menyiram air hangat ke tubuh lansia sebelum masuk bak mandi (<em>Kakeryu</em>), bagian tubuh mana yang sebaiknya disiram terlebih dahulu?", "options": ["Langsung ke bagian kepala dan dada secara mendadak", "Dari bagian tubuh yang jauh dari jantung (ujung kaki dan tangan) secara bertahap", "Hanya bagian punggung saja", "Langsung ke bagian wajah dengan tekanan air kencang"], "ans": 1, "note": "Menyiram dari ujung kaki/tangan (bagian terjauh dari jantung) membantu tubuh beradaptasi dengan suhu air dan mencegah perubahan tekanan darah mendadak."}, {"id": "id_q34", "prompt": "Dalam perawatan eliminasi (<em>Haisetsu Kaijo</em>), mengapa membantu pengguna layanan buang air di toilet lebih diutamakan daripada langsung memakaikan popok (<em>Omutsu</em>)?", "options": ["Karena popok lebih murah daripada air toilet", "Untuk menjaga martabat, menstimulasi fungsi usus/kandung kemih, serta mendukung kemandirian", "Karena staf tidak perlu membersihkan toilet", "Agar lansia tidak pernah minum air lagi"], "ans": 1, "note": "Popok adalah pilihan terakhir jika toilet/pispot tidak memungkinkan. Buang air di toilet menjaga harga diri lansia dan mempertahankan kemampuan alami tubuh."}, {"id": "id_q35", "prompt": "Saat membersihkan area genital pengguna layanan wanita setelah buang air, arah usapan yang benar untuk mencegah infeksi saluran kemih adalah...", "options": ["Dari arah anus (belakang) ke arah depan", "Dari arah depan (saluran kemih) ke arah belakang (anus)", "Mengusap bolak-balik dengan tisu yang sama", "Membersihkan dari sisi kiri ke kanan secara acak"], "ans": 1, "note": "Mengusap dari depan ke belakang mencegah bakteri dari area anus berpindah ke saluran kemih (uretra)."}, {"id": "id_q36", "prompt": "Untuk mencegah luka tekan atau dekubitus (<em>Jokusō / 褥瘡</em>) pada lansia yang berbaring lama di tempat tidur, pengubahan posisi tubuh (<em>Taii Henkan</em>) idealnya dilakukan setiap...", "options": ["12 jam sekali", "2 jam sekali", "24 jam sekali", "1 minggu sekali"], "ans": 1, "note": "Pengubahan posisi tubuh setiap sekitar 2 jam mengurangi tekanan terus-menerus pada area tulang menonjol (sakrum, tumit, siku) dan melancarkan aliran darah."}, {"id": "id_q37", "prompt": "Apa yang harus diperhatikan staf saat melakukan pergantian seprai (<em>Bed Making</em>) pada tempat tidur pengguna layanan?", "options": ["Membiarkan seprai berkerut-kerut di bawah punggung lansia agar terasa empuk", "Menarik dan merapikan seprai hingga kencang tanpa lipatan/kerutan karena kerutan dapat memicu luka tekan (<em>jokusō</em>)", "Mengibaskan seprai kotor sekuat tenaga agar debu beterbangan di kamar", "Menggunakan seprai yang masih basah agar terasa sejuk"], "ans": 1, "note": "Kerutan seprai menimbulkan gesekan dan tekanan lokal pada kulit lansia yang tipis, sehingga meningkatkan risiko dekubitus. Selain itu, seprai kotor tidak boleh dikibaskan agar debu/patogen tidak menyebar."}, {"id": "id_q38", "prompt": "Dalam penggunaan <strong>tempat tidur elektrik (Kaigo Bed)</strong> saat menaikkan bagian kepala (<em>back-up</em>), apa yang harus dilakukan staf setelah posisi sandaran dinaikkan?", "options": ["Langsung meninggalkan lansia tanpa mengecek apa pun", "Mengangkat sedikit punggung/bahu lansia dari sandaran sejenak (<em>senuki / 背抜き</em>) untuk menghilangkan tekanan dan gesekan pada punggung", "Menarik kaki lansia ke bawah dengan kuat", "Menurunkan pagar tempat tidur di kedua sisi saat lansia tertidur pulas dan berisiko jatuh"], "ans": 1, "note": "Teknik Senuki (背抜き) melepaskan ketegangan kulit dan pakaian yang tertarik akibat pergeseran sandaran bed, sehingga mencegah rasa tidak nyaman dan dekubitus."}, {"id": "id_q39", "prompt": "Lingkungan kamar tidur yang nyaman untuk membantu kualitas tidur lansia di malam hari adalah...", "options": ["Menyalakan lampu utama yang sangat terang tepat di atas wajah", "Mengatur suhu ruangan yang sesuai, meredupkan pencahayaan dengan lampu kaki (<em>footlight</em>) agar aman ke toilet, serta meminimalkan kebisingan", "Membiarkan pintu terbuka lebar ke koridor yang ramai", "Menyetel suhu AC sangat dingin di bawah 16°C"], "ans": 1, "note": "Pencahayaan redup dengan lampu kaki menjaga keamanan lansia saat terbangun ke toilet tanpa mengganggu produksi hormon tidur (melatonin)."}, {"id": "id_q40", "prompt": "Jika ditemukan tanda kemerahan pada area tulang ekor lansia yang tidak hilang meski sudah ditekan ringan, tindakan awal yang tepat bagi staf kaigo adalah...", "options": ["Memijat area yang memerah tersebut dengan keras", "Tidak memijat area tersebut, mengurangi tekanan di area tersebut, dan segera melapor kepada perawat medis (<em>kangoshi</em>)", "Mengoleskan alkohol 70% dan membiarkannya", "Menutupinya dengan selimut tebal tanpa melapor"], "ans": 1, "note": "Kemerahan menetap adalah tanda awal dekubitus stadium 1. Area tersebut DILARANG dipijat karena dapat merusak jaringan lebih dalam; segera kurangi tekanan dan lapor ke perawat medis."}]}, {"id": "kasus_praktis", "name": "Soal Praktis / Studi Kasus (判断試験・事例)", "questions": [{"id": "id_q41", "prompt": "<strong>Kasus 1:</strong> Ibu Yamada (82 tahun, demensia) tiba-tiba mengemasi pakaiannya pada pukul 16.30 dan berkata, <em>'Saya harus pulang sekarang untuk memasak makan malam buat anak saya!'</em> Respons staf kaigo yang paling tepat adalah...", "options": ["Mengunci pintu kamar dan berkata, 'Ibu sudah tua, anak Ibu sudah punya keluarga sendiri, jangan mengada-ada!'", "Menerima perasaannya dengan tenang, misalnya berkata, 'Ibu khawatir ya soal makan malam. Di luar sudah mulai gelap, sambil minum teh hangat dulu yuk, Bu', lalu mendampinginya", "Merebut tas pakaiannya secara paksa agar ia tidak bisa pergi", "Membiarkannya keluar gerbang fasilitas sendirian"], "ans": 1, "note": "Menyangkal langsung atau berdebat dengan penderita demensia hanya menambah kecemasan. Pendekatan validasi perasaan dan pengalihan perhatian yang lembut (teh/aktivitas) lebih efektif dan aman."}, {"id": "id_q42", "prompt": "<strong>Kasus 2:</strong> Saat makan siang, Tuan Tanaka tiba-tiba batuk keras, memegang lehernya, wajahnya memerah, dan tidak bisa bersuara karena tersedak potongan daging. Tindakan darurat pertama yang harus dilakukan staf adalah...", "options": ["Memberinya segelas besar air putih agar daging terdorong ke bawah", "Memanggil bantuan staf lain/perawat sambil segera melakukan tepukan punggung (<em>haibu kōda-hō</em>) atau hentakan perut (<em>Heimlich</em>) sesuai kondisi", "Menyuruhnya berbaring telentang di lantai", "Menunggu 10 menit untuk melihat apakah batuknya berhenti sendiri"], "ans": 1, "note": "Jika jalan napas tersumbat benda padat (tidak bisa bersuara), DILARANG memberi air minum karena memperparah sumbatan. Segera panggil bantuan darurat dan lakukan teknik pembebasan jalan napas (tepukan punggung/Heimlich)."}, {"id": "id_q43", "prompt": "<strong>Kasus 3:</strong> Anda mendengar suara keras dari kamar Tuan Suzuki dan melihat beliau terjatuh di lantai di samping tempat tidur sambil memegangi pinggul kanannya. Apa tindakan pertama yang paling tepat?", "options": ["Langsung mengangkat Tuan Suzuki sekuat tenaga kembali ke atas tempat tidur seorang diri", "Jangan langsung memindahkan; cek kesadaran, tanya bagian yang sakit, amati adanya kelainan bentuk tulang/luka, dan segera panggil perawat medis (<em>kangoshi</em>)", "Memarahinya karena tidak memencet bel perawat (<em>nurse call</em>)", "Menyuruhnya berdiri sendiri sambil memegang kursi roda"], "ans": 1, "note": "Pada lansia yang jatuh, ada risiko patah tulang panggul/paha atau cedera kepala. Mengangkat secara paksa dapat memperparah cedera; lakukan observasi kondisi terlebih dahulu dan panggil perawat medis."}, {"id": "id_q44", "prompt": "<strong>Kasus 4:</strong> Tuan Sato (menggunakan popok) buang air besar saat sedang berada di ruang bersama. Staf hendak melakukan penggantian popok (<em>omutsu kōkan</em>). Langkah menjaga privasi dan kenyamanan yang paling tepat adalah...", "options": ["Mengganti popok langsung di ruang makan agar cepat", "Mengajak Tuan Sato dengan suara pelan ke kamar atau toilet, menutup pintu/tirai, hanya membuka bagian tubuh yang diperlukan, dan menjaga kehangatan ruangan", "Mengumumkan kepada penghuni lain bahwa Tuan Sato buang air besar", "Membiarkannya memakai popok kotor hingga pergantian shift malam"], "ans": 1, "note": "Penggantian popok wajib menjaga privasi (ruangan tertutup, tirai tertutup, meminimalkan area tubuh yang terbuka) serta mencegah paparan udara dingin."}, {"id": "id_q45", "image": "images/kaigo/kaigo_iza_chair.jpg", "prompt": "<strong>Kasus 5:</strong> Tuan Kobayashi yang baru pulih dari kelemahan kaki ringan kini duduk di kursi sesuai ilustrasi di atas. Untuk mencegah posisi duduknya merosot ke depan (<em>sliding</em>) dan menjaga postur tetap stabil, hal yang perlu diperhatikan staf adalah...", "options": ["Memastikan kedalaman kursi sesuai, punggung bersandar nyaman, sudut lutut dan pinggul sekitar 90°, serta kedua telapak kaki menapak rata di lantai", "Memilih kursi yang terlalu tinggi sehingga kedua kaki menggantung di udara", "Meletakkan bantal licin di bawah paha agar mudah bergeser ke depan", "Membiarkan tubuh miring ke satu sisi tanpa penopang lengan"], "ans": 0, "note": "Posisi duduk di kursi (Iza) yang stabil memerlukan sudut pinggul, lutut, dan pergelangan kaki mendekati 90° dengan telapak kaki menapak penuh di lantai."}]}]}, "ssw_kaigo_paket1_jpn.json": {"package_id": "ssw_kaigo_paket1_jpn", "title": "Paket 1 JPN — Tes Bahasa Jepang Kaigo (介護日本語評価試験)", "subtitle": "Simulasi Ujian SSW Kaigo Bidang Bahasa Jepang (Ber-Furigana)", "language": "jpn", "total_duration_sec": 1800, "passing_percent": 73, "passing_min_correct": 11, "total_questions": 15, "sections": [{"id": "kotoba", "name": "Kosakata Kaigo (介護のことば)", "questions": [{"id": "jpn_q1", "inst": "つぎの <ruby>文<rt>ぶん</rt></ruby>の （　　）に <ruby>入<rt>はい</rt></ruby>る <ruby>最<rt>もっと</rt></ruby>も よい ものを 1つ えらんで ください。", "prompt": "<ruby>髪<rt>かみ</rt></ruby>が きれいに なる ために、くしで （　　　）。", "options": ["<ruby>とかします<rt></rt></ruby>", "<ruby>ささえます<rt></rt></ruby>", "<ruby>きります<rt></rt></ruby>", "<ruby>あらいます<rt></rt></ruby>"], "ans": 0, "note": "Kushi de tokashimasu (くしでとかします) = menyisir rambut dengan sisir. (Sasaemasu = menopang, Kirimasu = memotong, Araimasu = mencuci)."}, {"id": "jpn_q2", "inst": "つぎの <ruby>文<rt>ぶん</rt></ruby>の ＿＿＿ と だいたい おなじ いみの ものを 1つ えらんで ください。", "prompt": "<ruby>熱<rt>ねつ</rt></ruby>が <ruby>高<rt>たか</rt></ruby>いので、エアコンの <u><ruby>温度<rt>おんど</rt></ruby>を <ruby>下<rt>さ</rt></ruby>げます</u>。", "options": ["<ruby>温度<rt>おんど</rt></ruby>を <ruby>高<rt>たか</rt></ruby>くします", "<ruby>温度<rt>おんど</rt></ruby>を <ruby>減<rt>へ</rt></ruby>らします", "<ruby>温度<rt>おんど</rt></ruby>を <ruby>確認<rt>かくにん</rt></ruby>します", "<ruby>温度<rt>おんど</rt></ruby>を セットします"], "ans": 1, "note": "Ondo o sagemasu (温度を下げます) bermakna menurunkan suhu. Pada pilihan yang tersedia, ondo o herashimasu (温度を減らします) memiliki makna mendekati menurunkan/mengurangi suhu."}, {"id": "jpn_q3", "image": "images/kaigo/kaigo_iza_chair.jpg", "inst": "イラストを <ruby>見<rt>み</rt></ruby>て、<ruby>正<rt>ただ</rt></ruby>しい <ruby>姿勢<rt>しせい</rt></ruby>の <ruby>言葉<rt>ことば</rt></ruby>を 1つ えらんで ください。", "prompt": "この <ruby>利用者<rt>りようしゃ</rt></ruby>の <ruby>座<rt>すわ</rt></ruby>り<ruby>方<rt>かた</rt></ruby>は <ruby>何<rt>なん</rt></ruby>と <ruby>言<rt>い</rt></ruby>いますか。", "options": ["<ruby>長座位<rt>ちょうざ</rt></ruby>", "<ruby>半座位<rt>はんざい</rt></ruby>", "<ruby>端座位<rt>たんざい</rt></ruby>", "<ruby>椅座位<rt>いざ</rt></ruby>"], "ans": 3, "note": "Iza (椅座位/いざ) = posisi duduk tegak di kursi. Chōza = duduk kaki lurus di bed; Hanzai = posisi setengah duduk (semi-fowler); Tanzai = duduk di tepi bed dengan kaki menggantung."}, {"id": "jpn_q4", "inst": "つぎの <ruby>文<rt>ぶん</rt></ruby>の （　　）に <ruby>入<rt>はい</rt></ruby>る <ruby>最<rt>もっと</rt></ruby>も よい ものを 1つ えらんで ください。", "prompt": "<ruby>田中<rt>たなか</rt></ruby>さんが コップの <ruby>水<rt>みず</rt></ruby>を こぼして、<ruby>服<rt>ふく</rt></ruby>が （　　　）。", "options": ["<ruby>乾<rt>かわ</rt></ruby>きます", "<ruby>ぬれます<rt></rt></ruby>", "<ruby>よごれます<rt></rt></ruby>", "<ruby>やぶれます<rt></rt></ruby>"], "ans": 1, "note": "Koboshite fuku ga nuremasu (こぼして服がぬれます) = menumpahkan air sehingga baju menjadi basah. (Kawakimasu = kering, Yogoremasu = kotor, Yaburemasu = robek)."}, {"id": "jpn_q5", "inst": "つぎの <ruby>文<rt>ぶん</rt></ruby>の ＿＿＿ と だいたい おなじ いみの ものを 1つ えらんで ください。", "prompt": "<u><ruby>更衣<rt>こうい</rt></ruby></u>を する とき、プライバシーの <ruby>配慮<rt>はいりょ</rt></ruby>を <ruby>忘<rt>わす</rt></ruby>れないで ください。", "options": ["<ruby>着替<rt>きが</rt></ruby>え", "<ruby>食事<rt>しょくじ</rt></ruby>", "<ruby>入浴<rt>にゅうよく</rt></ruby>", "<ruby>排泄<rt>はいせつ</rt></ruby>"], "ans": 0, "note": "Kōi (更衣) adalah istilah formal kaigo untuk berganti pakaian, sama artinya dengan kigae (着替え). Shokuji = makan, Nyūyoku = mandi, Haisetsu = eliminasi/buang air."}]}, {"id": "kaiwa", "name": "Percakapan & Sapaan Kaigo (介護の会話・声かけ)", "questions": [{"id": "jpn_q6", "inst": "つぎの <ruby>会話<rt>かいわ</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しい ものを 1つ えらんで ください。", "prompt": "<div class='space-y-1.5 text-sm leading-relaxed'><p><b>ケアマネジャー：</b>「<ruby>本田<rt>ほんだ</rt></ruby>さん、<ruby>家<rt>いえ</rt></ruby>では どのように <ruby>移動<rt>いどう</rt></ruby>していますか。」</p><p><b><ruby>本田<rt>ほんだ</rt></ruby>：</b>「<ruby>家<rt>いえ</rt></ruby>の <ruby>中<rt>なか</rt></ruby>では <ruby>杖<rt>つえ</rt></ruby>を <ruby>使<rt>つか</rt></ruby>っています。」</p><p><b>ケアマネジャー：</b>「では、<ruby>外<rt>そと</rt></ruby>へ <ruby>行<rt>い</rt></ruby>く ときは どうですか。」</p><p><b><ruby>本田<rt>ほんだ</rt></ruby>：</b>「<ruby>外<rt>そと</rt></ruby>では <ruby>車椅子<rt>くるまいす</rt></ruby>を <ruby>使<rt>つか</rt></ruby>っています。」</p></div>", "options": ["<ruby>本田<rt>ほんだ</rt></ruby>さんは <ruby>家<rt>いえ</rt></ruby>を <ruby>出<rt>で</rt></ruby>かける とき、<ruby>杖<rt>つえ</rt></ruby>を <ruby>使<rt>つか</rt></ruby>います。", "<ruby>本田<rt>ほんだ</rt></ruby>さんは <ruby>時々<rt>ときどき</rt></ruby> <ruby>外<rt>そと</rt></ruby>に いる とき、<ruby>車椅子<rt>くるまいす</rt></ruby>を <ruby>使<rt>つか</rt></ruby>います。", "<ruby>本田<rt>ほんだ</rt></ruby>さんは <ruby>家<rt>いえ</rt></ruby>の <ruby>中<rt>なか</rt></ruby>では <ruby>杖<rt>つえ</rt></ruby>を <ruby>使<rt>つか</rt></ruby>い、<ruby>外<rt>そと</rt></ruby>では <ruby>車椅子<rt>くるまいす</rt></ruby>を <ruby>使<rt>つか</rt></ruby>います。", "<ruby>本田<rt>ほんだ</rt></ruby>さんは <ruby>家<rt>いえ</rt></ruby>の <ruby>中<rt>なか</rt></ruby>で <ruby>杖<rt>つえ</rt></ruby>と <ruby>車椅子<rt>くるまいす</rt></ruby>を <ruby>使<rt>つか</rt></ruby>います。"], "ans": 2, "note": "Di dalam rumah (ie no naka) Pak Honda menggunakan tongkat (tsue), sedangkan di luar rumah (soto) menggunakan kursi roda (kurumaisu)."}, {"id": "jpn_q7", "inst": "つぎの <ruby>会話<rt>かいわ</rt></ruby>の （　　）に <ruby>入<rt>はい</rt></ruby>る <ruby>最<rt>もっと</rt></ruby>も よい ものを 1つ えらんで ください。", "prompt": "<div class='space-y-1.5 text-sm leading-relaxed'><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「<ruby>佐藤<rt>さとう</rt></ruby>さん、お<ruby>風呂<rt>ふろ</rt></ruby>の <ruby>時間<rt>じかん</rt></ruby>ですよ。その <ruby>前<rt>まえ</rt></ruby>に、トイレに <ruby>行<rt>い</rt></ruby>きましょう。」</p><p><b><ruby>佐藤<rt>さとう</rt></ruby>：</b>「えっ、なんで？」</p><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「お<ruby>風呂<rt>ふろ</rt></ruby>に <ruby>入<rt>はい</rt></ruby>る <ruby>前<rt>まえ</rt></ruby>に トイレに <ruby>行<rt>い</rt></ruby>くのは <ruby>楽<rt>らく</rt></ruby>でしょう。」</p><p><b><ruby>佐藤<rt>さとう</rt></ruby>：</b>「ああ、そうですね。では、<ruby>行<rt>い</rt></ruby>きます。」</p><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「<ruby>終<rt>お</rt></ruby>わってから、（　　　）を お<ruby>手伝<rt>てつだ</rt></ruby>いしますね。」</p></div>", "options": ["トイレ", "<ruby>入浴<rt>にゅうよく</rt></ruby>", "<ruby>掃除<rt>そうじ</rt></ruby>", "お<ruby>手洗<rt>てあら</rt></ruby>い"], "ans": 1, "note": "Setelah selesai dari toilet (owatte kara), staf kaigo akan membantu mandi (nyūyoku o otetsudai shimasu)."}, {"id": "jpn_q8", "inst": "つぎの <ruby>会話<rt>かいわ</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しい ものを 1つ えらんで ください。", "prompt": "<div class='space-y-1.5 text-sm leading-relaxed'><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「<ruby>山本<rt>やまもと</rt></ruby>さん、<ruby>入<rt>い</rt></ruby>れ<ruby>歯<rt>ば</rt></ruby>が <ruby>自分<rt>じぶん</rt></ruby>で <ruby>外<rt>はず</rt></ruby>せますか。」</p><p><b><ruby>山本<rt>やまもと</rt></ruby>：</b>「できるよ。<ruby>下<rt>した</rt></ruby>のは <ruby>外<rt>はず</rt></ruby>すね。<ruby>上<rt>うえ</rt></ruby>の やつは ちょっと……。」</p><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「では、<ruby>私<rt>わたし</rt></ruby>が <ruby>上<rt>うえ</rt></ruby>の <ruby>入<rt>い</rt></ruby>れ<ruby>歯<rt>ば</rt></ruby>を <ruby>外<rt>はず</rt></ruby>しますね。それから <ruby>磨<rt>みが</rt></ruby>きましょう。」</p><p><b><ruby>山本<rt>やまもと</rt></ruby>：</b>「<ruby>磨<rt>みが</rt></ruby>いてから <ruby>外<rt>はず</rt></ruby>すの？」</p><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「いいえ、<ruby>外<rt>はず</rt></ruby>してから <ruby>磨<rt>みが</rt></ruby>きますよ。」</p></div>", "options": ["<ruby>山本<rt>やまもと</rt></ruby>さんは <ruby>下<rt>した</rt></ruby>の <ruby>入<rt>い</rt></ruby>れ<ruby>歯<rt>ば</rt></ruby>を <ruby>自分<rt>じぶん</rt></ruby>で <ruby>外<rt>はず</rt></ruby>せます。", "<ruby>入<rt>い</rt></ruby>れ<ruby>歯<rt>ば</rt></ruby>は <ruby>磨<rt>みが</rt></ruby>いてから <ruby>外<rt>はず</rt></ruby>します。", "<ruby>山本<rt>やまもと</rt></ruby>さんは <ruby>全部<rt>ぜんぶ</rt></ruby>の <ruby>入<rt>い</rt></ruby>れ<ruby>歯<rt>ば</rt></ruby>を <ruby>自分<rt>じぶん</rt></ruby>で <ruby>外<rt>はず</rt></ruby>せます。", "<ruby>介護職<rt>かいごしょく</rt></ruby>が <ruby>下<rt>した</rt></ruby>の <ruby>入<rt>い</rt></ruby>れ<ruby>歯<rt>ば</rt></ruby>を <ruby>外<rt>はず</rt></ruby>します。"], "ans": 0, "note": "Pak Yamamoto bisa melepas sendiri gigi palsu bagian bawah (shita no ireba), sedangkan bagian atas (ue) dibantu oleh staf kaigo, lalu dilepas dulu baru disikat."}, {"id": "jpn_q9", "inst": "つぎの <ruby>会話<rt>かいわ</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しい ものを 1つ えらんで ください。", "prompt": "<div class='space-y-1.5 text-sm leading-relaxed'><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「<ruby>今<rt>いま</rt></ruby>から <ruby>寝<rt>ね</rt></ruby>る <ruby>時間<rt>じかん</rt></ruby>ですね。その <ruby>前<rt>まえ</rt></ruby>に、<ruby>着替<rt>きが</rt></ruby>えしましょうか。」</p><p><b><ruby>利用者<rt>りようしゃ</rt></ruby>：</b>「ああ、そうですね。」</p><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「<ruby>着替<rt>きが</rt></ruby>えるのは <ruby>自分<rt>じぶん</rt></ruby>で できますか。」</p><p><b><ruby>利用者<rt>りようしゃ</rt></ruby>：</b>「うん、<ruby>問題<rt>もんだい</rt></ruby>なし。」</p><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「はい。それから、この ズボンも はきますね。」</p></div>", "options": ["<ruby>利用者<rt>りようしゃ</rt></ruby>は <ruby>服<rt>ふく</rt></ruby>を <ruby>自分<rt>じぶん</rt></ruby>で <ruby>着<rt>き</rt></ruby>ます。", "<ruby>介護職<rt>かいごしょく</rt></ruby>に ズボンを <ruby>手伝<rt>てつだ</rt></ruby>ってもらいます。", "<ruby>介護職<rt>かいごしょく</rt></ruby>に <ruby>服<rt>ふく</rt></ruby>を <ruby>手伝<rt>てつだ</rt></ruby>ってもらいます。", "<ruby>着替<rt>きが</rt></ruby>える とき <ruby>問題<rt>もんだい</rt></ruby>が あって、<ruby>手伝<rt>てつだ</rt></ruby>ってもらいます。"], "ans": 0, "note": "Riyōsha menjawab 'mondai nashi' (tidak ada masalah), artinya pengguna layanan dapat mengganti baju sendiri (jibun de kimasu)."}, {"id": "jpn_q10", "inst": "つぎの <ruby>会話<rt>かいわ</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しい ものを 1つ えらんで ください。", "prompt": "<div class='space-y-1.5 text-sm leading-relaxed'><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「どうしたんですか。」</p><p><b><ruby>林<rt>はやし</rt></ruby>：</b>「きのう <ruby>公園<rt>こうえん</rt></ruby>を <ruby>散歩<rt>さんぽ</rt></ruby>してから、<ruby>今<rt>いま</rt></ruby> <ruby>足<rt>あし</rt></ruby>が <ruby>痛<rt>いた</rt></ruby>くて……。」</p><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「<ruby>歩<rt>ある</rt></ruby>いた ときは <ruby>何<rt>なに</rt></ruby>を <ruby>使<rt>つか</rt></ruby>いましたか。」</p><p><b><ruby>林<rt>はやし</rt></ruby>：</b>「<ruby>杖<rt>つえ</rt></ruby>だけです。」</p><p><b><ruby>介護職<rt>かいごしょく</rt></ruby>：</b>「そうですか。<ruby>看護職<rt>かんごしょく</rt></ruby>に <ruby>診<rt>み</rt></ruby>てもらいましょうね。<ruby>今<rt>いま</rt></ruby>は <ruby>車椅子<rt>くるまいす</rt></ruby>で いいですか。」</p><p><b><ruby>林<rt>はやし</rt></ruby>：</b>「<ruby>車椅子<rt>くるまいす</rt></ruby>は いやです。」</p></div>", "options": ["<ruby>今<rt>いま</rt></ruby>から <ruby>林<rt>はやし</rt></ruby>さんは <ruby>車椅子<rt>くるまいす</rt></ruby>を <ruby>使<rt>つか</rt></ruby>います。", "きのうから <ruby>林<rt>はやし</rt></ruby>さんの <ruby>足<rt>あし</rt></ruby>が <ruby>痛<rt>いた</rt></ruby>く なりました。", "<ruby>外出<rt>がいしゅつ</rt></ruby>した とき、<ruby>林<rt>はやし</rt></ruby>さんは <ruby>杖<rt>つえ</rt></ruby>を <ruby>使<rt>つか</rt></ruby>いました。", "<ruby>介護職<rt>かいごしょく</rt></ruby>と いっしょに <ruby>病院<rt>びょういん</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きます。"], "ans": 2, "note": "Saat berjalan di luar (gaishutsu shita toki), Pak Hayashi hanya memakai tongkat (tsue dake). Beliau menolak kursi roda ('iya desu') dan kakinya baru sakit sekarang ('ima')."}]}, {"id": "bunsho", "name": "Dokumen & Catatan Kaigo (介護の文書)", "questions": [{"id": "jpn_q11", "inst": "つぎの スケジュールを <ruby>見<rt>み</rt></ruby>て、<ruby>正<rt>ただ</rt></ruby>しい ものを 1つ えらんで ください。", "prompt": "<div class='p-3 rounded-lg border border-slate-300 bg-slate-50 text-xs sm:text-sm space-y-1'><p class='font-bold mb-1.5'>【<ruby>日勤<rt>にっきん</rt></ruby> スケジュール】</p><div class='grid grid-cols-2 gap-1'><span>08:00 <ruby>出勤<rt>しゅっきん</rt></ruby></span><span>09:00 ミーティング</span><span>10:00 <ruby>入浴介助<rt>にゅうよくかいじょ</rt></ruby></span><span>12:00 <ruby>昼食介助<rt>ちゅうしょくかいじょ</rt></ruby></span><span>15:00 レクリエーション</span><span>18:00 <ruby>夕食介助<rt>ゆうしょくかいじょ</rt></ruby></span><span>20:00 <ruby>就寝介助<rt>しゅうしんかいじょ</rt></ruby></span><span>21:00 <ruby>申<rt>もう</rt></ruby>し<ruby>送<rt>おくり</rt></ruby>り・<ruby>記録<rt>きろく</rt></ruby> → <ruby>退勤<rt>たいきん</rt></ruby></span></div></div>", "options": ["ミーティングの あと、<ruby>食事介助<rt>しょくじかいじょ</rt></ruby>を します。", "<ruby>食事介助<rt>しょくじかいじょ</rt></ruby>は 1<ruby>回<rt>かい</rt></ruby>だけ します。", "<ruby>申<rt>もう</rt></ruby>し<ruby>送<rt>おくり</rt></ruby>りを しないで <ruby>退勤<rt>たいきん</rt></ruby>します。", "<ruby>記録<rt>きろく</rt></ruby>を してから <ruby>退勤<rt>たいきん</rt></ruby>します。"], "ans": 3, "note": "Sesuai jadwal pukul 21:00, staf melakukan operan shift (mōshiokuri) dan pencatatan (kiroku) terlebih dahulu baru pulang kerja (taikin). Bantuan makan ada 2 kali (12:00 & 18:00)."}, {"id": "jpn_q12", "inst": "つぎの <ruby>介護記録<rt>かいごきろく</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しい ものを 1つ えらんで ください。", "prompt": "<div class='p-3 rounded-lg border border-slate-300 bg-slate-50 text-xs sm:text-sm space-y-1'><p><b><ruby>利用者名<rt>りようしゃめい</rt></ruby>：</b><ruby>鈴木<rt>すずき</rt></ruby> さま</p><p><ruby>鈴木<rt>すずき</rt></ruby>さまは 38.5<ruby>度<rt>ど</rt></ruby>の <ruby>熱<rt>ねつ</rt></ruby>が ありました。<ruby>看護職<rt>かんごしょく</rt></ruby>に <ruby>言<rt>い</rt></ruby>われた <ruby>薬<rt>くすり</rt></ruby>を <ruby>飲<rt>の</rt></ruby>んだ あと、<ruby>顔色<rt>かおいろ</rt></ruby>も よくなりました。</p></div>", "options": ["<ruby>熱<rt>ねつ</rt></ruby>が <ruby>増<rt>ふ</rt></ruby>えました。", "<ruby>熱<rt>ねつ</rt></ruby>が <ruby>続<rt>つづ</rt></ruby>きました。", "<ruby>熱<rt>ねつ</rt></ruby>が <ruby>下<rt>さ</rt></ruby>がりました。", "<ruby>熱<rt>ねつ</rt></ruby>が <ruby>戻<rt>もど</rt></ruby>りました。"], "ans": 2, "note": "Setelah minum obat yang dianjurkan perawat medis, rona wajahnya membaik (kaoiro mo yokunarimashita), yang menunjukkan demamnya turun (netsu ga sagarimashita)."}, {"id": "jpn_q13", "inst": "つぎの <ruby>連絡メモ<rt>れんらくメモ</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しい ものを 1つ えらんで ください。", "prompt": "<div class='p-3 rounded-lg border border-slate-300 bg-slate-50 text-xs sm:text-sm space-y-1'><p class='font-bold'>【<ruby>食事<rt>しょくじ</rt></ruby>の <ruby>注意<rt>ちゅうい</rt></ruby>】</p><p><ruby>高橋<rt>たかはし</rt></ruby>さまは <ruby>飲<rt>の</rt></ruby>み<ruby>込<rt>こ</rt></ruby>みが <ruby>弱<rt>よわ</rt></ruby>いです。お<ruby>茶<rt>ちゃ</rt></ruby>や スープには かならず <u>とろみ</u>を つけて ください。また、<ruby>食<rt>た</rt></ruby>べた あとは 30<ruby>分<rt>ぷん</rt></ruby>ぐらい <ruby>座<rt>すわ</rt></ruby>った ままに して ください。</p></div>", "options": ["お<ruby>茶<rt>ちゃ</rt></ruby>は とろみを つけないで <ruby>飲<rt>の</rt></ruby>みます。", "<ruby>食事<rt>しょくじ</rt></ruby>の すぐ あとに ベッドで <ruby>寝<rt>ね</rt></ruby>ます。", "お<ruby>茶<rt>ちゃ</rt></ruby>や スープに とろみを つけて <ruby>出<rt>だ</rt></ruby>します。", "<ruby>高橋<rt>たかはし</rt></ruby>さまは <ruby>硬<rt>かた</rt></ruby>い ものが <ruby>好<rt>す</rt></ruby>きです。"], "ans": 2, "note": "Toromi (pengental cairan) wajib ditambahkan ke teh dan sup karena kemampuan menelan (nomikomi) lemah, dan tetap duduk ~30 menit setelah makan."}, {"id": "jpn_q14", "inst": "つぎの <ruby>申<rt>もう</rt></ruby>し<ruby>送<rt>おくり</rt></ruby>りを <ruby>読<rt>よ</rt></ruby>んで、<ruby>正<rt>ただ</rt></ruby>しい ものを 1つ えらんで ください。", "prompt": "<div class='p-3 rounded-lg border border-slate-300 bg-slate-50 text-xs sm:text-sm space-y-1'><p><b><ruby>日時<rt>にちじ</rt></ruby>：</b>12<ruby>月<rt>がつ</rt></ruby>15<ruby>日<rt>にち</rt></ruby> 14:00</p><p><ruby>伊藤<rt>いとう</rt></ruby>さまから <ruby>急<rt>きゅう</rt></ruby>に 「<ruby>腰<rt>こし</rt></ruby>が <ruby>痛<rt>いた</rt></ruby>い」と ナースコールが ありました。このあいだ ベッドから <ruby>転落<rt>てんらく</rt></ruby>したときの <ruby>痛<rt>いた</rt></ruby>みかもしれません。<ruby>看護職<rt>かんごしょく</rt></ruby>に <ruby>診察<rt>しんさつ</rt></ruby>して もらいます。</p></div>", "options": ["<ruby>伊藤<rt>いとう</rt></ruby>さまは きのうから <ruby>腰<rt>こし</rt></ruby>が <ruby>痛<rt>いた</rt></ruby>く なりました。", "<ruby>看護職<rt>かんごしょく</rt></ruby>が <ruby>腰痛<rt>ようつう</rt></ruby>に ついて <ruby>診察<rt>しんさつ</rt></ruby>します。", "<ruby>伊藤<rt>いとう</rt></ruby>さまは <ruby>腰<rt>こし</rt></ruby>が <ruby>痛<rt>いた</rt></ruby>くないので、<ruby>連絡<rt>れんらく</rt></ruby>しません。", "<ruby>介護職<rt>かいごしょく</rt></ruby>だけで <ruby>薬<rt>くすり</rt></ruby>を <ruby>決<rt>き</rt></ruby>めます。"], "ans": 1, "note": "Kangoshoku (perawat medis) yang akan memeriksa keluhan nyeri pinggang/punggung (yōtsū ni tsuite shinsatsu shimasu) Ibu Ito."}, {"id": "jpn_q15", "inst": "つぎの <ruby>薬<rt>くすり</rt></ruby>の <ruby>袋<rt>ふくろ</rt></ruby>を <ruby>見<rt>み</rt></ruby>て、<ruby>正<rt>ただ</rt></ruby>しい ものを 1つ えらんで ください。", "prompt": "<div class='p-3 rounded-lg border border-slate-300 bg-slate-50 text-xs sm:text-sm space-y-1'><p class='font-bold'>【お<ruby>薬<rt>くすり</rt></ruby>の <ruby>説明<rt>せつめい</rt></ruby>】</p><p><ruby>氏名<rt>しめい</rt></ruby>：<ruby>渡辺<rt>わたなべ</rt></ruby> さま</p><p><ruby>用法<rt>ようほう</rt></ruby>：1<ruby>日<rt>にち</rt></ruby> 3<ruby>回<rt>かい</rt></ruby> <ruby>毎食後<rt>まいしょくご</rt></ruby>（<ruby>朝<rt>あさ</rt></ruby>・<ruby>昼<rt>ひる</rt></ruby>・<ruby>夕<rt>ゆう</rt></ruby>）1<ruby>錠<rt>じょう</rt></ruby>ずつ <ruby>飲<rt>の</rt></ruby>んで ください。</p></div>", "options": ["ごはんを <ruby>食<rt>た</rt></ruby>べる <ruby>前<rt>まえ</rt></ruby>に 3<ruby>錠<rt>じょう</rt></ruby> <ruby>飲<rt>の</rt></ruby>みます。", "<ruby>寝<rt>ね</rt></ruby>る <ruby>前<rt>まえ</rt></ruby>に 1<ruby>回<rt>かい</rt></ruby>だけ <ruby>飲<rt>の</rt></ruby>みます。", "<ruby>朝<rt>あさ</rt></ruby>・<ruby>昼<rt>ひる</rt></ruby>・<ruby>夕<rt>ゆう</rt></ruby>の <ruby>食事<rt>しょくじ</rt></ruby>の あとに 1<ruby>錠<rt>じょう</rt></ruby>ずつ <ruby>飲<rt>の</rt></ruby>みます。", "お<ruby>腹<rt>なか</rt></ruby>が <ruby>痛<rt>いた</rt></ruby>い ときだけ <ruby>飲<rt>の</rt></ruby>みます。"], "ans": 2, "note": "1-nichi 3-kai maishokugo 1-jō zutsu = diminum 3 kali sehari setelah makan (pagi, siang, malam), masing-masing 1 tablet."}]}]}};
+
 
     async function loadSelectedPaket(fileName) {
       currentPaketFile = fileName;
@@ -416,32 +575,71 @@
       });
     }
 
-    function renderNavigator() {
-      const grid = document.getElementById('navigatorGrid');
-      let answeredCount = 0;
-      flatQuestions.forEach(item => { if (answers[item.q.id] !== undefined) answeredCount++; });
-      document.getElementById('answeredCountBadge').textContent = `${answeredCount}/${flatQuestions.length} terjawab`;
+    function updateRailAndMobileSections() {
+      const curItem = flatQuestions[currentFlatIdx];
+      const activeSecId = curItem ? curItem.secId : null;
+      const activeSecIdx = curItem ? curItem.secIdx : 0;
 
-      let html = '';
-      activeSections.forEach(sec => {
-        const items = flatQuestions.filter(it => it.secId === sec.id);
-        html += `<div>
-          <p class="text-[11px] font-bold text-slate-600 mb-1.5 truncate" title="${sec.name}">${sec.name}</p>
-          <div class="grid grid-cols-5 gap-1.5">`;
-        items.forEach(it => {
-          const idx = it.globalNum - 1;
-          const isCurr = idx === currentFlatIdx;
-          const isAns = answers[it.q.id] !== undefined;
-          const isFlg = Boolean(flags[it.q.id]);
-          let cls = 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50';
-          if (isFlg) cls = 'bg-amber-400 border-amber-500 text-slate-950';
-          else if (isAns) cls = 'bg-teal-600 border-teal-700 text-white';
-          if (isCurr) cls += ' ring-2 ring-slate-900 ring-offset-1';
-          html += `<button type="button" onclick="jumpToQuestion(${idx})" class="h-8 rounded-lg border text-xs font-extrabold transition ${cls}">${it.globalNum}</button>`;
-        });
-        html += `</div></div>`;
-      });
-      grid.innerHTML = html;
+      const mobBar = document.getElementById('mobileSectionBar');
+      if (mobBar) {
+        mobBar.style.gridTemplateColumns = `repeat(${Math.max(1, activeSections.length)}, minmax(0, 1fr))`;
+        mobBar.innerHTML = activeSections.map((sec, idx) => {
+          const isCur = sec.id === activeSecId;
+          const shortName = sec.name.replace(/^Bagian\s*\d+\s*:\s*/i, '').slice(0, 14);
+          return `<button type="button" onclick="jumpToSection(${idx})" class="py-1 px-1 border-r last:border-r-0 border-slate-200 truncate ${isCur ? 'bg-[#0f766e] text-white font-bold' : 'text-slate-600'}">${idx + 1}. ${shortName}</button>`;
+        }).join('');
+      }
+
+      const rail = document.getElementById('desktopSectionRail');
+      if (rail) {
+        rail.innerHTML = activeSections.map((sec, idx) => {
+          const qs = sec.questions || [];
+          const answered = qs.filter(q => answers[q.id] !== undefined).length;
+          const pct = qs.length ? Math.round((answered / qs.length) * 100) : 0;
+          const isCur = sec.id === activeSecId;
+          const isDone = idx < activeSecIdx || (qs.length > 0 && answered === qs.length);
+          const shortLbl = sec.name.replace(/^Bagian\s*\d+\s*:\s*/i, '').slice(0, 5) + '..';
+          const boxCls = isCur
+            ? 'w-full flex-1 min-h-0 flex flex-col items-center gap-1.5 py-1.5 px-0.5 rounded-lg bg-[#f0fdfa] border-2 border-[#0f766e] shadow-xs cursor-pointer'
+            : (isDone ? 'w-full flex-1 min-h-0 flex flex-col items-center gap-1.5 py-1.5 px-0.5 rounded-lg bg-teal-50/70 border border-teal-200 cursor-pointer' : 'w-full flex-1 min-h-0 flex flex-col items-center gap-1.5 py-1.5 px-0.5 opacity-70 cursor-pointer');
+          const lblCls = isCur
+            ? 'truncate w-full text-center shrink-0 font-extrabold text-[#115e59]'
+            : (isDone ? 'truncate w-full text-center shrink-0 font-bold text-teal-700' : 'truncate w-full text-center shrink-0 text-slate-400');
+          return `
+            <div onclick="jumpToSection(${idx})" title="${sec.name}" class="${boxCls}">
+              <span class="${lblCls}">${shortLbl}</span>
+              <div class="w-1.5 flex-1 min-h-[24px] rounded-full bg-slate-200 overflow-hidden flex flex-col justify-start">
+                <div class="w-full bg-[#0f766e] transition-all" style="height: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    window.jumpToSection = function(sIdx) {
+      const targetIdx = flatQuestions.findIndex(it => it.secIdx === sIdx);
+      if (targetIdx !== -1) {
+        currentFlatIdx = targetIdx;
+        renderCurrentQuestion();
+        saveExamSession();
+      }
+    };
+
+    function renderQuestionNumbers() {
+      const col = document.getElementById('questionNumCol');
+      if (!col) return;
+      col.innerHTML = flatQuestions.map((it, idx) => {
+        const isActive = idx === currentFlatIdx;
+        const isAns = answers[it.q.id] !== undefined;
+        const isFlag = Boolean(flags[it.q.id]);
+        return `
+          <button type="button" onclick="jumpToQuestion(${idx})" class="kaigo-num-btn relative w-full py-1 rounded text-[11px] sm:text-xs font-bold transition ${isActive ? 'active' : ''} ${isAns ? 'answered' : ''}">
+            ${it.globalNum}
+            ${isFlag ? '<span class="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-amber-400"></span>' : ''}
+          </button>
+        `;
+      }).join('');
     }
 
     window.jumpToQuestion = function(idx) {
@@ -456,9 +654,11 @@
       if (!item) return;
       const q = item.q;
 
-      document.getElementById('qSectionLabel').textContent = item.secName;
-      document.getElementById('qNumberLabel').textContent = `Soal ${item.globalNum} dari ${flatQuestions.length}`;
-      document.getElementById('qProgressMini').textContent = `${item.globalNum} / ${flatQuestions.length}`;
+      document.getElementById('topQuestionNum').textContent = `${item.globalNum} / ${flatQuestions.length}`;
+      document.getElementById('topSectionName').textContent = item.secName;
+      document.getElementById('topCandidateName').textContent = candidateName || 'USER';
+      document.getElementById('topPaketLabel').textContent = currentPaketData?.title || '介護技能評価試験';
+      document.getElementById('qSectionLabel').textContent = `${item.secName} • Soal ${item.numInSec}`;
 
       const instBox = document.getElementById('qInstBox');
       if (q.inst) {
@@ -471,30 +671,32 @@
       const imgWrap = document.getElementById('qImageWrap');
       const imgEl = document.getElementById('qImageEl');
       if (q.image) {
-        delete imgEl.dataset.triedAlt; imgEl.src = q.image;
+        delete imgEl.dataset.triedAlt;
+        imgEl.src = q.image;
         imgWrap.classList.remove('hidden');
       } else {
         imgEl.src = '';
         imgWrap.classList.add('hidden');
       }
 
-      document.getElementById('qPromptBox').innerHTML = q.prompt || '';
+      const pEl = document.getElementById('qPromptBox');
+      pEl.className = `jp-ruby ${fontSizeClass} font-medium text-slate-900 leading-loose py-1`;
+      pEl.innerHTML = q.prompt || '';
 
       const flagBtn = document.getElementById('flagBtn');
       const flagged = Boolean(flags[q.id]);
-      flagBtn.className = flagged
-        ? 'px-3 py-1.5 rounded-lg border border-amber-400 bg-amber-100 text-xs font-bold text-amber-900 transition'
-        : 'px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-amber-50 transition';
-      flagBtn.textContent = flagged ? '⚑ Ditandai Ragu-Ragu' : '⚑ Tandai Ragu-Ragu';
+      flagBtn.classList.toggle('bg-amber-500', flagged);
+      flagBtn.classList.toggle('kaigo-teal', !flagged);
+      const flagTxt = document.getElementById('flagBtnText');
+      if (flagTxt) flagTxt.textContent = flagged ? 'Flagged' : 'Flag';
 
       const selectedIdx = answers[q.id];
-      const labels = ['A', 'B', 'C', 'D'];
       document.getElementById('qOptionsList').innerHTML = (q.options || []).map((opt, idx) => {
         const sel = selectedIdx === idx;
         return `
-          <button type="button" onclick="selectOption(${idx})" class="opt-card w-full text-left p-3.5 rounded-xl border ${sel ? 'selected' : 'border-slate-200 bg-white'} flex items-start gap-3">
-            <span class="w-7 h-7 shrink-0 rounded-lg ${sel ? 'bg-teal-700 text-white' : 'bg-slate-100 text-slate-700'} text-xs font-extrabold flex items-center justify-center mt-0.5">${labels[idx] || idx + 1}</span>
-            <span class="text-sm sm:text-base font-medium text-slate-800 jp-ruby">${opt}</span>
+          <button type="button" onclick="selectOption(${idx})" class="kaigo-option-box jp-ruby w-full text-left px-4 py-2.5 text-sm sm:text-base font-medium text-slate-900 flex items-start gap-3 ${sel ? 'selected' : ''}">
+            <span class="font-bold text-slate-800 shrink-0 mt-0.5">${idx + 1}.</span>
+            <span class="flex-1">${opt}</span>
           </button>
         `;
       }).join('');
@@ -502,20 +704,20 @@
       document.getElementById('prevBtn').disabled = currentFlatIdx === 0;
       const nextBtn = document.getElementById('nextBtn');
       if (currentFlatIdx === flatQuestions.length - 1) {
-        nextBtn.textContent = 'Selesai & Kumpulkan ✓';
-        nextBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold transition';
+        nextBtn.textContent = 'Selesai ✓';
       } else {
-        nextBtn.textContent = 'Selanjutnya →';
-        nextBtn.className = 'px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold transition';
+        nextBtn.textContent = 'Next >';
       }
 
-      renderNavigator();
+      renderQuestionNumbers();
+      updateRailAndMobileSections();
     }
 
     window.selectOption = function(optIdx) {
       const item = flatQuestions[currentFlatIdx];
       if (!item) return;
-      answers[item.q.id] = optIdx;
+      if (answers[item.q.id] === optIdx) delete answers[item.q.id];
+      else answers[item.q.id] = optIdx;
       renderCurrentQuestion();
       saveExamSession();
     };
@@ -525,7 +727,8 @@
         clearInterval(secTimerId);
         secTimerId = null;
       }
-      document.getElementById('timerToastBanner').classList.add('hidden');
+      const banner = document.getElementById('timerToastBanner');
+      if (banner) banner.classList.add('hidden');
     }
 
     function startExamTimer(resumeExisting = false) {
@@ -542,9 +745,11 @@
           const mins = Math.round(secSecondsLeft / 60);
           const banner = document.getElementById('timerToastBanner');
           const txt = document.getElementById('timerToastText');
-          txt.textContent = `⏰ Perhatian: Sisa waktu ujian tinggal ${mins} menit lagi!`;
-          banner.classList.remove('hidden');
-          setTimeout(() => banner.classList.add('hidden'), 6000);
+          if (banner && txt) {
+            txt.textContent = `⏰ Perhatian: Sisa waktu ujian tinggal ${mins} menit lagi!`;
+            banner.classList.remove('hidden');
+            setTimeout(() => banner.classList.add('hidden'), 6000);
+          }
         }
         if (secSecondsLeft <= 0) {
           stopTimers();
@@ -590,7 +795,6 @@
             updated_at: nowIso
           })
         });
-
         const ansDetail = {};
         (reviewItems || []).forEach(it => {
           const uText = (it.uAns !== undefined && it.q.options && it.q.options[it.uAns] !== undefined)
@@ -609,7 +813,6 @@
             correct: kText
           };
         });
-
         const durSec = examStartTime ? Math.max(1, Math.round((Date.now() - examStartTime) / 1000)) : 0;
         await fetch(`${JFT_SB_URL}/rest/v1/lur_attempts`, {
           method: 'POST',
@@ -628,12 +831,10 @@
           headers: Object.assign({}, hdr, { 'Prefer': 'return=minimal' }),
           body: JSON.stringify({ last_active_at: nowIso })
         });
-
         if (stEl) {
-          stEl.textContent = postRes.ok ? '✓ Skor & rincian jawaban berhasil tersimpan ke server guru.' : '⚠ Gagal menyimpan skor ke server.';
-          stEl.className = postRes.ok ? 'text-[11px] font-semibold text-emerald-700 mt-1' : 'text-[11px] font-semibold text-amber-700 mt-1';
+          stEl.textContent = postRes.ok ? '✓ Skor & rincian jawaban tersimpan ke server.' : '⚠ Gagal menyimpan skor ke server.';
         }
-      } catch (e) {
+      } catch (_) {
         if (stEl) stEl.textContent = '⚠ Koneksi bermasalah saat menyimpan skor.';
       }
     }
@@ -641,7 +842,6 @@
     function showResults() {
       stopTimers();
       clearExamSession();
-      document.getElementById('examHeaderControls').classList.add('hidden');
       document.getElementById('examScreen').classList.add('hidden');
       document.getElementById('resultScreen').classList.remove('hidden');
       document.getElementById('resAdminReviewWrap').classList.add('hidden');
@@ -666,13 +866,18 @@
         const secTotal = (sec.questions || []).length;
         const secPct = secTotal > 0 ? Math.round((secCorr / secTotal) * 100) : 0;
         secBarsHtml.push(`
-          <div class="space-y-1">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-slate-800">${sec.name}</span>
-              <span class="font-extrabold text-slate-700">${secCorr}/${secTotal} (${secPct}%)</span>
+          <div class="grid grid-cols-1 sm:grid-cols-[240px_1fr] gap-2 sm:gap-4 items-center">
+            <div>
+              <p class="text-sm font-bold text-slate-900">${sec.name}</p>
+              <p class="text-xs text-slate-600">${secCorr} / ${secTotal} benar</p>
             </div>
-            <div class="h-2.5 w-full bg-slate-200 rounded-full overflow-hidden">
-              <div class="h-full bg-teal-600 rounded-full" style="width: ${secPct}%"></div>
+            <div class="relative h-4 bg-slate-200 rounded-xs my-2">
+              <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center" style="left: ${secPct}%">
+                <span class="absolute -top-5 text-xs font-bold text-slate-800">${secPct}%</span>
+                <span class="w-4 h-4 rounded-full bg-white border border-slate-300 shadow flex items-center justify-center">
+                  <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+                </span>
+              </div>
             </div>
           </div>
         `);
@@ -684,20 +889,28 @@
       const passed = totalCorrect >= passingMin || pctScore >= passingPct;
       const wrongCount = totalQs - totalCorrect;
 
-      document.getElementById('resCandidateLabel').textContent = `Peserta: ${candidateName}`;
-      document.getElementById('resPaketTitle').textContent = currentPaketData.title || 'Hasil Simulasi SSW Kaigo';
+      document.getElementById('resCandidateLabel').textContent = `Candidate: ${candidateName}`;
+      document.getElementById('resPaketTitle').textContent = currentPaketData.title || 'Test: SSW Kaigo (介護技能評価試験)';
       document.getElementById('resPercentScore').textContent = `${pctScore}%`;
-      document.getElementById('resRawScore').textContent = `${totalCorrect} / ${totalQs}`;
-      document.getElementById('resPassingTarget').textContent = `≥ ${passingPct}% (${passingMin} benar)`;
+      document.getElementById('resRawScore').textContent = `(${totalCorrect} / ${totalQs} benar)`;
+      document.getElementById('resAssessmentLevel').textContent = passed ? '合格 (LULUS)' : '不合格 (BELUM LULUS)';
+      document.getElementById('resAssessmentLevel').className = passed
+        ? 'text-xl sm:text-2xl font-extrabold text-teal-700'
+        : 'text-xl sm:text-2xl font-extrabold text-rose-700';
+      document.getElementById('resPassingTarget').textContent = `合格基準点: ≥ ${passingPct}% (Min. ${passingMin} / ${totalQs} benar)`;
+      document.getElementById('resPassBadge').textContent = passed ? 'PASSED (合格 / LULUS)' : 'NOT PASSED (不合格)';
 
-      const badge = document.getElementById('resPassBadge');
-      if (passed) {
-        badge.textContent = 'LULUS (合格)';
-        badge.className = 'px-4 py-2 rounded-xl text-sm font-extrabold border bg-emerald-50 text-emerald-800 border-emerald-200';
-      } else {
-        badge.textContent = 'BELUM LULUS (不合格)';
-        badge.className = 'px-4 py-2 rounded-xl text-sm font-extrabold border bg-rose-50 text-rose-800 border-rose-200';
-      }
+      const passTick = document.getElementById('resPassTick');
+      const passTickLbl = document.getElementById('resPassTickLabel');
+      const passTickPct = document.getElementById('resPassTickPct');
+      if (passTick) passTick.style.left = passingPct + '%';
+      if (passTickLbl) passTickLbl.style.left = passingPct + '%';
+      if (passTickPct) passTickPct.textContent = passingPct + '%';
+
+      const scorePin = document.getElementById('resScorePin');
+      const scorePinLbl = document.getElementById('resScorePinLabel');
+      if (scorePin) scorePin.style.left = Math.max(0, Math.min(100, pctScore)) + '%';
+      if (scorePinLbl) scorePinLbl.textContent = pctScore + '%';
 
       document.getElementById('resSectionBars').innerHTML = secBarsHtml.join('');
       document.getElementById('resAdminWrongCount').textContent = `Salah: ${wrongCount} / ${totalQs} soal`;
@@ -757,17 +970,57 @@
         renderCurrentQuestion();
         saveExamSession();
       } else {
-        if (confirm('Kumpulkan jawaban dan akhiri simulasi sekarang?')) {
-          showResults();
-        }
+        document.getElementById('finishEarlyBtn').click();
       }
     });
 
     document.getElementById('finishEarlyBtn').addEventListener('click', () => {
       const answered = Object.keys(answers).length;
-      if (confirm(`Anda baru menjawab ${answered} dari ${flatQuestions.length} soal. Yakin ingin mengumpulkan sekarang?`)) {
+      const unanswered = flatQuestions.length - answered;
+      const warnHtml = unanswered > 0
+        ? `<p class="text-amber-700 font-semibold">Masih ada ${unanswered} dari ${flatQuestions.length} soal yang belum dijawab.</p>`
+        : `<p class="text-teal-700 font-semibold">Semua ${flatQuestions.length} soal sudah dijawab.</p>`;
+      openCbtModal('Selesaikan Ujian SSW Kaigo', `${warnHtml}<p class="text-xs text-slate-600">Anda tidak dapat kembali mengubah jawaban setelah mengumpulkan ujian.</p>`, true, () => {
         showResults();
-      }
+      });
+    });
+
+    document.getElementById('settingsBtn').addEventListener('click', () => {
+      openCbtModal('Pengaturan Tampilan Soal', `
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Ukuran Teks Soal</label>
+            <select id="setFontSel" class="w-full px-3 py-1.5 rounded border border-slate-300">
+              <option value="text-sm sm:text-base" ${fontSizeClass === 'text-sm sm:text-base' ? 'selected' : ''}>Kecil</option>
+              <option value="text-base sm:text-lg" ${fontSizeClass === 'text-base sm:text-lg' ? 'selected' : ''}>Normal (Default)</option>
+              <option value="text-lg sm:text-xl" ${fontSizeClass === 'text-lg sm:text-xl' ? 'selected' : ''}>Besar</option>
+            </select>
+          </div>
+        </div>
+      `, true, () => {
+        fontSizeClass = document.getElementById('setFontSel').value;
+        renderCurrentQuestion();
+      });
+    });
+
+    document.getElementById('gridOverviewBtn').addEventListener('click', () => {
+      const gridHtml = flatQuestions.map((it, idx) => {
+        const isAns = answers[it.q.id] !== undefined;
+        const isFlag = Boolean(flags[it.q.id]);
+        const cls = idx === currentFlatIdx
+          ? 'bg-[#99f6e4] border-[#0f766e] text-slate-900'
+          : (isAns ? 'bg-[#0f766e] border-[#115e59] text-white' : 'bg-white border-slate-300 text-slate-800');
+        return `<button type="button" data-jump="${idx}" class="relative py-2 rounded border font-bold text-xs ${cls}">${it.globalNum}${isFlag ? '<span class="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-amber-400"></span>' : ''}</button>`;
+      }).join('');
+      openCbtModal(`Ringkasan Soal (${Object.keys(answers).length}/${flatQuestions.length} Terjawab)`, `<div class="grid grid-cols-5 gap-2 max-h-[60vh] overflow-y-auto pr-1">${gridHtml}</div>`, false, null, true);
+      document.getElementById('cbtModalBody').querySelectorAll('button[data-jump]').forEach(b => {
+        b.addEventListener('click', () => {
+          currentFlatIdx = Number(b.dataset.jump);
+          document.getElementById('cbtModalOverlay').classList.add('hidden');
+          renderCurrentQuestion();
+          saveExamSession();
+        });
+      });
     });
 
     document.getElementById('adminReviewBtn').addEventListener('click', () => {
@@ -815,7 +1068,6 @@
 
       document.getElementById('startScreen').classList.add('hidden');
       document.getElementById('examScreen').classList.remove('hidden');
-      document.getElementById('examHeaderControls').classList.remove('hidden');
       renderCurrentQuestion();
       startExamTimer(false);
       saveExamSession();
@@ -830,7 +1082,6 @@
         document.getElementById('accessCodeWrap').classList.add('hidden');
       }
 
-      // Check active session restore
       try {
         const raw = localStorage.getItem(KAIGO_SESSION_KEY);
         if (raw) {
@@ -849,7 +1100,6 @@
             buildFlatQuestions();
             document.getElementById('startScreen').classList.add('hidden');
             document.getElementById('examScreen').classList.remove('hidden');
-            document.getElementById('examHeaderControls').classList.remove('hidden');
             renderCurrentQuestion();
             startExamTimer(true);
             return;
