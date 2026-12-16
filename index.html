@@ -547,6 +547,7 @@
               <span>Pilih Semua (<span id="adminSelectedCount">0</span> dipilih)</span>
             </label>
             <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="toggleKotobaMatrixBtn" class="px-2.5 py-1.5 rounded-lg font-semibold bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 transition">📊 Rekap Kotoba Kelas</button>
               <button type="button" id="bulkMoveClassBtn" class="px-2.5 py-1.5 rounded-lg font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Pindah Kelas</button>
               <button type="button" id="bulkBlockBtn" class="px-2.5 py-1.5 rounded-lg font-semibold bg-white border border-slate-200 text-rose-700 hover:bg-rose-50 transition">Blokir</button>
               <button type="button" id="bulkUnblockBtn" class="px-2.5 py-1.5 rounded-lg font-semibold bg-white border border-slate-200 text-emerald-700 hover:bg-emerald-50 transition">Buka Blokir</button>
@@ -555,6 +556,7 @@
             </div>
           </div>
 
+          <div id="adminKotobaMatrixWrap" class="hidden p-3.5 sm:p-4 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-3"></div>
           <div id="accountsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
           <div id="adminUserDetail" class="hidden p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4"></div>
         </div>
@@ -566,10 +568,14 @@
               <span class="font-semibold text-slate-600">Kode Kustom (Opsional)</span>
               <input id="customCodeInput" type="text" placeholder="Contoh: BATCH1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm uppercase font-mono focus:outline-none focus:ring-2 focus:ring-red-600">
             </label>
-            <label class="sm:col-span-3 space-y-1">
-              <span class="font-semibold text-slate-600">Kelas Otomatis</span>
-              <input id="codeClassInput" type="text" placeholder="Contoh: N4-A" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-600">
-            </label>
+            <div class="sm:col-span-3 space-y-1">
+              <span class="font-semibold text-slate-600 block">Kelas Otomatis</span>
+              <select id="codeClassSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-600">
+                <option value="">Tanpa Kelas</option>
+                <option value="__NEW__">+ Ketik kelas baru...</option>
+              </select>
+              <input id="codeClassInput" type="text" placeholder="Ketik nama kelas baru..." class="hidden w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-600">
+            </div>
             <label class="sm:col-span-2 space-y-1">
               <span class="font-semibold text-slate-600">Kuota Maks</span>
               <input id="codeMaxUsesInput" type="number" min="1" placeholder="Bebas" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-600">
@@ -848,6 +854,7 @@
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
       <h3 id="inputModalTitle" class="text-base font-bold text-slate-900">Ubah Data</h3>
       <p id="inputModalDesc" class="text-xs text-slate-500"></p>
+      <select id="inputModalClassSelect" class="hidden w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-red-600"></select>
       <input id="inputModalField" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-600">
       <p id="inputModalErr" class="hidden text-xs text-red-600 font-medium"></p>
       <div class="flex justify-end gap-2 pt-1">
@@ -865,10 +872,14 @@
         <button id="manageAccCloseBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-900">Tutup ✕</button>
       </div>
       <div class="space-y-3 text-xs">
-        <label class="block space-y-1">
-          <span class="font-semibold text-slate-600">Kelas / Kelompok</span>
-          <input id="manageAccClassInput" type="text" placeholder="Contoh: Batch 1" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-        </label>
+        <div class="space-y-1">
+          <span class="font-semibold text-slate-600 block">Kelas / Kelompok</span>
+          <select id="manageAccClassSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+            <option value="">Tanpa Kelas</option>
+            <option value="__NEW__">+ Ketik kelas baru...</option>
+          </select>
+          <input id="manageAccClassInput" type="text" placeholder="Ketik nama kelas baru..." class="hidden w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+        </div>
         <div id="manageAccRoleWrap" class="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
           <label class="block space-y-1">
             <span class="font-semibold text-slate-600">Peran Akun</span>
@@ -878,10 +889,14 @@
               <option value="admin">admin (Admin Penuh)</option>
             </select>
           </label>
-          <label class="block space-y-1">
-            <span class="font-semibold text-slate-600">Kelompok Dikelola Sensei (pisahkan koma)</span>
-            <input id="manageAccGroupsInput" type="text" placeholder="Contoh: Batch 1, N4-A" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-          </label>
+          <div id="manageAccGroupsWrap" class="space-y-1.5">
+            <span class="font-semibold text-slate-600 block">Kelas yang Dikelola Sensei</span>
+            <div id="manageAccGroupsCheckboxes" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-2 rounded-xl bg-white border border-slate-200"></div>
+            <div class="flex items-center gap-1.5">
+              <input id="manageAccGroupsNewInput" type="text" placeholder="Tambah kelas baru (opsional)..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+              <button id="manageAccGroupsNewBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700 transition">+ Tambah</button>
+            </div>
+          </div>
         </div>
         <label class="block space-y-1">
           <span class="font-semibold text-slate-600">Masa Berlaku Akun (Tanggal Kedaluwarsa, Opsional)</span>
@@ -1114,13 +1129,74 @@
       const meta = cloudAccountsMap[uname];
       return Array.isArray(meta?.managed_groups) ? meta.managed_groups : [];
     }
+    function normalizeClassName(c) {
+      return String(c || '').trim().toLowerCase();
+    }
+    function isClassInManagedGroups(cls, groups) {
+      const nc = normalizeClassName(cls);
+      if (!nc || !Array.isArray(groups)) return false;
+      return groups.some(g => normalizeClassName(g) === nc);
+    }
     function canManageTargetAccount(targetUname) {
       if (isMainAdmin()) return true;
       if (getUserRole(currentUser) !== 'sensei') return false;
       if (targetUname === ADMIN_USER || getUserRole(targetUname) !== 'student') return false;
       const mg = getManagedGroups(currentUser) || [];
       const cls = (cloudAccountsMap[targetUname]?.class_label || '').trim();
-      return mg.includes(cls);
+      return isClassInManagedGroups(cls, mg);
+    }
+    function getAvailableClasses() {
+      const map = new Map();
+      const addCls = (raw) => {
+        const t = String(raw || '').trim();
+        if (!t) return;
+        const k = t.toLowerCase();
+        if (!map.has(k)) map.set(k, t);
+      };
+      Object.values(cloudAccountsMap || {}).forEach(m => {
+        addCls(m?.class_label);
+        if (Array.isArray(m?.managed_groups)) m.managed_groups.forEach(addCls);
+      });
+      (inviteCodes || []).forEach(c => addCls(c?.classLabel));
+      return Array.from(map.values()).sort((a, b) => a.localeCompare(b));
+    }
+    function populateHybridClassSelect(selectEl, inputEl, classes, currentVal = '', emptyLabel = 'Tanpa Kelas') {
+      if (!selectEl || !inputEl) return;
+      const curTrim = String(currentVal || '').trim();
+      const curNorm = normalizeClassName(curTrim);
+      const matched = classes.find(c => normalizeClassName(c) === curNorm) || '';
+      selectEl.innerHTML = `<option value="">${escapeHTML(emptyLabel)}</option>` +
+        classes.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('') +
+        `<option value="__NEW__">+ Ketik kelas baru...</option>`;
+      if (matched) {
+        selectEl.value = matched;
+        inputEl.value = '';
+        inputEl.classList.add('hidden');
+      } else if (curTrim) {
+        selectEl.value = '__NEW__';
+        inputEl.value = curTrim;
+        inputEl.classList.remove('hidden');
+      } else {
+        selectEl.value = '';
+        inputEl.value = '';
+        inputEl.classList.add('hidden');
+      }
+      if (!selectEl.dataset.hybridBound) {
+        selectEl.dataset.hybridBound = '1';
+        selectEl.addEventListener('change', () => {
+          if (selectEl.value === '__NEW__') {
+            inputEl.classList.remove('hidden');
+            setTimeout(() => inputEl.focus(), 30);
+          } else {
+            inputEl.classList.add('hidden');
+            inputEl.value = '';
+          }
+        });
+      }
+    }
+    function readHybridClassValue(selectEl, inputEl) {
+      if (!selectEl) return inputEl ? inputEl.value.trim() : '';
+      return selectEl.value === '__NEW__' ? (inputEl ? inputEl.value.trim() : '') : selectEl.value.trim();
     }
 
     async function logAdminAction(action, target) {
@@ -1626,7 +1702,10 @@
     function openInputModal(title, desc, initialVal, placeholder, inputType, onSave) {
       document.getElementById('inputModalTitle').textContent = title;
       document.getElementById('inputModalDesc').textContent = desc || '';
+      const clsSel = document.getElementById('inputModalClassSelect');
+      if (clsSel) clsSel.classList.add('hidden');
       const fld = document.getElementById('inputModalField');
+      fld.classList.remove('hidden');
       fld.type = inputType || 'text';
       fld.value = initialVal || '';
       fld.placeholder = placeholder || '';
@@ -2804,7 +2883,11 @@
       const jftDone = JFT_SESSIONS.filter(js => Boolean(userScores[js.id]));
       const jftPassed = jftDone.filter(js => (userScores[js.id].best || 0) >= js.kkm).length;
       const jftBestMax = jftDone.length ? Math.max(...jftDone.map(js => userScores[js.id].best || 0)) : 0;
-      const totalAttempts = doneIds.reduce((a, id) => a + (userScores[id].attempts || 1), 0) + jftDone.reduce((a, js) => a + (userScores[js.id].attempts || 1), 0);
+      const kotobaKkm = cloudSettings.kotobaKkm || 80;
+      const KOTOBA_BABS = Array.from({ length: 25 }, (_, i) => ({ id: 'kotoba_bab' + (i + 1), title: 'Kotoba Bab ' + (i + 1), kkm: kotobaKkm }));
+      const kotobaDone = KOTOBA_BABS.filter(kb => Boolean(userScores[kb.id]));
+      const kotobaPassed = kotobaDone.filter(kb => (userScores[kb.id].best || 0) >= kb.kkm).length;
+      const totalAttempts = doneIds.reduce((a, id) => a + (userScores[id].attempts || 1), 0) + jftDone.reduce((a, js) => a + (userScores[js.id].attempts || 1), 0) + kotobaDone.reduce((a, kb) => a + (userScores[kb.id].attempts || 1), 0);
       const passedCount = doneIds.filter(id => {
         const r = resolveSessionRule(id, uname);
         return (userScores[id].best || 0) >= r.kkm;
@@ -2817,19 +2900,92 @@
       const lastActiveStr = accMeta.last_active_at ? formatDateShort(accMeta.last_active_at) : '-';
       const userAtts = (cloudAttemptsList || []).filter(a => a.username === uname).slice(0, 10);
 
-      const filteredSessions = adminDetailFilter === 'jft' ? [] : SESSIONS.filter(sess => {
+      const filteredSessions = (adminDetailFilter === 'jft' || adminDetailFilter === 'kotoba') ? [] : SESSIONS.filter(sess => {
         const has = Boolean(userScores[sess.id]);
         if (adminDetailFilter === 'done') return has;
         if (adminDetailFilter === 'todo') return !has;
         return true;
       });
 
-      const filteredJft = JFT_SESSIONS.filter(js => {
+      const filteredJft = adminDetailFilter === 'kotoba' ? [] : JFT_SESSIONS.filter(js => {
         const has = Boolean(userScores[js.id]);
         if (adminDetailFilter === 'done') return has;
         if (adminDetailFilter === 'todo') return !has;
         return true;
       });
+
+      const filteredKotoba = adminDetailFilter === 'kotoba' ? KOTOBA_BABS : [];
+      let kotobaStateHtml = '';
+      if (adminDetailFilter === 'kotoba') {
+        const cachedSt = window._kotobaStateCache && window._kotobaStateCache[uname];
+        if (!cachedSt) {
+          kotobaStateHtml = `<div id="kotobaWordStateBox" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">Memuat statistik hafalan kata (Cloud)...</div>`;
+        } else if (cachedSt.empty) {
+          kotobaStateHtml = `<div id="kotobaWordStateBox" class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-600 flex items-center justify-between gap-2">
+            <span>Belum ada data sinkronisasi hafalan kata (Flashcard/Tuntas) di Cloud untuk murid ini.</span>
+            <button type="button" id="refreshKotobaStateBtn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-semibold hover:bg-slate-50">Muat Ulang</button>
+          </div>`;
+        } else {
+          const tuntasCount = Array.isArray(cachedSt.tuntas) ? cachedSt.tuntas.length : 0;
+          const hardCount = cachedSt.hard && typeof cachedSt.hard === 'object' ? Object.values(cachedSt.hard).filter(Boolean).length : 0;
+          const updStr = cachedSt.updatedAt ? formatDateShort(cachedSt.updatedAt) : '-';
+          kotobaStateHtml = `<div id="kotobaWordStateBox" class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold text-amber-900">Statistik Hafalan Kata Kotoba (Cloud)</p>
+              <button type="button" id="refreshKotobaStateBtn" class="px-2 py-0.5 rounded-lg bg-white border border-amber-300 text-[11px] font-semibold text-amber-900 hover:bg-amber-100">Muat Ulang</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div class="p-2 rounded-lg bg-white border border-amber-200">
+                <p class="text-[10px] text-slate-500 uppercase font-semibold">Kata Tuntas (Hafal)</p>
+                <p class="text-sm font-bold text-emerald-700">${tuntasCount} kata</p>
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-amber-200">
+                <p class="text-[10px] text-slate-500 uppercase font-semibold">Kata Sulit</p>
+                <p class="text-sm font-bold text-rose-700">${hardCount} kata</p>
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-amber-200">
+                <p class="text-[10px] text-slate-500 uppercase font-semibold">Sinkron Terakhir</p>
+                <p class="text-xs font-bold text-slate-700 mt-0.5">${updStr}</p>
+              </div>
+            </div>
+          </div>`;
+        }
+      }
+      const kotobaRowsHtml = filteredKotoba.length === 0
+        ? ''
+        : `<div class="space-y-1.5 pt-2">
+            <p class="text-[11px] font-bold uppercase tracking-wide text-amber-800">Kuis Kotoba Minna + Irodori (KKM ≥ ${kotobaKkm})</p>` +
+            filteredKotoba.map(kb => {
+              const rec = userScores[kb.id];
+              let statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-500">Belum</span>`;
+              let scoreInfo = `<span class="text-[11px] text-slate-400">Belum dikerjakan (KKM ≥ ${kb.kkm})</span>`;
+              let actionBtns = '';
+              if (rec) {
+                const passed = (rec.best || 0) >= kb.kkm;
+                statusBadge = passed
+                  ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700">Lulus</span>`
+                  : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700">Remedial</span>`;
+                scoreInfo = `
+                  <span class="font-bold text-amber-800">Terbaik: ${rec.best}/100</span>
+                  <span class="text-slate-500">• Terakhir: ${rec.last}</span>
+                  <span class="text-slate-500">• ${rec.attempts || 1}×</span>
+                  ${rec.updatedAt ? `<span class="text-slate-400">• ${formatDateShort(rec.updatedAt)}</span>` : ''}
+                `;
+                actionBtns = `<button type="button" data-reset-sid="${kb.id}" class="reset-single-sid-btn px-2 py-1 rounded text-[10px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition shrink-0">Reset Bab</button>`;
+              }
+              return `
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      ${statusBadge}
+                      <span class="font-semibold text-slate-800">${escapeHTML(kb.title)}</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px]">${scoreInfo}</div>
+                  </div>
+                  <div class="flex items-center gap-1">${actionBtns}</div>
+                </div>
+              `;
+            }).join('') + `</div>`;
 
       const jftRowsHtml = filteredJft.length === 0
         ? ''
@@ -2940,7 +3096,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
           <div class="p-2.5 rounded-xl bg-white border border-slate-200">
             <p class="text-[10px] text-slate-500 uppercase font-semibold">Sesi Selesai</p>
             <p class="text-base font-bold text-slate-900">${doneIds.length} / ${SESSIONS.length}</p>
@@ -2957,6 +3113,10 @@
             <p class="text-[10px] text-[#365314] uppercase font-semibold">Simulasi JFT</p>
             <p class="text-base font-bold text-[#365314]">${jftDone.length}/${JFT_SESSIONS.length} • ${jftDone.length ? jftBestMax + '/250' : '-'}</p>
           </div>
+          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+            <p class="text-[10px] text-amber-800 uppercase font-semibold">Kotoba (Lulus)</p>
+            <p class="text-base font-bold text-amber-900">${kotobaDone.length}/25 • ${kotobaPassed} Lulus</p>
+          </div>
           <div class="p-2.5 rounded-xl bg-white border border-slate-200">
             <p class="text-[10px] text-slate-500 uppercase font-semibold">Total Percobaan</p>
             <p class="text-base font-bold text-slate-900">${totalAttempts}×</p>
@@ -2968,10 +3128,13 @@
           <button type="button" data-df="done" class="detail-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold ${adminDetailFilter === 'done' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200'}">Sudah (${doneIds.length + jftDone.length})</button>
           <button type="button" data-df="todo" class="detail-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold ${adminDetailFilter === 'todo' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200'}">Belum (${(SESSIONS.length - doneIds.length) + (JFT_SESSIONS.length - jftDone.length)})</button>
           <button type="button" data-df="jft" class="detail-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold ${adminDetailFilter === 'jft' ? 'bg-[#65A30D] text-white' : 'bg-[#F7FEE7] text-[#365314] border border-[#BEF264]'}">Simulasi JFT (${jftDone.length}/${JFT_SESSIONS.length})</button>
+          <button type="button" data-df="kotoba" class="detail-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold ${adminDetailFilter === 'kotoba' ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-900 border border-amber-200'}">Kotoba (${kotobaDone.length}/25)</button>
         </div>
 
-        ${adminDetailFilter === 'jft' ? '' : rowsHtml}
+        ${(adminDetailFilter === 'jft' || adminDetailFilter === 'kotoba') ? '' : rowsHtml}
         ${jftRowsHtml}
+        ${kotobaStateHtml}
+        ${kotobaRowsHtml}
         ${attsHtml}
       `;
       detailEl.classList.remove('hidden');
@@ -3012,6 +3175,20 @@
             rec && rec.updatedAt ? formatDateShort(rec.updatedAt) : '-'
           ]);
         });
+        KOTOBA_BABS.forEach(kb => {
+          const rec = userScores[kb.id];
+          rows.push([
+            uname,
+            accMeta.class_label || '-',
+            kb.title,
+            kb.kkm,
+            rec ? (rec.best >= kb.kkm ? 'Lulus' : 'Remedial') : 'Belum',
+            rec ? rec.best : 0,
+            rec ? rec.last : 0,
+            rec ? (rec.attempts || 1) : 0,
+            rec && rec.updatedAt ? formatDateShort(rec.updatedAt) : '-'
+          ]);
+        });
         downloadCSV(`progres_${uname}.csv`, rows);
       });
 
@@ -3021,6 +3198,33 @@
           renderAdminDetail(uname, usingCloud);
         });
       });
+
+      if (adminDetailFilter === 'kotoba') {
+        const loadKotobaWordState = async (force = false) => {
+          if (!window._kotobaStateCache) window._kotobaStateCache = {};
+          if (!force && window._kotobaStateCache[uname]) return;
+          const res = await sbFetch(`lur_settings?key=eq.kotoba_state_${encodeURIComponent(uname)}&select=value,updated_at`);
+          if (res.ok && Array.isArray(res.data) && res.data[0] && res.data[0].value) {
+            let val = res.data[0].value;
+            try { if (typeof val === 'string') val = JSON.parse(val); } catch (_) {}
+            window._kotobaStateCache[uname] = {
+              tuntas: Array.isArray(val?.tuntas) ? val.tuntas : [],
+              hard: (val?.hard && typeof val.hard === 'object') ? val.hard : {},
+              updatedAt: res.data[0].updated_at || ''
+            };
+          } else {
+            window._kotobaStateCache[uname] = { empty: true };
+          }
+          if (selectedAdminDetailUser === uname && adminDetailFilter === 'kotoba') {
+            renderAdminDetail(uname, usingCloud);
+          }
+        };
+        if (!window._kotobaStateCache || !window._kotobaStateCache[uname]) {
+          loadKotobaWordState(false);
+        }
+        const refBtn = document.getElementById('refreshKotobaStateBtn');
+        if (refBtn) refBtn.addEventListener('click', () => loadKotobaWordState(true));
+      }
 
       detailEl.querySelectorAll('.jft-wrong-detail-btn').forEach(b => {
         b.addEventListener('click', () => {
@@ -3045,7 +3249,7 @@
       detailEl.querySelectorAll('.reset-single-sid-btn').forEach(b => {
         b.addEventListener('click', () => {
           const sid = b.dataset.resetSid;
-          const sess = SESSIONS.find(x => x.id === sid) || JFT_SESSIONS.find(x => x.id === sid);
+          const sess = SESSIONS.find(x => x.id === sid) || JFT_SESSIONS.find(x => x.id === sid) || KOTOBA_BABS.find(x => x.id === sid);
           openModal('Reset Bab Ini?', `Nilai "${sess ? sess.title : sid}" milik akun "${uname}" akan direset.`, async () => {
             await sbFetch(`lur_scores?username=eq.${encodeURIComponent(uname)}&session_id=eq.${encodeURIComponent(sid)}`, { method: 'DELETE' });
             try {
@@ -3110,7 +3314,7 @@
       }
       if (!isMainAdmin()) {
         const mg = getManagedGroups() || [];
-        atts = atts.filter(a => mg.includes((cloudAccountsMap[a.username]?.class_label || '').trim()));
+        atts = atts.filter(a => isClassInManagedGroups(cloudAccountsMap[a.username]?.class_label || '', mg));
       }
       if (atts.length === 0) {
         el.innerHTML = `<p class="text-xs text-slate-500">Belum ada riwayat percobaan tersimpan untuk filter ini.</p>`;
@@ -3444,22 +3648,23 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
       if (!isMain && Array.isArray(managedGrps)) {
         allAccountNames = allAccountNames.filter(u => {
           const cls = (cloudAccountsMap[u]?.class_label || '').trim();
-          return u === currentUser || (getUserRole(u) === 'student' && managedGrps.includes(cls));
+          return u === currentUser || (getUserRole(u) === 'student' && isClassInManagedGroups(cls, managedGrps));
         });
       }
 
-      // Populate class filters & selectors
-      const classSet = new Set();
+      // Populate class filters & selectors (case-insensitive dedup)
+      const classMap = new Map();
       allAccountNames.forEach(u => {
         const cl = (cloudAccountsMap[u]?.class_label || '').trim();
-        if (cl) classSet.add(cl);
+        if (cl && !classMap.has(cl.toLowerCase())) classMap.set(cl.toLowerCase(), cl);
       });
-      const sortedClasses = Array.from(classSet).sort();
+      const sortedClasses = Array.from(classMap.values()).sort((a, b) => a.localeCompare(b));
       if (classFilterEl) {
         const prevVal = adminClassFilterVal;
+        const prevMatched = prevVal === 'all' ? 'all' : (classMap.get(normalizeClassName(prevVal)) || 'all');
         classFilterEl.innerHTML = `<option value="all">Semua Kelas (${allAccountNames.length})</option>` +
           sortedClasses.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
-        classFilterEl.value = (prevVal === 'all' || classSet.has(prevVal)) ? prevVal : 'all';
+        classFilterEl.value = prevMatched;
         adminClassFilterVal = classFilterEl.value;
       }
 
@@ -3495,7 +3700,7 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
         const cl = (meta.class_label || '').trim();
         const userScores = getScoresForAccount(uname, usingCloud);
         const matchSearch = !sq || uname.toLowerCase().includes(sq) || cl.toLowerCase().includes(sq);
-        const matchClass = adminClassFilterVal === 'all' || cl === adminClassFilterVal;
+        const matchClass = adminClassFilterVal === 'all' || normalizeClassName(cl) === normalizeClassName(adminClassFilterVal);
         let matchStatus = true;
         if (adminStatusFilterVal === 'active') matchStatus = !meta.is_blocked;
         else if (adminStatusFilterVal === 'blocked') matchStatus = Boolean(meta.is_blocked);
@@ -3555,6 +3760,14 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
             `;
           }).join('');
 
+      renderKotobaMatrixPanel(filteredAccounts, usingCloud);
+      populateHybridClassSelect(
+        document.getElementById('codeClassSelect'),
+        document.getElementById('codeClassInput'),
+        getAvailableClasses(),
+        readHybridClassValue(document.getElementById('codeClassSelect'), document.getElementById('codeClassInput')),
+        'Tanpa Kelas'
+      );
       updateBulkCounter();
       accEl.querySelectorAll('.acc-select-chk').forEach(chk => {
         chk.addEventListener('change', () => {
@@ -3578,15 +3791,156 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
         });
       });
 
+      function renderKotobaMatrixPanel(filteredAccs, useCloud) {
+        const wrap = document.getElementById('adminKotobaMatrixWrap');
+        if (!wrap) return;
+        if (!window._showKotobaMatrix) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        wrap.classList.remove('hidden');
+        const range = window._kotobaMatrixRange || '1-12';
+        const kkm = cloudSettings.kotobaKkm || 80;
+        const startBab = range === '13-25' ? 13 : 1;
+        const endBab = range === '1-12' ? 12 : 25;
+        const students = filteredAccs.filter(u => u !== ADMIN_USER && getUserRole(u) === 'student');
+        const babs = [];
+        for (let b = startBab; b <= endBab; b++) babs.push(b);
+
+        wrap.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-amber-950">Rekap Matriks Kotoba Kelas (Minna + Irodori)</h4>
+              <p class="text-[11px] text-amber-800">Menampilkan ${students.length} murid sesuai filter kelas/cari • KKM ≥ ${kkm}. Klik nama murid untuk detail hafalan kata.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <select id="kotobaMatrixRangeSel" class="px-2.5 py-1 rounded-lg border border-amber-300 bg-white text-xs font-semibold text-amber-950">
+                <option value="1-12" ${range === '1-12' ? 'selected' : ''}>Bab 1 – 12</option>
+                <option value="13-25" ${range === '13-25' ? 'selected' : ''}>Bab 13 – 25</option>
+                <option value="all" ${range === 'all' ? 'selected' : ''}>Semua (Bab 1 – 25)</option>
+              </select>
+              <button type="button" id="exportKotobaMatrixCsvBtn" class="px-2.5 py-1 rounded-lg bg-amber-700 text-white text-xs font-semibold hover:bg-amber-800 transition">Export CSV Kotoba</button>
+              <button type="button" id="closeKotobaMatrixBtn" class="px-2 py-1 rounded-lg text-xs font-semibold text-amber-900 hover:bg-amber-100 transition">Tutup ✕</button>
+            </div>
+          </div>
+          ${students.length === 0
+            ? `<div class="p-4 rounded-xl bg-white border border-amber-200 text-xs text-slate-500 text-center">Tidak ada murid pada filter saat ini.</div>`
+            : `<div class="overflow-x-auto rounded-xl border border-amber-200 bg-white">
+                <table class="min-w-full text-[11px] border-collapse">
+                  <thead>
+                    <tr class="bg-amber-100/70 text-amber-950 border-b border-amber-200">
+                      <th class="sticky left-0 z-10 bg-amber-100 px-2.5 py-2 text-left font-bold whitespace-nowrap">Murid</th>
+                      <th class="px-2 py-2 text-left font-bold whitespace-nowrap">Kelas</th>
+                      <th class="px-2 py-2 text-center font-bold whitespace-nowrap">Lulus</th>
+                      ${babs.map(b => `<th class="px-1.5 py-2 text-center font-bold whitespace-nowrap">B${b}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${students.map(u => {
+                      const us = getScoresForAccount(u, useCloud);
+                      const cls = (cloudAccountsMap[u]?.class_label || '').trim() || '-';
+                      let passedAll = 0;
+                      for (let kb = 1; kb <= 25; kb++) {
+                        if (us['kotoba_bab' + kb] && (us['kotoba_bab' + kb].best || 0) >= kkm) passedAll++;
+                      }
+                      return `<tr class="hover:bg-amber-50/40">
+                        <td class="sticky left-0 z-10 bg-white px-2.5 py-1.5 font-bold text-slate-900 whitespace-nowrap">
+                          <button type="button" data-kotoba-user="${escapeHTML(u)}" class="kotoba-matrix-user-btn text-left hover:text-amber-700 underline decoration-dotted">${escapeHTML(u)}</button>
+                        </td>
+                        <td class="px-2 py-1.5 text-slate-600 whitespace-nowrap">${escapeHTML(cls)}</td>
+                        <td class="px-2 py-1.5 text-center font-bold whitespace-nowrap ${passedAll > 0 ? 'text-emerald-700' : 'text-slate-400'}">${passedAll}/25</td>
+                        ${babs.map(b => {
+                          const rec = us['kotoba_bab' + b];
+                          if (!rec) return `<td class="px-1.5 py-1.5 text-center text-slate-300">-</td>`;
+                          const sc = rec.best || 0;
+                          const ok = sc >= kkm;
+                          return `<td class="px-1.5 py-1.5 text-center font-bold ${ok ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${sc}</td>`;
+                        }).join('')}
+                      </tr>`;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>`
+          }
+        `;
+
+        document.getElementById('kotobaMatrixRangeSel')?.addEventListener('change', (e) => {
+          window._kotobaMatrixRange = e.target.value;
+          renderKotobaMatrixPanel(filteredAccs, useCloud);
+        });
+        document.getElementById('closeKotobaMatrixBtn')?.addEventListener('click', () => {
+          window._showKotobaMatrix = false;
+          renderKotobaMatrixPanel(filteredAccs, useCloud);
+        });
+        document.getElementById('exportKotobaMatrixCsvBtn')?.addEventListener('click', () => {
+          const header = ['Username', 'Kelas', 'Lulus_Total'];
+          for (let b = 1; b <= 25; b++) header.push(`Bab_${b}`);
+          const rows = [header];
+          students.forEach(u => {
+            const us = getScoresForAccount(u, useCloud);
+            const cls = (cloudAccountsMap[u]?.class_label || '').trim() || '-';
+            let passedAll = 0;
+            const babCols = [];
+            for (let b = 1; b <= 25; b++) {
+              const rec = us['kotoba_bab' + b];
+              if (rec && (rec.best || 0) >= kkm) passedAll++;
+              babCols.push(rec ? (rec.best || 0) : '');
+            }
+            rows.push([u, cls, `${passedAll}/25`, ...babCols]);
+          });
+          downloadCSV('rekap_kotoba_kelas.csv', rows);
+        });
+        wrap.querySelectorAll('.kotoba-matrix-user-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            adminDetailFilter = 'kotoba';
+            renderAdminDetail(btn.dataset.kotobaUser, useCloud);
+            document.getElementById('adminUserDetail')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        });
+      }
+
+      function renderSenseiGroupCheckboxes(selectedGroups = []) {
+        const boxEl = document.getElementById('manageAccGroupsCheckboxes');
+        if (!boxEl) return;
+        const avail = getAvailableClasses();
+        const combined = [...avail];
+        (selectedGroups || []).forEach(g => {
+          const t = String(g || '').trim();
+          if (t && !combined.some(c => normalizeClassName(c) === normalizeClassName(t))) combined.push(t);
+        });
+        combined.sort((a, b) => a.localeCompare(b));
+        if (combined.length === 0) {
+          boxEl.innerHTML = `<span class="text-[11px] text-slate-400">Belum ada kelas tersedia. Tambah kelas di bawah.</span>`;
+          return;
+        }
+        boxEl.innerHTML = combined.map(c => {
+          const checked = (selectedGroups || []).some(g => normalizeClassName(g) === normalizeClassName(c));
+          return `<label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-xs cursor-pointer ${checked ? 'bg-red-50 border-red-300 text-red-900 font-semibold' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+            <input type="checkbox" value="${escapeHTML(c)}" ${checked ? 'checked' : ''} class="sensei-grp-chk rounded border-slate-300 text-red-600 focus:ring-red-600">
+            <span>${escapeHTML(c)}</span>
+          </label>`;
+        }).join('');
+      }
+
       let managingAccountName = null;
       function openManageAccountModal(uname) {
         managingAccountName = uname;
         const meta = cloudAccountsMap[uname] || {};
         const isAdm = uname === ADMIN_USER;
+        const role = getUserRole(uname);
         document.getElementById('manageAccTitle').textContent = `Kelola Akun: ${uname}`;
-        document.getElementById('manageAccClassInput').value = meta.class_label || '';
-        document.getElementById('manageAccRoleSelect').value = getUserRole(uname);
-        document.getElementById('manageAccGroupsInput').value = Array.isArray(meta.managed_groups) ? meta.managed_groups.join(', ') : '';
+        populateHybridClassSelect(
+          document.getElementById('manageAccClassSelect'),
+          document.getElementById('manageAccClassInput'),
+          getAvailableClasses(),
+          meta.class_label || '',
+          'Tanpa Kelas'
+        );
+        document.getElementById('manageAccRoleSelect').value = role;
+        const existingGroups = Array.isArray(meta.managed_groups) ? meta.managed_groups : [];
+        renderSenseiGroupCheckboxes(existingGroups);
+        document.getElementById('manageAccGroupsNewInput').value = '';
+        document.getElementById('manageAccGroupsWrap').classList.toggle('hidden', role !== 'sensei');
         document.getElementById('manageAccExpiryInput').value = meta.expires_at ? meta.expires_at.slice(0, 10) : '';
         document.getElementById('manageAccPassInput').value = '';
         document.getElementById('manageAccErr').classList.add('hidden');
@@ -3625,6 +3979,26 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
         document.getElementById('manageAccCloseBtn').addEventListener('click', () => {
           document.getElementById('manageAccountModalOverlay').classList.add('hidden');
         });
+        document.getElementById('manageAccRoleSelect').addEventListener('change', (e) => {
+          const isSensei = e.target.value === 'sensei';
+          document.getElementById('manageAccGroupsWrap').classList.toggle('hidden', !isSensei);
+          if (isSensei) {
+            const anyChecked = document.querySelectorAll('#manageAccGroupsCheckboxes .sensei-grp-chk:checked').length > 0;
+            if (!anyChecked) {
+              const ownCls = readHybridClassValue(document.getElementById('manageAccClassSelect'), document.getElementById('manageAccClassInput'));
+              if (ownCls) renderSenseiGroupCheckboxes([ownCls]);
+            }
+          }
+        });
+        document.getElementById('manageAccGroupsNewBtn').addEventListener('click', () => {
+          const inp = document.getElementById('manageAccGroupsNewInput');
+          const val = inp.value.trim();
+          if (!val) return;
+          const currentChecked = Array.from(document.querySelectorAll('#manageAccGroupsCheckboxes .sensei-grp-chk:checked')).map(c => c.value.trim());
+          if (!currentChecked.some(g => normalizeClassName(g) === normalizeClassName(val))) currentChecked.push(val);
+          renderSenseiGroupCheckboxes(currentChecked);
+          inp.value = '';
+        });
         document.getElementById('manageAccSaveBtn').addEventListener('click', async () => {
           if (!managingAccountName) return;
           const errEl = document.getElementById('manageAccErr');
@@ -3635,7 +4009,7 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
             return;
           }
           const body = {
-            class_label: document.getElementById('manageAccClassInput').value.trim(),
+            class_label: readHybridClassValue(document.getElementById('manageAccClassSelect'), document.getElementById('manageAccClassInput')),
             expires_at: document.getElementById('manageAccExpiryInput').value
               ? new Date(document.getElementById('manageAccExpiryInput').value + 'T23:59:59').toISOString()
               : null
@@ -3644,7 +4018,10 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
             const roleVal = document.getElementById('manageAccRoleSelect').value;
             body.role = roleVal;
             body.is_admin = roleVal === 'admin';
-            body.managed_groups = document.getElementById('manageAccGroupsInput').value.split(',').map(x => x.trim()).filter(Boolean);
+            const checkedGrps = Array.from(document.querySelectorAll('#manageAccGroupsCheckboxes .sensei-grp-chk:checked')).map(c => c.value.trim()).filter(Boolean);
+            const extraGrp = document.getElementById('manageAccGroupsNewInput')?.value.trim();
+            if (extraGrp && !checkedGrps.some(g => normalizeClassName(g) === normalizeClassName(extraGrp))) checkedGrps.push(extraGrp);
+            body.managed_groups = checkedGrps;
           }
           if (newPass) body.password = newPass;
 
@@ -4009,20 +4386,29 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
       updateBulkCounter();
     });
 
+    document.getElementById('toggleKotobaMatrixBtn').addEventListener('click', () => {
+      window._showKotobaMatrix = !window._showKotobaMatrix;
+      renderAdminPanel();
+    });
+
     document.getElementById('bulkMoveClassBtn').addEventListener('click', () => {
       if (selectedAdminAccounts.size === 0) return showAdminMsg('Pilih minimal 1 akun terlebih dahulu.', true);
-      openInputModal('Pindah Kelas Massal', `Masukkan nama kelas baru untuk ${selectedAdminAccounts.size} akun terpilih.`, '', 'Contoh: Batch 2', 'text', async (val) => {
-        const cls = val.trim();
+      openInputModal('Pindah Kelas Massal', `Pilih atau ketik kelas tujuan untuk ${selectedAdminAccounts.size} akun terpilih.`, '', 'Ketik nama kelas baru...', 'text', async () => {
+        const cls = readHybridClassValue(document.getElementById('inputModalClassSelect'), document.getElementById('inputModalField'));
         for (const u of selectedAdminAccounts) {
           if (canManageTargetAccount(u)) {
             await sbFetch(`lur_accounts?username=eq.${encodeURIComponent(u)}`, { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: { class_label: cls } });
           }
         }
-        await logAdminAction('Pindah Kelas Massal', `${selectedAdminAccounts.size} akun -> ${cls}`);
+        await logAdminAction('Pindah Kelas Massal', `${selectedAdminAccounts.size} akun -> ${cls || 'Tanpa Kelas'}`);
         showAdminMsg(`Berhasil memindahkan kelas untuk ${selectedAdminAccounts.size} akun.`);
         renderAdminPanel();
         return null;
       });
+      const clsSel = document.getElementById('inputModalClassSelect');
+      const fld = document.getElementById('inputModalField');
+      clsSel.classList.remove('hidden');
+      populateHybridClassSelect(clsSel, fld, getAvailableClasses(), '', 'Tanpa Kelas');
     });
 
     document.getElementById('bulkBlockBtn').addEventListener('click', () => {
@@ -4390,7 +4776,7 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
 
     document.getElementById('generateCodeBtn').addEventListener('click', async () => {
       const custom = document.getElementById('customCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9_]/g, '');
-      const clsLbl = document.getElementById('codeClassInput').value.trim();
+      const clsLbl = readHybridClassValue(document.getElementById('codeClassSelect'), document.getElementById('codeClassInput'));
       const maxUsesRaw = parseInt(document.getElementById('codeMaxUsesInput').value, 10);
       const maxUses = (!isNaN(maxUsesRaw) && maxUsesRaw > 0) ? maxUsesRaw : null;
       const expDate = document.getElementById('codeExpiresInput').value;
@@ -4429,6 +4815,8 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
       ['customCodeInput', 'codeClassInput', 'codeMaxUsesInput', 'codeExpiresInput', 'codeAccDaysInput'].forEach(id => {
         document.getElementById(id).value = '';
       });
+      if (document.getElementById('codeClassSelect')) document.getElementById('codeClassSelect').value = '';
+      document.getElementById('codeClassInput').classList.add('hidden');
       await logAdminAction('Buat Kode Undangan', code);
       showAdminMsg(insRes.ok ? `Kode baru "${code}" tersimpan di Cloud & siap dibagikan!` : `Kode "${code}" dibuat (mode lokal).`);
       renderAdminPanel();
