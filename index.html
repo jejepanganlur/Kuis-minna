@@ -1115,7 +1115,8 @@
       if (!uname) return 'student';
       if (uname === ADMIN_USER) return 'admin';
       const meta = cloudAccountsMap[uname];
-      return (meta && meta.role) ? meta.role : 'student';
+      const raw = (meta && meta.role) ? String(meta.role).trim().toLowerCase() : '';
+      return raw || 'student';
     }
     function isMainAdmin() {
       return currentUser === ADMIN_USER || getUserRole(currentUser) === 'admin';
@@ -1127,7 +1128,12 @@
     function getManagedGroups(uname = currentUser) {
       if (uname === ADMIN_USER || getUserRole(uname) === 'admin') return null;
       const meta = cloudAccountsMap[uname];
-      return Array.isArray(meta?.managed_groups) ? meta.managed_groups : [];
+      const list = Array.isArray(meta?.managed_groups) ? [...meta.managed_groups] : [];
+      const ownCls = (meta?.class_label || '').trim();
+      if (ownCls && !list.some(g => normalizeClassName(g) === normalizeClassName(ownCls))) {
+        list.push(ownCls);
+      }
+      return list;
     }
     function normalizeClassName(c) {
       return String(c || '').trim().toLowerCase();
@@ -3508,7 +3514,7 @@
       const lbEl = document.getElementById('adminLeaderboard');
       const roleBadge = document.getElementById('adminRoleBadge');
       const isMain = isMainAdmin();
-      const managedGrps = getManagedGroups();
+      let managedGrps = getManagedGroups();
 
       if (roleBadge) {
         roleBadge.textContent = isMain ? 'Pusat Kontrol Admin Utama' : `Panel Sensei (${(managedGrps || []).join(', ') || 'Belum ada kelas'})`;
@@ -3639,6 +3645,10 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
       cloudAccountsMap = {};
       if (usingCloud && Array.isArray(accsRes.data)) {
         accsRes.data.forEach(r => { cloudAccountsMap[r.username] = r; });
+      }
+      managedGrps = getManagedGroups();
+      if (roleBadge) {
+        roleBadge.textContent = isMain ? 'Pusat Kontrol Admin Utama' : `Panel Sensei (${(managedGrps || []).join(', ') || 'Belum ada kelas'})`;
       }
       let allAccountNames = (usingCloud && Array.isArray(accsRes.data) && accsRes.data.length > 0)
         ? accsRes.data.map(r => r.username)
@@ -3937,7 +3947,10 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
           'Tanpa Kelas'
         );
         document.getElementById('manageAccRoleSelect').value = role;
-        const existingGroups = Array.isArray(meta.managed_groups) ? meta.managed_groups : [];
+        const existingGroups = Array.isArray(meta.managed_groups) ? [...meta.managed_groups] : [];
+        if (role === 'sensei' && meta.class_label && !existingGroups.some(g => normalizeClassName(g) === normalizeClassName(meta.class_label))) {
+          existingGroups.push(meta.class_label);
+        }
         renderSenseiGroupCheckboxes(existingGroups);
         document.getElementById('manageAccGroupsNewInput').value = '';
         document.getElementById('manageAccGroupsWrap').classList.toggle('hidden', role !== 'sensei');
@@ -3979,6 +3992,18 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
         document.getElementById('manageAccCloseBtn').addEventListener('click', () => {
           document.getElementById('manageAccountModalOverlay').classList.add('hidden');
         });
+        const syncSenseiOwnClassCheckbox = () => {
+          if (document.getElementById('manageAccRoleSelect').value !== 'sensei') return;
+          const ownCls = readHybridClassValue(document.getElementById('manageAccClassSelect'), document.getElementById('manageAccClassInput'));
+          if (!ownCls) return;
+          const currentChecked = Array.from(document.querySelectorAll('#manageAccGroupsCheckboxes .sensei-grp-chk:checked')).map(c => c.value.trim());
+          if (!currentChecked.some(g => normalizeClassName(g) === normalizeClassName(ownCls))) {
+            currentChecked.push(ownCls);
+            renderSenseiGroupCheckboxes(currentChecked);
+          }
+        };
+        document.getElementById('manageAccClassSelect').addEventListener('change', syncSenseiOwnClassCheckbox);
+        document.getElementById('manageAccClassInput').addEventListener('blur', syncSenseiOwnClassCheckbox);
         document.getElementById('manageAccRoleSelect').addEventListener('change', (e) => {
           const isSensei = e.target.value === 'sensei';
           document.getElementById('manageAccGroupsWrap').classList.toggle('hidden', !isSensei);
@@ -4397,7 +4422,13 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
         const cls = readHybridClassValue(document.getElementById('inputModalClassSelect'), document.getElementById('inputModalField'));
         for (const u of selectedAdminAccounts) {
           if (canManageTargetAccount(u)) {
-            await sbFetch(`lur_accounts?username=eq.${encodeURIComponent(u)}`, { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: { class_label: cls } });
+            const patchBody = { class_label: cls };
+            if (getUserRole(u) === 'sensei') {
+              const curGrps = Array.isArray(cloudAccountsMap[u]?.managed_groups) ? [...cloudAccountsMap[u].managed_groups] : [];
+              if (cls && !curGrps.some(g => normalizeClassName(g) === normalizeClassName(cls))) curGrps.push(cls);
+              patchBody.managed_groups = curGrps;
+            }
+            await sbFetch(`lur_accounts?username=eq.${encodeURIComponent(u)}`, { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: patchBody });
           }
         }
         await logAdminAction('Pindah Kelas Massal', `${selectedAdminAccounts.size} akun -> ${cls || 'Tanpa Kelas'}`);
