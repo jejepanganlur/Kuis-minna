@@ -520,7 +520,7 @@
     let db = { chapters: [], totalWords: 0 };
     let currentUser = (localStorage.getItem(CURRENT_USER_KEY) || '').trim();
     let isAdmin = (currentUser.toLowerCase() === 'jejepangan_lur');
-    let config = { kkm: 80, unlockAll: false };
+    let config = { kkm: 85, unlockAll: false };
     let userScores = {}; // { kotoba_bab1: { best, last, attempts, updatedAt } }
     let masteryMap = {}; // { b1_1: true } (flashcard manual)
     let tuntasMap = {};  // { b1_1: true } (quiz answered correctly)
@@ -1278,14 +1278,38 @@
     }
 
     /* ================= SPEED DRILL 60s ================= */
+    let speedEndTime = 0;
     function stopSpeedDrill() {
       if (speedTimerId) { clearInterval(speedTimerId); speedTimerId = null; }
+      speedEndTime = 0;
     }
+
+    function syncSpeedTimerTick() {
+      if (!speedEndTime) return;
+      speedSecLeft = Math.max(0, Math.ceil((speedEndTime - Date.now()) / 1000));
+      const tEl = document.getElementById('speedTimer');
+      if (tEl) tEl.textContent = speedSecLeft;
+      if (speedSecLeft <= 0) {
+        stopSpeedDrill();
+        saveSpeedBest(activeBab, speedScoreVal);
+        document.getElementById('speedBestVal').textContent = speedBestMap[activeBab] || 0;
+        showToast(`Waktu habis! Skor Speed Drill kamu: ${speedScoreVal} poin.`);
+        document.getElementById('speedActiveCard').classList.add('hidden');
+        document.getElementById('speedSetupCard').classList.remove('hidden');
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncSpeedTimerTick();
+    });
+    window.addEventListener('focus', syncSpeedTimerTick);
+    window.addEventListener('pageshow', syncSpeedTimerTick);
 
     function startSpeedDrill() {
       if (!activeChapter || activeChapter.words.length < 4) return;
       stopSpeedDrill();
       speedSecLeft = 60;
+      speedEndTime = Date.now() + speedSecLeft * 1000;
       speedScoreVal = 0;
       speedComboVal = 0;
 
@@ -1296,18 +1320,7 @@
       document.getElementById('speedCombo').textContent = 'Combo x1';
 
       nextSpeedQuestion();
-      speedTimerId = setInterval(() => {
-        speedSecLeft--;
-        document.getElementById('speedTimer').textContent = speedSecLeft;
-        if (speedSecLeft <= 0) {
-          stopSpeedDrill();
-          saveSpeedBest(activeBab, speedScoreVal);
-          document.getElementById('speedBestVal').textContent = speedBestMap[activeBab] || 0;
-          showToast(`Waktu habis! Skor Speed Drill kamu: ${speedScoreVal} poin.`);
-          document.getElementById('speedActiveCard').classList.add('hidden');
-          document.getElementById('speedSetupCard').classList.remove('hidden');
-        }
-      }, 1000);
+      speedTimerId = setInterval(syncSpeedTimerTick, 250);
     }
 
     function nextSpeedQuestion() {
@@ -1719,7 +1732,7 @@
     document.getElementById('teacherRefreshBtn').addEventListener('click', loadTeacherDashboard);
     document.getElementById('teacherExportCsvBtn').addEventListener('click', exportTeacherCsv);
     document.getElementById('saveAdminConfigBtn').addEventListener('click', async () => {
-      const kkmVal = Math.max(50, Math.min(100, parseInt(document.getElementById('adminKkmInp').value || '80', 10)));
+      const kkmVal = Math.max(50, Math.min(100, parseInt(document.getElementById('adminKkmInp').value || '85', 10)));
       const unlockVal = document.getElementById('adminUnlockAllChk').checked;
       config.kkm = kkmVal;
       config.unlockAll = unlockVal;

@@ -1087,7 +1087,7 @@
     let cloudSettings = {
       announcement: '',
       jftAccessCode: { code: '', active: false },
-      kotobaKkm: 80,
+      kotobaKkm: 85,
       groupAnnouncements: {},
       lockedSessions: [],
       accessRules: { global: {}, groups: {}, users: {} },
@@ -1234,6 +1234,18 @@
       }
     }
 
+    const DEFAULT_SEQ_ORDER = [
+      'bab1_2', 'bab3', 'bab4', 'bab5', 'bab6', 'bab7', 'bab8', 'rev1_8',
+      'bab9', 'bab10', 'bab11', 'bab12', 'bab13', 'bab14', 'bab15', 'bab16', 'bab17', 'rev9_17',
+      'bab18', 'bab19', 'bab20', 'bab21', 'bab22', 'bab23', 'bab24', 'bab25', 'rev18_25', 'rev1_25'
+    ];
+    const DEFAULT_SEQ_KKM = 85;
+
+    function getDefaultPrereqSession(sessionId) {
+      const idx = DEFAULT_SEQ_ORDER.indexOf(sessionId);
+      return idx > 0 ? DEFAULT_SEQ_ORDER[idx - 1] : '';
+    }
+
     function resolveSessionRule(sessionId, uname) {
       const meta = cloudAccountsMap[uname] || {};
       const cls = (meta.class_label || '').trim();
@@ -1250,6 +1262,13 @@
         return defVal;
       };
 
+      const hasExplicitOpen = (uRule.lockState === 'open' || grpRule.lockState === 'open' || gRule.lockState === 'open');
+      const hasExplicitPrereq = (uRule.prereqSession !== undefined && uRule.prereqSession !== '') ||
+        (grpRule.prereqSession !== undefined && grpRule.prereqSession !== '') ||
+        (gRule.prereqSession !== undefined && gRule.prereqSession !== '');
+      const defaultPrereq = (hasExplicitOpen && !hasExplicitPrereq) ? '' : getDefaultPrereqSession(sessionId);
+      const isSeqSess = DEFAULT_SEQ_ORDER.includes(sessionId);
+
       const lockState = pick('lockState', legacyLocked ? 'locked' : 'open');
       const bq = cloudSettings.blockedQuestions || { global: [], groups: {}, users: {} };
       const blockedSet = new Set([
@@ -1260,13 +1279,13 @@
 
       return {
         lockState,
-        kkm: Number(pick('kkm', 75)) || 75,
+        kkm: Number(pick('kkm', isSeqSess ? DEFAULT_SEQ_KKM : 75)) || (isSeqSess ? DEFAULT_SEQ_KKM : 75),
         timerMinutes: Number(pick('timerMinutes', 0)) || 0,
         maxAttempts: Number(pick('maxAttempts', 0)) || 0,
         startAt: pick('startAt', ''),
         endAt: pick('endAt', ''),
-        prereqSession: pick('prereqSession', ''),
-        prereqScore: Number(pick('prereqScore', 75)) || 75,
+        prereqSession: pick('prereqSession', defaultPrereq),
+        prereqScore: Number(pick('prereqScore', isSeqSess ? DEFAULT_SEQ_KKM : 75)) || (isSeqSess ? DEFAULT_SEQ_KKM : 75),
         shuffleQ: Boolean(pick('shuffleQ', false)),
         shuffleOpts: Boolean(pick('shuffleOpts', false)),
         holdReview: Boolean(pick('holdReview', false)),
@@ -1805,7 +1824,7 @@
 
       let kotobaPassed = 0;
       for (let kb = 1; kb <= 25; kb++) {
-        const kkmTarget = cloudSettings.kotobaKkm || 80;
+        const kkmTarget = cloudSettings.kotobaKkm || 85;
         if (scores['kotoba_bab' + kb] && scores['kotoba_bab' + kb].best >= kkmTarget) kotobaPassed++;
       }
       const kotobaBadgeHtml = kotobaPassed > 0
@@ -1873,7 +1892,7 @@
           : (isJft ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-red-50 text-red-700 border-red-200');
         const badgeLabel = isReview ? 'Evaluasi' : (isJft ? 'JFT' : 'Pelajaran');
         const scoreHtml = rec
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${rec.best >= 80 ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700'}">Terbaik: ${rec.best}/100</span>`
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${rec.best >= (access.rule?.kkm || 85) ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700'}">Terbaik: ${rec.best}/100</span>`
           : `<span class="text-xs text-slate-400">Belum dikerjakan</span>`;
 
         return `
@@ -1908,6 +1927,7 @@
 
     let quizTimerInterval = null;
     let quizSecondsLeft = 0;
+    let quizEndTime = 0;
     let quizStartTime = 0;
     let quizTabSwitches = 0;
     let activeQuizRule = null;
@@ -1917,8 +1937,20 @@
         clearInterval(quizTimerInterval);
         quizTimerInterval = null;
       }
+      quizEndTime = 0;
       const tBadge = document.getElementById('quizTimerBadge');
       if (tBadge) tBadge.classList.add('hidden');
+    }
+
+    function syncQuizTimerTick() {
+      if (!quizEndTime || quizView.classList.contains('hidden') || !activeSession) return;
+      quizSecondsLeft = Math.max(0, Math.ceil((quizEndTime - Date.now()) / 1000));
+      if (quizSecondsLeft <= 0) {
+        stopQuizTimer();
+        finishQuiz();
+      } else {
+        updateTimerBadge();
+      }
     }
 
     function updateTimerBadge() {
@@ -1938,8 +1970,12 @@
           tabBadge.textContent = `⚠ Pindah Tab: ${quizTabSwitches}×`;
           tabBadge.classList.remove('hidden');
         }
+      } else if (!document.hidden) {
+        syncQuizTimerTick();
       }
     });
+    window.addEventListener('focus', syncQuizTimerTick);
+    window.addEventListener('pageshow', syncQuizTimerTick);
 
     function getMergedSessionQuestions(sess, rule) {
       const ovs = (cloudOverridesList || []).filter(o => o.session_id === sess.id);
@@ -2015,16 +2051,9 @@
 
       if (activeQuizRule && activeQuizRule.timerMinutes > 0 && !isStaffUser()) {
         quizSecondsLeft = activeQuizRule.timerMinutes * 60;
+        quizEndTime = Date.now() + quizSecondsLeft * 1000;
         updateTimerBadge();
-        quizTimerInterval = setInterval(() => {
-          quizSecondsLeft--;
-          if (quizSecondsLeft <= 0) {
-            stopQuizTimer();
-            finishQuiz();
-          } else {
-            updateTimerBadge();
-          }
-        }, 1000);
+        quizTimerInterval = setInterval(syncQuizTimerTick, 500);
       }
 
       document.getElementById('quizTitle').innerHTML = furiganaHTML(activeSession.title);
@@ -2889,7 +2918,7 @@
       const jftDone = JFT_SESSIONS.filter(js => Boolean(userScores[js.id]));
       const jftPassed = jftDone.filter(js => (userScores[js.id].best || 0) >= js.kkm).length;
       const jftBestMax = jftDone.length ? Math.max(...jftDone.map(js => userScores[js.id].best || 0)) : 0;
-      const kotobaKkm = cloudSettings.kotobaKkm || 80;
+      const kotobaKkm = cloudSettings.kotobaKkm || 85;
       const KOTOBA_BABS = Array.from({ length: 25 }, (_, i) => ({ id: 'kotoba_bab' + (i + 1), title: 'Kotoba Bab ' + (i + 1), kkm: kotobaKkm }));
       const kotobaDone = KOTOBA_BABS.filter(kb => Boolean(userScores[kb.id]));
       const kotobaPassed = kotobaDone.filter(kb => (userScores[kb.id].best || 0) >= kb.kkm).length;
@@ -3810,7 +3839,7 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
         }
         wrap.classList.remove('hidden');
         const range = window._kotobaMatrixRange || '1-12';
-        const kkm = cloudSettings.kotobaKkm || 80;
+        const kkm = cloudSettings.kotobaKkm || 85;
         const startBab = range === '13-25' ? 13 : 1;
         const endBab = range === '1-12' ? 12 : 25;
         const students = filteredAccs.filter(u => u !== ADMIN_USER && getUserRole(u) === 'student');
