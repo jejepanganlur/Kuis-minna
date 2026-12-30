@@ -1246,12 +1246,21 @@
       return idx > 0 ? DEFAULT_SEQ_ORDER[idx - 1] : '';
     }
 
+    function getGroupEntryCaseInsensitive(mapObj, cls) {
+      if (!mapObj || !cls) return undefined;
+      if (mapObj[cls] !== undefined) return mapObj[cls];
+      const norm = normalizeClassName(cls);
+      const matchKey = Object.keys(mapObj).find(k => normalizeClassName(k) === norm);
+      return matchKey !== undefined ? mapObj[matchKey] : undefined;
+    }
+
     function resolveSessionRule(sessionId, uname) {
       const meta = cloudAccountsMap[uname] || {};
       const cls = (meta.class_label || '').trim();
       const ar = cloudSettings.accessRules || { global: {}, groups: {}, users: {} };
       const gRule = (ar.global || {})[sessionId] || {};
-      const grpRule = cls ? (((ar.groups || {})[cls] || {})[sessionId] || {}) : {};
+      const grpMap = cls ? (getGroupEntryCaseInsensitive(ar.groups || {}, cls) || {}) : {};
+      const grpRule = grpMap[sessionId] || {};
       const uRule = (((ar.users || {})[uname] || {})[sessionId] || {});
       const legacyLocked = Array.isArray(cloudSettings.lockedSessions) && cloudSettings.lockedSessions.includes(sessionId);
 
@@ -1260,6 +1269,12 @@
         if (grpRule[key] !== undefined && grpRule[key] !== '' && grpRule[key] !== 'inherit') return grpRule[key];
         if (gRule[key] !== undefined && gRule[key] !== '' && gRule[key] !== 'inherit') return gRule[key];
         return defVal;
+      };
+      const pickNum = (key, defVal) => {
+        const raw = pick(key, undefined);
+        if (raw === undefined || raw === null || raw === '') return defVal;
+        const n = Number(raw);
+        return Number.isFinite(n) ? n : defVal;
       };
 
       const hasExplicitOpen = (uRule.lockState === 'open' || grpRule.lockState === 'open' || gRule.lockState === 'open');
@@ -1271,21 +1286,22 @@
 
       const lockState = pick('lockState', legacyLocked ? 'locked' : 'open');
       const bq = cloudSettings.blockedQuestions || { global: [], groups: {}, users: {} };
+      const grpBq = cls ? getGroupEntryCaseInsensitive(bq.groups || {}, cls) : null;
       const blockedSet = new Set([
         ...(Array.isArray(bq.global) ? bq.global : []),
-        ...(cls && Array.isArray((bq.groups || {})[cls]) ? bq.groups[cls] : []),
+        ...(Array.isArray(grpBq) ? grpBq : []),
         ...(Array.isArray((bq.users || {})[uname]) ? bq.users[uname] : [])
       ]);
 
       return {
         lockState,
-        kkm: Number(pick('kkm', isSeqSess ? DEFAULT_SEQ_KKM : 75)) || (isSeqSess ? DEFAULT_SEQ_KKM : 75),
-        timerMinutes: Number(pick('timerMinutes', 0)) || 0,
-        maxAttempts: Number(pick('maxAttempts', 0)) || 0,
+        kkm: pickNum('kkm', isSeqSess ? DEFAULT_SEQ_KKM : 75),
+        timerMinutes: pickNum('timerMinutes', 0),
+        maxAttempts: pickNum('maxAttempts', 0),
         startAt: pick('startAt', ''),
         endAt: pick('endAt', ''),
         prereqSession: pick('prereqSession', defaultPrereq),
-        prereqScore: Number(pick('prereqScore', isSeqSess ? DEFAULT_SEQ_KKM : 75)) || (isSeqSess ? DEFAULT_SEQ_KKM : 75),
+        prereqScore: pickNum('prereqScore', isSeqSess ? DEFAULT_SEQ_KKM : 75),
         shuffleQ: Boolean(pick('shuffleQ', false)),
         shuffleOpts: Boolean(pick('shuffleOpts', false)),
         holdReview: Boolean(pick('holdReview', false)),
@@ -2049,11 +2065,19 @@
       userAnswers = {};
       currentIndex = 0;
 
-      if (activeQuizRule && activeQuizRule.timerMinutes > 0 && !isStaffUser()) {
-        quizSecondsLeft = activeQuizRule.timerMinutes * 60;
-        quizEndTime = Date.now() + quizSecondsLeft * 1000;
-        updateTimerBadge();
-        quizTimerInterval = setInterval(syncQuizTimerTick, 500);
+      if (activeQuizRule && activeQuizRule.timerMinutes > 0) {
+        if (!isStaffUser()) {
+          quizSecondsLeft = activeQuizRule.timerMinutes * 60;
+          quizEndTime = Date.now() + quizSecondsLeft * 1000;
+          updateTimerBadge();
+          quizTimerInterval = setInterval(syncQuizTimerTick, 500);
+        } else {
+          const tBadge = document.getElementById('quizTimerBadge');
+          if (tBadge) {
+            tBadge.textContent = `⏱ ${String(activeQuizRule.timerMinutes).padStart(2, '0')}:00 (Pratinjau)`;
+            tBadge.classList.remove('hidden');
+          }
+        }
       }
 
       document.getElementById('quizTitle').innerHTML = furiganaHTML(activeSession.title);
@@ -3318,11 +3342,20 @@
         r = (ar.global || {})[sid] || {};
         bqList = (cloudSettings.blockedQuestions || {}).global || [];
       } else if (scopeType === 'group') {
-        r = ((ar.groups || {})[scopeTarget] || {})[sid] || {};
-        bqList = ((cloudSettings.blockedQuestions || {}).groups || {})[scopeTarget] || [];
+        const gMap = getGroupEntryCaseInsensitive(ar.groups || {}, scopeTarget) || {};
+        r = gMap[sid] || {};
+        bqList = getGroupEntryCaseInsensitive((cloudSettings.blockedQuestions || {}).groups || {}, scopeTarget) || [];
       } else {
         r = ((ar.users || {})[scopeTarget] || {})[sid] || {};
         bqList = ((cloudSettings.blockedQuestions || {}).users || {})[scopeTarget] || [];
+      }
+      const defPrereq = getDefaultPrereqSession(sid);
+      const prereqEl = document.getElementById('rulePrereqSession');
+      if (prereqEl && prereqEl.options && prereqEl.options[0]) {
+        const prevObj = defPrereq ? SESSIONS.find(x => x.id === defPrereq) : null;
+        prereqEl.options[0].textContent = prevObj
+          ? `Default berurutan (${prevObj.title.replace(/<[^>]+>/g, '')} ≥ 85)`
+          : 'Tidak ada prasyarat';
       }
       document.getElementById('ruleLockState').value = r.lockState || 'inherit';
       document.getElementById('ruleKkmInput').value = r.kkm !== undefined ? r.kkm : '';
@@ -4605,12 +4638,18 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
       else cloudSettings.blockedQuestions.users[scopeTarget] = bqArr;
 
       saveLocalSettings();
-      await Promise.all([
+      const [arRes, bqRes] = await Promise.all([
         saveCloudSetting('access_rules', cloudSettings.accessRules),
         saveCloudSetting('blocked_questions', cloudSettings.blockedQuestions),
         logAdminAction('Simpan Aturan Akses', `${scopeType}:${scopeTarget || 'all'} -> ${sid}`)
       ]);
-      showAdminMsg('Aturan akses & mode ujian berhasil disimpan ke Cloud.');
+      renderActiveRulesSummary();
+      renderSessionGrid();
+      if (arRes && arRes.ok && bqRes && bqRes.ok) {
+        showAdminMsg('Aturan akses & mode ujian berhasil disimpan ke Cloud.');
+      } else {
+        showAdminMsg('Tersimpan lokal, namun gagal sinkron ke Cloud Supabase. Cek koneksi.', true);
+      }
     });
 
     document.getElementById('clearAccessRuleBtn').addEventListener('click', async () => {
@@ -4621,9 +4660,15 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
       else if (scopeType === 'group') delete ((cloudSettings.accessRules.groups || {})[scopeTarget] || {})[sid];
       else delete ((cloudSettings.accessRules.users || {})[scopeTarget] || {})[sid];
       saveLocalSettings();
-      await saveCloudSetting('access_rules', cloudSettings.accessRules);
+      const res = await saveCloudSetting('access_rules', cloudSettings.accessRules);
       loadRuleFormFromSettings();
-      showAdminMsg('Aturan pada cakupan ini direset.');
+      renderActiveRulesSummary();
+      renderSessionGrid();
+      if (res && res.ok) {
+        showAdminMsg('Aturan pada cakupan ini direset.');
+      } else {
+        showAdminMsg('Reset tersimpan lokal, namun gagal sinkron ke Cloud.', true);
+      }
     });
 
     document.getElementById('lockAllReviewsBtn').addEventListener('click', async () => {
@@ -4642,7 +4687,9 @@ Pilih "Buat Akun Baru" dan masukkan Kode Pendaftaran: *${btn.dataset.copyWa}*${c
       saveLocalSettings();
       await saveCloudSetting('locked_sessions', { ids: [] });
       await logAdminAction('Buka Semua Sesi', 'Global');
-      showAdminMsg('Semua kunci global sesi dibuka kembali.');
+      renderActiveRulesSummary();
+      renderSessionGrid();
+      showAdminMsg('Kunci global lama (locked_sessions) dibuka. Aturan prasyarat bab & grup tetap diatur per cakupan.');
     });
 
     // Analytics & Question Editor Listeners
